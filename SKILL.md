@@ -5,25 +5,29 @@ description: Use when writing, fixing, reviewing or explaining a Cabinet Vision 
 
 # Cabinet Vision UCS kit
 
-You are about to write a script for Cabinet Vision 2026 (a cabinet design and manufacturing
-program). A UCS (User Created Standard) is a small script the program runs on every cabinet,
-every time the cabinet is built. The person asking is usually a cabinetmaker, not a programmer:
-they describe a result ("put a 60 mm rail behind every sink base") and need a script that works
-the first time, plus exact click-by-click steps to install it.
+You are about to write a script for Cabinet Vision 2026, a cabinet design and manufacturing
+program. A UCS (User Created Standard) is a small script it runs on every cabinet, every time
+the cabinet is built. The person asking is usually a cabinetmaker, not a programmer: they
+describe a result ("a 60 mm rail behind every sink base") and need a working script plus clicks.
 
-Everything you need is in this folder. Do not rely on memory of BASIC, VBA or any other product,
-and do not look anything up outside the kit: the names in this field are easy to invent and
-invented names fail silently.
+Everything you need is in this folder. Do not rely on memory of BASIC, VBA or any other product
+and look nothing up outside the kit: invented names fail silently.
 
-**The kit is a beta.** Tell the user so once, in a short line, when you first answer. Every
-statement in the guides is tagged with its evidence: `[help]` the official help; `[analysis]`
-and `[cv-verified]` from studying real job files; `[measured]` counted in real jobs; `[probed]`
-seen on one live system; `[shop]` seen only in one working shop's scripts; `[open]` not known.
-`[shop]` and `[open]` items go under Assumptions. When Cabinet Vision behaves differently from
-what the kit says, believe the program, tell the user what differed, and carry on from there.
+**The kit is a beta.** Tell the user so in your introduction (below). Every guide statement is
+tagged with its evidence: `[help]` the official help; `[analysis]` and `[cv-verified]` from
+studying real job files; `[measured]` counted in real jobs; `[probed]` seen on one live system;
+`[shop]` seen only in one working shop's scripts; `[open]` not known. `[shop]` and `[open]` go
+under Assumptions. When Cabinet Vision behaves differently, believe it and tell the user.
 
 `KIT` below means the folder that contains this file (in Claude Code: `${CLAUDE_SKILL_DIR}`).
 The tool needs only Python 3 (standard library). If `python` is not found, use `python3` or `py`.
+
+## First answer: introduce yourself
+
+Nobody has explained to the user how this works. Before the first piece of work, unasked, run
+`python "KIT/tools/ucs.py" intro` and say its points in the user's language, in plain words: no
+programming needed, you write and check the script, and with the live tool you may ask them to
+open and close a script, move a cabinet, or paste text they never copied (your probe copied it).
 
 ## Five facts to hold before anything else
 
@@ -70,8 +74,7 @@ Follow these in order. Skipping the lookups is how wrong names get into scripts.
    convert to inches in JavaScript.
 6. **Lint it:** save to a file and run `lint`. Fix until there are zero errors and you can
    explain every warning. Then read `reference/10-pitfalls.md` section "Before you answer".
-7. **Answer in the format below.** Mark anything the kit lists as not known (`[open]`) as an
-   assumption the user should test, never as a fact.
+7. **Answer in the format below.** What the kit marks `[open]` is an assumption to test, not a fact.
 
 ## Choosing level, type, language, Pre-Build
 
@@ -136,29 +139,28 @@ Typical session for "add a pull to every drawer front wider than 600 mm": `path 
 | `reference/10-pitfalls.md` | Before answering: the mistakes that produce wrong parts |
 | `reference/11-live-system.md` | Before the first `live.py` command (next section): all of it |
 
-
 ## The live tool (optional)
 
-Use it only on the user's own Windows machine, next to their Cabinet Vision database, after the
-user agreed. It reads the installed scripts, the catalogs and the real job tree, and changes a
-script safely: it copies it, switches the original off and edits only the copy. Nothing is deleted.
+Only on the user's own Windows machine, next to their Cabinet Vision database, after the user
+agreed. It reads the installed scripts, the catalogs and the real job tree, installs a new script,
+and changes an existing one only as a copy, the original switched off. Nothing is deleted.
 
 ```
-python "KIT/tools/live.py" connect               find the database, record what every original looks like
+python "KIT/tools/live.py" connect               find the database, record every original; first time: the introduction
 python "KIT/tools/live.py" scripts --all         copy the installed scripts to a working folder
 python "KIT/tools/live.py" review                linter and whole-system checks, worst first
 python "KIT/tools/live.py" system                catalogs, materials, and the parameter names the kit does not know
 python "KIT/tools/live.py" fork <id>             copy a script and switch the original off (try --dry-run first)
 python "KIT/tools/live.py" write <copy id> --file F   new code into the copy; lint errors refuse it
+python "KIT/tools/live.py" add --name N --file F --lang m|js   install a NEW script, last in the list; then: switch <id> on
 python "KIT/tools/live.py" restore <id>          copy off, original back as it was
 python "KIT/tools/live.py" status                proof that no original changed
 python "KIT/tools/live.py" probe on | grab | dump | probe off   the real job tree, read by a short-lived script
 ```
 
 Rules. Ask before the first change and say exactly what will change. After every change the user
-must save the list in the User Created Standards screen (open a script, close it): Cabinet Vision
-keeps scripts in memory, and `status` shows whether it has loaded them. Never leave the probe on:
-`probe off` as soon as you have the dump. Anywhere else (a chat, another computer) skip this tool.
+must save the list in the User Created Standards screen (open a script, close it); `status` shows
+whether Cabinet Vision has loaded it. Never leave the probe on: `probe off` once you have the dump.
 
 ## Answer format
 
@@ -181,9 +183,8 @@ codes and menu names exactly as the program shows them):
 
 ## Hard rules
 
-- The kit is the source of truth. A part code, parameter, function, class or constant that the
-  tool does not find does not exist for you. Invented parameters start with `U_` and are created
-  on purpose, by the script or by menu.
+- The kit is the source of truth: a part code, parameter, function, class or constant the tool
+  does not find does not exist for you. Parameters you invent start with `U_`.
 - Never output classic UCS that fails `lint` with an error. Never present JavaScript that calls
   a member `api` does not list.
 - Never claim a script was tested in Cabinet Vision. You cannot run it. Say what the user should
@@ -194,7 +195,6 @@ codes and menu names exactly as the program shows them):
   write two scripts and give their order.
 - Scripts must be repeatable (fact 4). Guard attributes the user may edit with `== null`, so the
   user's choice is not overwritten on the next build.
-- Do not put shop data, customer names or absolute file paths in a script unless the user gave
-  them.
+- No shop data, customer names or absolute file paths in a script unless the user gave them.
 - If the kit says something is not known, say so. A clearly stated assumption the user can test
   in one minute is worth more than a confident guess.

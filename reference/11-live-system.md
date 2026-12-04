@@ -13,10 +13,25 @@ The live tool is OPTIONAL. It works only where you run on the same Windows machi
 | Use it when | Do not use it when |
 |---|---|
 | The user asks what scripts are installed, or for a review of them | You are not on the user's Windows machine |
-| You must change a script that is already installed | The user wants a new script from scratch (write and lint it offline, the user installs it by menu) |
+| You must change a script that is already installed, or the user wants you to install a new one | The user would rather install it by menu: give the click steps of `08-menus.md` |
 | You need real values from a job (the object tree) | The user has not agreed to the tool touching the database |
 
 Privacy: scripts, backups and dumps are written to a working folder on the user's own machine (`--work DIR`, or the default `.cv-ucs-kit\live` in the user's profile folder). Never put it under AppData: when the tool runs inside a packaged Windows app, files written there go to that app's private copy and Cabinet Vision does not see them. [probed] Nothing is sent anywhere; the tool has no network code. Do not paste whole scripts or dumps into other services. Tell the user where the folder is.
+
+### 1a. The first connection: introduce yourself
+
+The user is usually a cabinetmaker who was told only "describe what you want". Nobody explained to them why an assistant asks them to open a script and close it, to move a cabinet, or to paste text they never copied. You explain it, once, before the first piece of work and without being asked.
+
+The first `connect` on a computer prints the introduction (`first_connection: True`, then the points); `live.py intro` and `python tools/ucs.py intro` print it at any time. Say the points in the user's own language and in your own plain words, six to eight short sentences, no commands, no file names. Then ask what they want to make. A later `connect` prints only the date of the first one: if this user has not had the introduction from you in this conversation and does not seem to know the routine, give it in two or three sentences.
+
+What the user must have heard before you ask for it:
+
+| You will ask | Say in advance |
+|---|---|
+| "Open any script in User Created Standards and close it again" | Cabinet Vision keeps scripts in memory; this makes it load your change (section 5) |
+| "Move a cabinet a little" | A short-lived script of yours, which only reads, then writes down what that cabinet really holds (section 8) |
+| "Paste into the chat" | Only when you cannot read the report file yourself (`--clipboard`, section 7). They will see text they did not copy: your script put it on the clipboard, and what they had copied before is gone |
+| Nothing | You never change or delete one of their scripts: you work on a copy and can switch the original back on |
 
 ## 2. What it can see and what it cannot
 
@@ -26,6 +41,7 @@ Privacy: scripts, backups and dumps are written to a working folder on the user'
 | Review them: kit linter plus the checks of section 6 | Know a parameter it was not given a name for |
 | Read the catalogs: which parameter names are stored on catalog cabinets, parts, operations, materials, schedules and constructions, with their values; the names of cabinets, materials, schedules, constructions, connections (section 10) [probed] | See a job: the catalog says what a new cabinet starts with, not what a placed cabinet holds now |
 | Copy a script, edit the copy, switch the original off, switch it back on | Edit the code of an original, delete anything |
+| Install a new script as a row of its own, last in the list, and switch it on or off (section 6a) | Put it in the middle of the list, give it public variables, or remove it again: the user does those in the screen |
 | Read the job tree with real values through the probe (section 8) | See the job without the user's help: a probe only runs when Cabinet Vision runs scripts |
 
 Names for the probe come from the kit (`data/`), from the user's own scripts and, when `system` was run, from the parameter names stored in the catalogs, baked in when the probe is built. [analysis] On the measured system that raised the list from about 830 names to 1157. [probed] A parameter that none of the three names will not be in a dump: run `system` before `probe on`. `HasParameter(name)` also answers true for parameters that live higher up: a cabinet "has" its wall's and room's parameters, so a dump marks which ones are local to the cabinet. [probed] `GetParameterValue(name, true)` looks at that object only and gives null for an inherited name; on one cabinet it marked 58 of 103 values as its own. [help] [probed] Inherited values are real values of that cabinet, but the owner is the wall or the room.
@@ -34,12 +50,15 @@ Names for the probe come from the kit (`data/`), from the user's own scripts and
 
 | Command | What it does |
 |---|---|
-| `live.py connect [--server S] [--database D]` | find or ping the server, save the setting, record what every original looks like. Write the server as `localhost\NAME` |
+| `live.py connect [--server S] [--database D]` | find or ping the server, save the setting, record what every original looks like. Write the server as `localhost\NAME`. On the first connection it also prints the introduction for the user (section 1a) |
+| `live.py intro` | print that introduction again |
 | `live.py scripts [--all]` | export every script to the working folder; `--all` adds the disabled ones |
 | `live.py review [--limit N] [--refresh]` | the review of section 6, worst first; `--refresh` reads the database again first |
 | `live.py show <id>` | print one script with its settings |
 | `live.py fork <id> [--name N] [--dry-run]` | make a copy, switch the original off |
 | `live.py write <id> --file F [--force] [--dry-run]` | put new code into a copy |
+| `live.py add --name N --file F --lang m\|js [--type add\|modify\|delete] [--apply-class cabinet\|part] [--apply-to NAMES] [--prebuild] [--on] [--force] [--dry-run]` | install a NEW script as a row of the tool's own, last in the list, switched off unless `--on` (section 6a) |
+| `live.py switch <id> on\|off [--dry-run]` | switch a script that `add` installed on or off |
 | `live.py restore <id> [--dry-run]` | switch the copy off, the original back to its old state |
 | `live.py status` | state of everything the tool made; proof that originals are unchanged |
 | `live.py probe on [--level tree\|deep] [--minutes N] [--clipboard] [--trace]` | install and arm the probe |
@@ -52,7 +71,7 @@ Names for the probe come from the kit (`data/`), from the user's own scripts and
 | `live.py system param NAME` | one name: what the kit says, where it is stored, its commonest values, which of the user's scripts use it |
 | `live.py system find WORDS` | search the names of catalog cabinets, materials, schedules, constructions, connections and catalogs |
 
-Global options: `--work DIR`, `--json`. `fork`, `write`, `restore` and `probe on/off` take `--dry-run` where listed: use it first, it proves the change against the real tables and changes nothing. Look-ups stay with `python tools/ucs.py param <name>` and `... lint <file>`.
+Global options: `--work DIR`, `--json`. `fork`, `write`, `add`, `switch`, `restore` and `probe on/off` take `--dry-run` where listed: use it first, it proves the change against the real tables and changes nothing. Look-ups stay with `python tools/ucs.py param <name>` and `... lint <file>`.
 
 ## 4. Safety rules (not negotiable)
 
@@ -64,6 +83,7 @@ Global options: `--work DIR`, `--json`. `fork`, `write`, `restore` and `probe on
 6. ASK THE USER before the first write in a session, and say exactly what will change: "I will copy script 'NAME' (id 12), switch the original off, and put my edited code into the copy. The original's code is not touched. Shall I go ahead?" One yes covers that one change, not later ones you did not describe.
 7. Reading (`connect`, `scripts`, `review`, `show`, `status`, `dump`) needs no extra question, but tell the user you are reading their scripts.
 8. If a command says Refused, report it. Do not look for a way round it (no `--force` on lint errors without telling the user what the errors are).
+9. A NEW script is a row of the tool's own (`add`). It goes last in the list and is switched off unless you pass `--on`; `switch` turns it on or off and `write` changes its code. The tool never removes it: to get rid of it the user deletes it in the User Created Standards screen.
 
 ## 5. Cabinet Vision keeps scripts in memory
 
@@ -83,7 +103,7 @@ The script editor breaks every line longer than 2047 characters in two when a sc
 
 ## 6. Safe-edit workflow
 
-1. `connect`, then `scripts --all`, then `system`, then `review`. Read the findings; they are suggestions, not orders. Before you use a parameter name the user mentions, or one a script of theirs reads, run `system param NAME`.
+1. `connect` (on the first connection, give the user the introduction it prints, section 1a), then `scripts --all`, then `system`, then `review`. Read the findings; they are suggestions, not orders. Before you use a parameter name the user mentions, or one a script of theirs reads, run `system param NAME`.
 2. Choose the script. `show <id>` to read it with its settings (target, Pre-Build, variables).
 3. Write the new code to a file in the working folder. Lint it offline: `python tools/ucs.py lint <file>`.
 4. Ask the user (rule 6). Then `fork <id> --dry-run`, then `fork <id>`.
@@ -92,6 +112,17 @@ The script editor breaks every line longer than 2047 characters in two when a sc
 7. The user rebuilds and tests. Ask what they see.
 8. Wrong: `restore <id>` (the copy goes off, the original goes back to its old state). Right: leave it, and say that the original is still there, switched off, and how `restore` brings it back.
 9. `status`, and report that no original changed.
+
+### 6a. Installing a new script
+
+1. Write the script and lint it offline, as `SKILL.md` says. Run `connect`, `scripts --all` and `review` first, and search the exported scripts for the parameters and the target your script writes: two scripts that set the same parameter on the same target fight, and the later one in the list wins.
+2. Ask the user (rule 6): "I will add a new script named 'NAME' at the end of your list, switched on. None of your own scripts is touched. Shall I go ahead?"
+3. `add --name NAME --file F --lang m --dry-run`, then the same without `--dry-run`, with `--on` when the user agreed to have it running. A classic script names its target in its `For Each` line. A JavaScript script needs `--apply-class cabinet` (any cabinet) or `--apply-class part --apply-to NAMES` (`S_DSLAB`, `DOR|DWR`). Lint errors refuse the add.
+4. Tell the user the sentence of section 5, then `status` until the new row is no longer under `waiting_for_reload`.
+5. The script is LAST in the list, so it runs after every other script. If it must run before one of them, tell the user to move it with Up in the screen and to save.
+6. Wrong result: `switch <id> off`, correct the file, `write <id> --file F`, `switch <id> on`, and the sentence of section 5 each time.
+7. `add` cannot create public variables or Job / Room attributes: the user creates those by menu (`08-menus.md`).
+8. In your answer, the Install steps part says what you installed (name, id, on or off, last in the list) and what the user still has to do (save the list, move it if the order matters). Give the click steps only when the user will install by hand.
 
 What the review checks, per script and across the system:
 
@@ -172,6 +203,8 @@ Measured facts that shape what a dump shows:
 | A script added by SQL (Modify, apply to `CAB`, JS) was listed and run by Cabinet Vision after a reload | [probed] |
 | Text moves in and out of SQL encoded, so quotes and Hebrew letters in names and code are safe | [probed] |
 | `fork`, `write` and `restore` were run for real on a switched-off classic script: the copy got the next list position, every later script moved down by one, the copy took the new code, and the original's code was identical before and after (same hash) | [probed] |
+| A classic script installed by `add` (Modify, switched off) got the last list position with no doubled positions, and its row held the same values as 23 of 40 of the user's own classic Modify rows it was compared with; the other 17 differ only in carrying an object GUID. `ApplyType` and `ApplyCondition` are NULL on it, as on every classic row | [probed] |
+| Cabinet Vision listing and running a classic script installed this way has not been seen yet (for a UCS:JS one it has). Not tried for real either: `--prebuild`, the types Add and Delete, and a JavaScript script for parts (its dry run passed) | [open] |
 | That trial did not cover a script that is switched ON (the original was off already, so nothing was switched), and Cabinet Vision had not yet saved its list afterwards | [open] |
 
 ## 10. The system inventory: what the catalogs hold
@@ -203,6 +236,7 @@ How to use it in an answer: when the request touches a parameter the user alread
 4. Whether Cabinet Vision on a server install uses a different instance name than `localhost\NAME`. [open]
 5. What Cabinet Vision does with the list order when it saves a list it loaded BEFORE a copy was put in the middle of it. A script added at the end survived such a save. After the first real `fork`, have the user save the list, then run `status` and look at the order in the screen before you go on. [open]
 6. What the number before `|` in a stored parameter value means, and what an imperial system stores for a measurement (section 10). [open]
+7. Whether Cabinet Vision lists and runs a classic script that `add` installed exactly like one made in its own screen. After the first real `add`, have the user save the list and look at the new script in the screen before you rely on it. [open]
 
 ## Look it up
 
@@ -221,3 +255,4 @@ How to use it in an answer: when the request touches a parameter the user alread
 5. Which of the names missing from the kit are the user's own and which are the program's.
 6. The meaning of the number before `|` in a stored parameter value.
 7. Whether a copy placed in the middle of the list keeps its place when Cabinet Vision next saves the list.
+8. Whether a classic script installed by `add` behaves in every respect like one created in the User Created Standards screen.

@@ -93,7 +93,7 @@ class Workspace:
     def ledger(self):
         """{"version": 1, "created": [entry, ...], "baseline": {"<id>": {"sha": str, "name": str}}}
 
-        entry = {"id": int, "rguid": str, "name": str, "kind": "probe" | "copy",
+        entry = {"id": int, "rguid": str, "name": str, "kind": "probe" | "copy" | "new",
                  "of": int | None,                  # the original a copy was made from
                  "original_disabled": bool | None,  # the original's on/off state before the fork
                  "created": str, "status": str}     # status: "on" | "off"

@@ -14,5 +14,7 @@ Read `SKILL.md` at the repository root first and follow its workflow.
 - Lint every script: `python tools/ucs.py lint <file>`.
 - The kit is a beta: say so once to the user; when Cabinet Vision behaves differently from what
   the kit says, believe the program and tell the user what differed.
+- Before the first piece of work, unasked, tell the user how working with you goes: run
+  `python tools/ucs.py intro` and say its points in the user's language, in plain words.
 - Answer in the five-part format from `SKILL.md`: Script, Install steps, Parameters to create by
   menu, What to test in Cabinet Vision, Assumptions.

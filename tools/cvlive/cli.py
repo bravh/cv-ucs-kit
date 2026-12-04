@@ -39,12 +39,19 @@ def _out(args, result, text=None):
     if text is not None:
         print(text)
         return
+    print("\n".join(_kv_lines(result)))
+
+
+def _kv_lines(result, skip=("ok",)):
+    """A result as "key: value" lines."""
+    lines = []
     for k, v in result.items():
-        if k == "ok":
+        if k in skip:
             continue
         if isinstance(v, (list, dict)):
             v = json.dumps(v, ensure_ascii=False, default=str)
-        print("%s: %s" % (k.replace("_", " "), v))
+        lines.append("%s: %s" % (k.replace("_", " "), v))
+    return lines
 
 
 def _db(args, ws):
@@ -59,8 +66,22 @@ def _db(args, ws):
 
 # ----------------------------------------------------------------------------- commands
 
+def _intro():
+    """The kit's introduction for the user (kept with the lookup tool, which works offline)."""
+    from cvucs import intro
+    return intro
+
+
+def cmd_intro(args, ws):
+    intro = _intro()
+    _out(args, intro.points(), intro.text(work_folder=str(ws.root)))
+    return EXIT_OK
+
+
 def cmd_connect(args, ws):
     from . import db
+    from .workspace import utc_stamp
+    introduced = ws.config().get("introduced")    # None: nobody connected from this folder before
     candidates = [args.server] if args.server else db.discover()
     if not candidates:
         raise SystemExit("no SQL Server instance found on this machine; pass --server HOST\\INSTANCE")
@@ -74,7 +95,8 @@ def cmd_connect(args, ws):
         ws.ensure()
         from . import drafts
         found = drafts.find_dirs()     # where Cabinet Vision keeps its working copies of scripts
-        ws.save_config({"server": server, "database": args.database, drafts.CONFIG_KEY: found})
+        ws.save_config({"server": server, "database": args.database, drafts.CONFIG_KEY: found,
+                        "introduced": introduced or utc_stamp()})
         info["work_folder"] = str(ws.root)
         info["working_copy_folders"] = found
         # first contact: remember what every original looks like, so status can prove
@@ -88,7 +110,20 @@ def cmd_connect(args, ws):
         info["originals_recorded"] = ops.baseline(ws, live)
         info["kit"] = "cv-ucs-kit " + kit_version()
         info["note"] = BETA_NOTE
-        _out(args, info)
+        info["first_connection"] = not introduced
+        if introduced:
+            info["introduction"] = ("given on first connection (%s); if this user has not had it "
+                                    "from you, print it with: python tools/live.py intro" % introduced)
+            _out(args, info)
+            return EXIT_OK
+        # first connection on this computer: the user has never been told how this works,
+        # so the agent gets the introduction now and gives it before anything else
+        intro = _intro()
+        text = "\n".join(_kv_lines(info) + [
+            "", "FIRST CONNECTION ON THIS COMPUTER. Before you do anything else:", "",
+            intro.text(work_folder=str(ws.root))])
+        info["introduce"] = intro.points()
+        _out(args, info, text)
         return EXIT_OK
     sys.stderr.write("could not open database %s on:\n  %s\n" % (args.database, "\n  ".join(tried)))
     return EXIT_USAGE
@@ -142,6 +177,43 @@ def cmd_write(args, ws):
     from . import ops
     data = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8-sig")
     _out(args, ops.cmd_write(ws, _db(args, ws), args.id, data, force=args.force, dry_run=args.dry_run))
+    return EXIT_OK
+
+
+def cmd_add(args, ws):
+    from . import ops
+    data = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8-sig")
+    res = ops.cmd_add(ws, _db(args, ws), args.name, data, args.lang, type_name=args.type,
+                      apply_class=args.apply_class, apply_to=args.apply_to, prebuild=args.prebuild,
+                      on=args.on, force=args.force, dry_run=args.dry_run)
+    target = "set by its For Each line" if res["language"] == "UCS:M" else "%s: %s" % (
+        res["apply_class"], res["apply_to"])
+    lines = ["id: %s" % res["id"], "name: %s" % res["name"], "language: %s" % res["language"],
+             "type: %s" % res["type"], "target: %s" % target,
+             "state: %s" % ("on" if res["enabled"] else "off"), "position: %s" % res["position"]]
+    if res["dry_run"]:
+        lines.insert(0, "dry run: nothing was changed")
+    if res["forced"]:
+        lines.append("forced: added although the linter reported errors")
+    for f in res["findings"]:
+        lines.append("line %d [%s] %s: %s" % (f["line"], f["rule"], f["severity"], f["message"]))
+    if res["note"]:
+        lines.append(res["note"])
+    lines.append("next step: %s" % res["next_step"])
+    _out(args, res, "\n".join(lines))
+    return EXIT_OK
+
+
+def cmd_switch(args, ws):
+    from . import ops
+    res = ops.cmd_switch(ws, _db(args, ws), args.id, args.state == "on", dry_run=args.dry_run)
+    state = "on" if res["enabled"] else "off"
+    if res["dry_run"]:
+        text = "dry run: nothing was changed; script %d '%s' would be switched %s" % (
+            res["id"], res["name"], state)
+    else:
+        text = "script %d '%s' is now %s\nnext step: %s" % (res["id"], res["name"], state, res["next_step"])
+    _out(args, res, text)
     return EXIT_OK
 
 
@@ -302,6 +374,9 @@ def build_parser():
     p.add_argument("--server", help=r"SQL Server instance, HOST\INSTANCE (default: search this machine)")
     p.add_argument("--database", default="CVData")
 
+    add("intro", cmd_intro, "What to tell the user before the first piece of work: how working with "
+                            "you goes. connect prints it on the first connection.")
+
     p = add("scripts", cmd_scripts, "Copy the installed scripts into the working folder and list them.")
     p.add_argument("--all", action="store_true", help="include switched-off scripts")
 
@@ -321,6 +396,27 @@ def build_parser():
     p.add_argument("id", type=int)
     p.add_argument("--file", required=True, help="file with the new code, or - for standard input")
     p.add_argument("--force", action="store_true", help="save even if the linter reports errors")
+    p.add_argument("--dry-run", action="store_true")
+
+    p = add("add", cmd_add, "Install a new script as a row of the tool's own, last in the list, "
+                            "switched off unless --on.")
+    p.add_argument("--name", required=True, help="name of the new script (at most 61 characters)")
+    p.add_argument("--file", required=True, help="file with the code, or - for standard input")
+    p.add_argument("--lang", required=True, choices=["m", "js"],
+                   help="m: classic macro language; js: JavaScript")
+    p.add_argument("--type", choices=["add", "modify", "delete"], default="modify")
+    p.add_argument("--apply-class", choices=["cabinet", "part"],
+                   help="(js) what the script applies to; a classic script names its own target")
+    p.add_argument("--apply-to", metavar="NAMES",
+                   help="(js) names separated by |, for example DOR|DWR (cabinet default: CAB, any cabinet)")
+    p.add_argument("--prebuild", action="store_true", help="set the script's PreBuild flag")
+    p.add_argument("--on", action="store_true", help="switch it on at once (default: off)")
+    p.add_argument("--force", action="store_true", help="add even if the linter reports errors")
+    p.add_argument("--dry-run", action="store_true")
+
+    p = add("switch", cmd_switch, "Switch a script that add installed on or off.")
+    p.add_argument("id", type=int)
+    p.add_argument("state", choices=["on", "off"])
     p.add_argument("--dry-run", action="store_true")
 
     p = add("restore", cmd_restore, "Switch a copy off and its original back on.")

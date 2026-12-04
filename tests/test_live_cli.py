@@ -60,7 +60,7 @@ class CliCase(unittest.TestCase):
 
     def test_every_command_has_help(self):
         for name in ("connect", "scripts", "review", "show", "fork", "write", "restore", "status",
-                     "probe", "grab", "dump", "system"):
+                     "add", "switch", "probe", "grab", "dump", "system", "intro"):
             with self.assertRaises(SystemExit) as cm, contextlib.redirect_stdout(io.StringIO()):
                 cli.main([name, "--help"])
             self.assertEqual(cm.exception.code, 0, name)
@@ -112,6 +112,52 @@ class CliCase(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse(self.db.get_script(10)["disabled"])
         self.assertTrue(self.db.get_script(copy_id)["disabled"])
+
+    def test_add_from_a_file_then_switch(self):
+        f = Path(self.work) / "new.ucs"
+        f.write_text("If DX > 500 Then\n    DX = 500\nEnd If\n", encoding="utf-8")
+        code, out, err = self.run_cli("add", "--name", "Cli new", "--file", str(f), "--lang", "m")
+        self.assertEqual(code, 0, err)
+        for words in ("name: Cli new", "language: UCS:M", "type: modify", "state: off", "position: last",
+                      "next step:"):
+            self.assertIn(words, out)
+        row = self.db.list_scripts()[-1]
+        self.assertEqual(row["name"], "Cli new")
+        self.assertTrue(row["disabled"])
+        code, out, _ = self.run_cli("--json", "switch", str(row["id"]), "on")
+        self.assertEqual(code, 0)
+        self.assertTrue(json.loads(out)["enabled"])
+        self.assertFalse(self.db.get_script(row["id"])["disabled"])
+        code, out, _ = self.run_cli("switch", str(row["id"]), "off", "--dry-run")
+        self.assertEqual(code, 0)
+        self.assertIn("dry run", out)
+        self.assertFalse(self.db.get_script(row["id"])["disabled"])
+        code, _, _ = self.run_cli("switch", str(row["id"]), "off")
+        self.assertTrue(self.db.get_script(row["id"])["disabled"])
+
+    def test_add_json_dry_run_inserts_nothing(self):
+        f = Path(self.work) / "new.js"
+        f.write_text("// demo\nvar w = _this.DX;\n", encoding="utf-8")
+        code, out, _ = self.run_cli("--json", "add", "--name", "Js new", "--file", str(f), "--lang", "js",
+                                    "--apply-class", "part", "--apply-to", "DOR|DWR", "--type", "add",
+                                    "--dry-run")
+        self.assertEqual(code, 0, out)
+        res = json.loads(out)
+        self.assertTrue(res["dry_run"])
+        self.assertEqual((res["language"], res["apply_to"], res["type"]), ("UCS:JS", "DOR|DWR", "add"))
+        self.assertEqual(len(self.db.rows), 2)
+        self.assertEqual(Workspace(self.work).ledger()["created"], [])
+
+    def test_add_refusal_exit_code_and_switch_of_an_original(self):
+        f = Path(self.work) / "bad.ucs"
+        f.write_text("If DX > 600 Then\n", encoding="utf-8")
+        code, _, err = self.run_cli("add", "--name", "Bad", "--file", str(f), "--lang", "m")
+        self.assertEqual(code, cli.EXIT_REFUSED)
+        self.assertIn("refused", err)
+        self.assertEqual(len(self.db.rows), 2)
+        code, _, err = self.run_cli("switch", "10", "off")
+        self.assertEqual(code, cli.EXIT_REFUSED)
+        self.assertFalse(self.db.get_script(10)["disabled"])
 
     def test_refusal_as_json(self):
         f = Path(self.work) / "new.ucs"
@@ -257,6 +303,58 @@ class CliCase(unittest.TestCase):
         code, out, _ = self.run_cli("--json", "probe", "on")
         self.assertEqual(json.loads(out)["system_names"], 2)
         self.run_cli("probe", "off")
+
+
+    # ------------------------------------------------------------------ the introduction
+    def connect(self, *before):
+        """Run `connect` with the database, the instance search and the folder search faked."""
+        from cvlive import db, drafts
+        olds = (db.Database, db.discover, drafts.find_dirs)
+        db.Database = lambda server, database: self.db
+        db.discover = lambda: [r"localhost\NAME"]
+        drafts.find_dirs = lambda: []
+        try:
+            return self.run_cli(*(before + ("connect",)))
+        finally:
+            db.Database, db.discover, drafts.find_dirs = olds
+
+    def test_first_connection_prints_the_introduction_once(self):
+        code, out, _ = self.connect()
+        self.assertEqual(code, 0)
+        self.assertIn("first connection: True", out)
+        self.assertIn("FIRST CONNECTION ON THIS COMPUTER", out)
+        # what the user must hear before being asked for it
+        for words in ("do not need to program", "in the user's own language", "open any script and close it",
+                      "move a cabinet", "text you did not copy", "clipboard", "never change or delete",
+                      "beta"):
+            self.assertIn(words, out)
+        self.assertIn(str(Path(self.work)), out)             # where the tool keeps its files
+        stamp = Workspace(self.work).config()["introduced"]
+        code, out, _ = self.connect()                        # the second connection: a pointer only
+        self.assertEqual(code, 0)
+        self.assertIn("first connection: False", out)
+        self.assertNotIn("FIRST CONNECTION", out)
+        self.assertIn("live.py intro", out)
+        self.assertEqual(Workspace(self.work).config()["introduced"], stamp)
+
+    def test_first_connection_as_json(self):
+        code, out, _ = self.connect("--json")
+        res = json.loads(out)
+        self.assertTrue(res["first_connection"])
+        self.assertGreaterEqual(len(res["introduce"]["always"]), 3)
+        self.assertGreaterEqual(len(res["introduce"]["live"]), 4)
+        code, out, _ = self.connect("--json")
+        res = json.loads(out)
+        self.assertFalse(res["first_connection"])
+        self.assertNotIn("introduce", res)
+
+    def test_intro_command_any_time(self):
+        code, out, _ = self.run_cli("intro")
+        self.assertEqual(code, 0)
+        self.assertIn("text you did not copy", out)
+        code, out, _ = self.run_cli("--json", "intro")
+        self.assertIn("how", json.loads(out))
+
 
 if __name__ == "__main__":
     unittest.main()

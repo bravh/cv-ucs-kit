@@ -320,6 +320,15 @@ def cmd_lint(args, parser):
     return EXIT_LINT if failed else EXIT_OK
 
 
+def cmd_intro(args, parser):
+    from . import intro
+    if args.json:
+        _json(intro.points())
+    else:
+        _print(intro.text())
+    return EXIT_OK
+
+
 # ---------------------------------------------------------------- parser
 def build_parser():
     fmt = argparse.RawDescriptionHelpFormatter
@@ -373,6 +382,9 @@ def build_parser():
     p.add_argument("file", metavar="FILE")
     p.add_argument("--lang", choices=("m", "js"), help="force the language (default: detect)")
     p.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
+    add("intro", cmd_intro, "What to tell the user before the first piece of work: how working "
+                            "with you goes. Say it once, in the user's language.",
+        "python tools/ucs.py intro", [jp], words=False)
     return top, parsers
 
 

@@ -19,6 +19,12 @@ no network.
 > than the kit said: that is how the kit gets better. The agent is told that the kit is a beta
 > and will say so.
 
+**You do not have to explain anything to the person who will use it.** Before the first piece of
+work the agent introduces itself in the user's own language: no programming is needed, they
+describe what they want, the agent writes and checks the script, and it says in advance what it
+may ask for (open a script and close it, move a cabinet, paste a text they did not copy) and why.
+`python tools/ucs.py intro` prints those points.
+
 ## Why it exists
 
 General AI models do not know this language. They write BASIC (`EndIf`, `' comment`,
@@ -100,12 +106,15 @@ When the agent runs on the same Windows machine as your Cabinet Vision, it can l
 system instead of asking you to describe it. You have to agree first; the agent is told to ask.
 
 ```
-python tools/live.py connect        find the Cabinet Vision database on this machine
+python tools/live.py connect        find the Cabinet Vision database on this machine; the first
+                                    time it also prints the introduction the agent gives you
 python tools/live.py scripts --all  copy your installed scripts to a working folder
 python tools/live.py review         what could be improved, worst first
 python tools/live.py system         catalogs, materials, and your own parameter names
 python tools/live.py fork 123       copy script 123, switch the original off
 python tools/live.py write 456 --file new.ucs    put new code into the copy
+python tools/live.py add --name "My rule" --file new.ucs --lang m   install a new script, last in the list
+python tools/live.py switch 789 on  switch a script that add installed on (or off)
 python tools/live.py restore 123    copy off, original back as it was
 python tools/live.py status         proof that no original script changed
 python tools/live.py probe on       install a short-lived script that reports the real job tree
@@ -116,13 +125,14 @@ What it does to your database, and what it never does:
 
 - `system` only reads: catalogs, materials, and the parameter names stored on your catalog
   cabinets and parts, so the agent can reuse the names you already have.
-- It adds rows of its own: copies of your scripts, and one probe script. It changes the code of
+- It adds rows of its own: copies of your scripts, new scripts you agreed to (`add`, last in
+  the list, switched off until `switch ... on`), and one probe script. It changes the code of
   those rows only.
 - On your own scripts it changes two things: the on/off switch, and the position in the list
   (to put a copy right after its original). It never changes their code and never deletes
   anything. Every row is saved to a file before it is touched, and `status` compares every
   original with what it looked like at first contact.
-- `fork`, `write`, `restore` and `probe` take `--dry-run`: the change is made and undone inside
+- `fork`, `write`, `add`, `switch`, `restore` and `probe` take `--dry-run`: the change is made and undone inside
   one database transaction, so you can see that it would work without changing anything.
 - Cabinet Vision keeps scripts in memory. After a change, open any script in the User Created
   Standards screen and close it again: that saves the list and loads the scripts again.
@@ -139,7 +149,7 @@ What it does to your database, and what it never does:
 
 ## Limits you should know
 
-- This is a beta (version 1.2.0-beta.1). Expect gaps and the odd wrong detail.
+- This is a beta (version 1.2.0-beta.2). Expect gaps and the odd wrong detail.
 - No script produced with this kit has been run by the kit. Cabinet Vision is the only real
   test. Always try a new UCS on a copy of a job first.
 - The live tool was measured on one Cabinet Vision 2026 system with one user. Back up your

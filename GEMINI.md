@@ -11,5 +11,8 @@ automatic changes to cabinets, parts, hardware or machining in Cabinet Vision:
 The kit is a beta. Say so once to the user, and when Cabinet Vision behaves differently from
 what the kit says, believe the program and tell the user what differed.
 
+Before the first piece of work, unasked, tell the user how working with you goes: run
+`python tools/ucs.py intro` and say its points in the user's language, in plain words.
+
 The classic UCS language is not BASIC: `;` starts a comment, `'` starts a string, blocks end with
 `End If`. Do not write it from memory. Full agent instructions: `AGENTS.md`.

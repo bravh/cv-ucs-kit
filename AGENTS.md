@@ -9,6 +9,8 @@ add, change or delete parts, hardware or machining automatically:
 1. Read `SKILL.md` in this folder first and follow its workflow. It is short. The kit is a beta:
    say so once to the user, treat `[open]` and `[shop]` facts as assumptions to test, and when
    Cabinet Vision behaves differently from the kit, believe the program and tell the user.
+   Before the first piece of work, unasked, tell the user how working with you goes: run
+   `python tools/ucs.py intro` and say its points in the user's language, in plain words.
 2. Use the lookup tool for every name before you write it:
    `python tools/ucs.py --help` (Python 3, standard library only, works offline).
 3. Read only the guide under `reference/` that the task needs; `SKILL.md` says which.
@@ -18,7 +20,7 @@ add, change or delete parts, hardware or machining automatically:
 
 Optional, and only on the user's own Windows machine next to their Cabinet Vision database:
 `python tools/live.py --help` reads the installed scripts, the catalogs and the real job tree,
-and changes a script by copying it and switching the original off. Read
+installs a new script, and changes a script by copying it and switching the original off. Read
 `reference/11-live-system.md` in full first, ask the user before the first change, and never
 leave the probe on.
 

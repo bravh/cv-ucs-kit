@@ -64,5 +64,41 @@ class VersionTests(unittest.TestCase):
         self.assertIn("beta", live_cli.BETA_NOTE)
 
 
+class IntroductionTests(unittest.TestCase):
+    """The agent explains by itself how working with it goes; nobody else has to."""
+
+    def test_lookup_tool_prints_the_introduction(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = ucs_cli.main(["intro"])
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        for words in ("ONCE", "without being asked", "in the user's own language", "do not need to program",
+                      "open any script and close it", "move a cabinet", "text you did not copy", "beta"):
+            self.assertIn(words, text)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ucs_cli.main(["intro", "--json"])
+        self.assertEqual(sorted(json.loads(out.getvalue())), ["always", "how", "live", "live_when", "ok"])
+
+    def test_the_introduction_is_plain_and_short(self):
+        from cvucs import intro
+        points = list(intro.ALWAYS) + list(intro.LIVE)
+        self.assertLessEqual(len(points), 10)
+        for p in points:
+            self.assertLessEqual(len(p), 330, p)
+            self.assertTrue(p.isascii(), p)
+            for word in ("python", ".py", "--", "UCS:", "SQL", "row", "ledger"):
+                self.assertNotIn(word, p, "a user does not know %r" % word)
+
+    def test_every_entry_file_tells_the_agent_to_introduce_itself(self):
+        for name in ("SKILL.md", "AGENTS.md", "GEMINI.md", ".github/copilot-instructions.md",
+                     ".cursor/rules/cv-ucs.mdc", "reference/11-live-system.md"):
+            text = " ".join((KIT / name).read_text(encoding="utf-8").split())
+            self.assertIn("ucs.py intro", text.replace('"', "").replace("KIT/", ""), name)
+            self.assertRegex(text, r"user's (own )?language", name)
+            self.assertRegex(text, r"[Uu]nasked|without being asked", name)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -174,6 +174,110 @@ def cmd_write(ws, db, ucs_id, code, force=False, dry_run=False):
             "note": drafts.note(stale), "next_step": NEXT_STEP}
 
 
+# ------------------------------------------------------------------ add
+TYPE_IDS = {"add": 1, "modify": 2, "delete": 3}
+APPLY_TYPES = {"cabinet": 1, "part": 3}
+POSITION = ("last in the list; the user can move it with Up and Down in the User Created Standards "
+            "screen")
+_TARGET_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _apply_names(apply_class, apply_to):
+    """The stored ApplyCondition for a JS script: names joined with '|' (each checked)."""
+    if apply_to is None:
+        if apply_class == "cabinet":
+            return "CAB"
+        raise Refused("a script for parts needs apply_to: the part names it applies to, "
+                      "separated by '|' (for example DOR|DWR).")
+    names = [n.strip() for n in str(apply_to).split("|")]
+    for n in names:
+        if not _TARGET_NAME.match(n):
+            raise Refused("'%s' is not a valid name in apply_to: use letters, digits and underscore, "
+                          "starting with a letter or underscore; separate names with '|'." % n)
+    return "|".join(names)
+
+
+def cmd_add(ws, db, name, code, lang, type_name="modify", apply_class=None, apply_to=None,
+            prebuild=False, on=False, force=False, dry_run=False):
+    """Install a brand-new script as a row of the tool's own, last in the list."""
+    if lang not in ("m", "js"):
+        raise Refused("lang must be 'm' (classic macro language) or 'js' (JavaScript), not %r." % (lang,))
+    if type_name not in TYPE_IDS:
+        raise Refused("type must be add, modify or delete, not %r." % (type_name,))
+    if lang == "m":
+        if apply_class is not None or apply_to is not None:
+            raise Refused("a classic (m) script names its own target in its For Each line; "
+                          "apply_class and apply_to must not be given.")
+        macro_type, apply_type, condition = 0, None, None
+    else:
+        if apply_class not in APPLY_TYPES:
+            raise Refused("a JavaScript script needs apply_class: 'cabinet' or 'part'.")
+        macro_type, apply_type = 1, APPLY_TYPES[apply_class]
+        condition = _apply_names(apply_class, apply_to)
+    name = (name or "").strip()
+    if not name:
+        raise Refused("the script needs a name.")
+    if len(name) > MAX_NAME:
+        raise Refused("the name is %d characters; at most %d are allowed." % (len(name), MAX_NAME))
+    if name.lower() in set(r["name"].lower() for r in db.list_scripts()):
+        raise Refused("a script named '%s' already exists." % name)
+    code = _crlf(code)
+    if not code.strip():
+        raise Refused("the script has no code.")
+    findings = lint_text(code, macro_type)
+    errors = [f for f in findings if f["severity"] == "error"]
+    if errors and not force:
+        raise Refused("the linter found %d error(s); first: line %d [%s] %s. Fix them, or use "
+                      "force to add anyway." % (len(errors), errors[0]["line"],
+                                                errors[0]["rule"], errors[0]["message"]))
+    would_add = baseline(ws, db, dry_run=dry_run)
+    res = db.insert_script({"name": name, "code": code, "type_id": TYPE_IDS[type_name],
+                            "macro_type": macro_type, "apply_type": apply_type,
+                            "apply_condition": condition, "disabled": not on,
+                            "prebuild": bool(prebuild)}, dry_run=dry_run)
+    if not dry_run:
+        ws.add_created({"id": int(res["id"]), "rguid": res["rguid"], "name": name, "kind": "new",
+                        "of": None, "original_disabled": None, "created": _now(),
+                        "status": "on" if on else "off"})
+    from . import drafts
+    stale = drafts.set_aside(ws, name, code, dry_run=dry_run)
+    return {"ok": True, "dry_run": bool(dry_run), "id": int(res["id"]), "name": name,
+            "rguid": res["rguid"], "ordinal": res["ordinal"],
+            "language": "UCS:JS" if macro_type == 1 else "UCS:M", "type": type_name,
+            "apply_class": apply_class, "apply_to": condition if macro_type == 1 else None,
+            "prebuild": bool(prebuild), "enabled": bool(on), "chars": len(code),
+            "findings": findings, "errors": len(errors), "forced": bool(force and errors),
+            "baseline_added": would_add, "working_copies": stale, "note": drafts.note(stale),
+            "position": POSITION, "next_step": NEXT_STEP}
+
+
+# ------------------------------------------------------------------ switch
+def cmd_switch(ws, db, ucs_id, on, dry_run=False):
+    """Switch a row of kind 'new' (made by add) on or off; nothing else."""
+    ucs_id = int(ucs_id)
+    entry = ws.created(ucs_id)
+    if entry is None:
+        raise Refused("row %d is an original; the tool switches an original only as part of fork "
+                      "and restore." % ucs_id)
+    kind = entry.get("kind")
+    if kind == "copy":
+        raise Refused("row %d is a copy made by fork; use restore (a copy and its original must "
+                      "not both be on)." % ucs_id)
+    if kind == "probe":
+        raise Refused("row %d is the probe; use probe on / probe off." % ucs_id)
+    row = db.get_script(ucs_id)
+    if row is None:
+        raise Refused("row %d no longer exists in the database." % ucs_id)
+    if not _same(row["rguid"], entry["rguid"]):
+        raise Refused("row %d no longer carries the rGUID recorded in the ledger; refusing to "
+                      "switch it." % ucs_id)
+    db.set_disabled(ucs_id, not on, rguid=entry["rguid"], dry_run=dry_run)
+    if not dry_run:
+        ws.update_created(ucs_id, status="on" if on else "off")
+    return {"ok": True, "dry_run": bool(dry_run), "id": ucs_id, "name": row["name"],
+            "enabled": bool(on), "next_step": NEXT_STEP}
+
+
 # ------------------------------------------------------------------ restore
 def _find_pair(ws, ucs_id):
     led = ws.ledger()["created"]
