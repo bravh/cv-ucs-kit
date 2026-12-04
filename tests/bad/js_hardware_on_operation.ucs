@@ -1,0 +1,3 @@
+// expect: js-hardware-on-operation
+// Applies to: LEFHBORE operation
+var h = _this.CreateChild(OBJ_HARDWARE, 'SCREW', 'Screw');

@@ -1,0 +1,25 @@
+;Title: Public variable series 1 of 2, peg hole in left end panels
+;Language: UCS:M
+;UCS type: Add
+;Applies to: LU parts (unfinished left ends), only in wall cabinets
+;Pre-Build: no
+;What it does: First of two scripts that share the Public variable PinD (peg hole diameter). Order in the UCS list: this script (left ends), then m-public-series-2-right.ucs (right ends). Both declare PinD the same way, so one name and one default serve the whole series.
+;Parameters by menu: none
+;Assumptions: Each UCS keeps its own PinD in its Public Variables list; once edited there, the list value wins over the code default. Edit PinD in both scripts, or rename it in both. Kit parts catalog 5.3: an end panel has DX = depth, DY = height, so :DX / 2 and :DY / 2 is its centre. [open] _FACEWP = 1 is the face that should be drilled.
+
+For Each LU Part
+  Public PinD<meas> = 5mm ;Peg hole diameter, same declaration in script 2
+  If Cab.CLASS == ASM_CLASS_UPPER Then
+    Dim PegHole As New Hole
+    PegHole.Visible = True
+    PegHole._FACEWP = 1
+    PegHole.DX = PinD
+    PegHole.DY = PinD
+    PegHole.DZ = 10mm
+    PegHole.X = :DX / 2
+    PegHole.Y = :DY / 2
+    PegHole.Z = 0
+    PegHole.AX = 0
+    PegHole.AY = 0
+    PegHole.AZ = 0
+  End If

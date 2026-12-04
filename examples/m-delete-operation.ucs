@@ -1,0 +1,13 @@
+;Title: Delete side line boring on request
+;Language: UCS:M
+;UCS type: Delete
+;Applies to: LFVBORE, LRVBORE operations (the left and right line bores)
+;Pre-Build: no
+;What it does: Removes the front and rear line bores of a cabinet when the cabinet switch "No side boring" is on.
+;Parameters by menu: U_NoSideBore, Boolean, Cabinets, Attribute, False
+;Assumptions: [help] an operation is a valid For Each target and QTY = 0 deletes it. [open] on a cabinet that has no U_NoSideBore the test is false and nothing is deleted.
+
+For Each LFVBORE|LRVBORE Operation
+  If Cab.U_NoSideBore == 1 Then
+    QTY = 0 ;quantity zero deletes the operation
+  End If

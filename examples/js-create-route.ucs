@@ -1,0 +1,25 @@
+//Title: Create a cable slot route under a part
+//Language: UCS:JS
+//UCS type: Add
+//Applies to: FS parts (fixed shelves)
+//Pre-Build: no
+//What it does: Routes a pocket through every fixed shelf: 80 mm across the width, 30 mm front to back, centred across the width and 40 mm from the back edge.
+//Parameters by menu: none
+//Assumptions: No TOOLID is set, so the tool comes from the CNC defaults; add slot.TOOLID = <id of a tool in your tool database> if you need one. Kit parts catalog 5.3: for a shelf DX is the front-to-back depth and DY the width. Kit parts catalog 5.3: X = 0 is the back edge and X = DX the front edge, Y runs left to right (for FS this assumes the same rotation as AS). [open] _FACEWP = 1 is the face of the part. Children made by a script on a part are removed and made again on every build.
+
+var slotW = Imperial(80);                                     // mm to inches, along the width (DY)
+var slot = _this.CreateChild(OBJ_ROUTE, 'CableSlot', 'Cable slot');   // the route is a child of the shelf
+if (slot != null) {                                           // CreateChild can refuse and return null
+    slot.VISIBLE = true;
+    slot.DX = Imperial(30);                                   // along the depth of the shelf
+    slot.DY = slotW;                                          // along the width of the shelf
+    slot.DZ = _this.DZ;                                       // as deep as the shelf is thick: cuts through
+    slot.X = Imperial(40);
+    slot.Y = (_this.DY - slotW) / 2;                          // centred across the width
+    slot.Z = 0;
+    slot.AX = 0;
+    slot.AY = 0;
+    slot.AZ = 0;
+    slot.SetParameter('_FACEWP', 1, VAL_INTEGER);             // work plane: 1 = Face
+    slot.SetParameter('_POCKET', 1, VAL_INTEGER);             // 1 = pocket
+}

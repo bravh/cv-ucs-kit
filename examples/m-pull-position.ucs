@@ -1,0 +1,21 @@
+;Title: Re-position the pull on side-hinged base doors
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: PULL objects (door pulls), only in base cabinets
+;Pre-Build: no
+;What it does: Puts the pull 40 mm from the free edge of the door (the edge opposite the hinges) and 80 mm below the top edge. Doors hinged on top or bottom are left alone.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 6: the pull sits under the door, usual path Cab.Face.DOR_OPEN.DOR.PULL, so : is the door and :: is the opening. Catalog 5.3: a door has DX = width, DY = height. [shop] the hinging parameter HNG is read on the opening (1 left, 2 right) and X, Y of a pull are measured in the door's frame, from the door's bottom left. [open] the pull's own size and rotation are not changed.
+
+For Each PULL Pull
+  If Cab.CLASS == ASM_CLASS_BASE Then
+    If ::HNG == 1 Then ;hinges on the left: the free edge is on the right
+      X = :DX - 40mm
+    End If
+    If ::HNG == 2 Then ;hinges on the right: the free edge is on the left
+      X = 40mm
+    End If
+    If (::HNG == 1) | (::HNG == 2) Then
+      Y = :DY - 80mm ;:DY is the door height
+    End If
+  End If

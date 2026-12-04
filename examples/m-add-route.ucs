@@ -1,0 +1,23 @@
+;Title: Add a cable slot route to fixed shelves
+;Language: UCS:M
+;UCS type: Add
+;Applies to: FS parts (fixed shelves)
+;Pre-Build: no
+;What it does: Routes a pocket through every fixed shelf: 80 mm across the width, 30 mm front to back, centred across the width and 40 mm from the back edge.
+;Parameters by menu: none
+;Assumptions: No TOOLID is set, so the tool comes from the CNC defaults; add CableSlot.TOOLID = <id of a tool in your tool database> if you need a specific one. Kit parts catalog 5.3: for a shelf DX is the front-to-back depth and DY the width, so the slot is placed in those axes. Kit parts catalog 5.3: X = 0 is the back edge and X = DX the front edge, Y runs left to right (for FS this assumes the same rotation as AS). [open] _FACEWP = 1 is the face of the part as CV numbers its faces.
+
+For Each FS Part
+  Dim CableSlot As New Route
+  CableSlot.Visible = True
+  CableSlot._FACEWP = 1 ;work plane: 1 = Face
+  CableSlot.DX = 30mm ;along the depth of the shelf
+  CableSlot.DY = 80mm ;along the width of the shelf
+  CableSlot.DZ = :DZ ;depth = thickness of the shelf (:DZ = the shelf), so it cuts through
+  CableSlot.X = 40mm
+  CableSlot.Y = (:DY - DY) / 2 ;centred: shelf width minus slot width, halved
+  CableSlot.Z = 0
+  CableSlot.AX = 0
+  CableSlot.AY = 0
+  CableSlot.AZ = 0
+  CableSlot._POCKET = 1 ;1 = pocket (remove all the material inside)

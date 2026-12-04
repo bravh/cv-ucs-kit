@@ -1,0 +1,11 @@
+{
+  "name": "cv-ucs-kit-marketplace",
+  "owner": { "name": "cv-ucs-kit contributors" },
+  "plugins": [
+    {
+      "name": "cv-ucs-kit",
+      "source": "./",
+      "description": "Write correct Cabinet Vision User Created Standards (UCS) in the classic macro language and in JavaScript."
+    }
+  ]
+}

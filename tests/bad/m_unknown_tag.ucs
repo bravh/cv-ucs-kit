@@ -1,0 +1,3 @@
+; expect: m-unknown-tag
+For Each CAB Assembly
+  X<money> = 5

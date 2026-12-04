@@ -1,0 +1,18 @@
+;Title: Pre-Build switch for no back panel
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: every cabinet (For Each CAB Assembly)
+;Pre-Build: yes
+;What it does: Asks "No back panel?" on every cabinet and, when the answer is yes, sets the back type to No Back before the cabinet is built. Tick Pre-Build for this UCS in the User Created Standards list, because the back type changes how the parts are built.
+;Parameters by menu: none
+;Assumptions: [help] BKTYPE values: 0 Unfinished, 1 Finished, 5 No Back. Switching the answer back to no does not restore the back type; reset it by hand.
+
+For Each CAB Assembly
+  If U_NoBack == null Then ;create the question once
+    U_NoBack<bool> = False
+    U_NoBack<style> = 1
+    U_NoBack<desc> = 'No back panel?'
+  End If
+  If U_NoBack == 1 Then
+    BKTYPE = 5 ;5 = No Back
+  End If

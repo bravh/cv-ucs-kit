@@ -1,0 +1,3 @@
+// expect: js-ucs-m-syntax
+Dim H As New Hardware
+_this.DX = 1;

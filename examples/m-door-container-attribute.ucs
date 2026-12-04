@@ -1,0 +1,15 @@
+;Title: Note attribute on every door container
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: DOR parts (the door container, not the S_DSLAB board)
+;Pre-Build: no
+;What it does: Gives every door a text attribute "Door note", created once so the user's text survives. Attributes and settings that belong to the whole door (hinging, pull, hinges) go on the DOR container; what is cut (comment, banding, routes) goes on the S_DSLAB board.
+;Parameters by menu: none
+;Assumptions: [open] whether a text the user types into an attribute that a script created on a door is kept after the door is rebuilt.
+
+For Each DOR Part
+  If U_DoorNote == null Then
+    U_DoorNote<text> = 'None'
+    U_DoorNote<style> = 1
+    U_DoorNote<desc> = 'Door note'
+  End If

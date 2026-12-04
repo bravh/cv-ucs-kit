@@ -1,0 +1,15 @@
+//Title: Read and write parameters, with mm and inch conversion
+//Language: UCS:JS
+//UCS type: Modify
+//Applies to: AS parts (adjustable shelves)
+//Pre-Build: no
+//What it does: In cabinets wider than 800 mm, makes the adjustable shelf 5 mm shallower (front to back) and records the original depth in the parameter U_OldDepth. Shows both ways to read and to write a parameter, and the mm to inch conversion.
+//Parameters by menu: none
+//Assumptions: Kit parts catalog 5.3: for AS and FS shelves DX is the front-to-back depth, DY the width across the opening. The API works in inches, so mm go in through Imperial() and come out through Metric().
+
+var cabWidthMM = Metric(_cab.GetParameterValue('DX'));        // read by method: inches in, mm out
+if (cabWidthMM > 800) {
+    var oldDepth = _this.DX;                                  // read by shorthand property (inches)
+    _this.SetParameter('U_OldDepth', oldDepth, VAL_MEASUREMENT);   // write by method, still inches
+    _this.DX = oldDepth - Imperial(5);                        // write by property: 5 mm turned into inches
+}

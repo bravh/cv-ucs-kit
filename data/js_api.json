@@ -1,0 +1,3131 @@
+{
+ "source": "Tips_Tricks_FAQs/UCS/JavaScript_User_Created_Standards/** (help); CV-2026-API-Bridge CV_API_DOCUMENTATION.md (probed)",
+ "generated": "2026-12-04",
+ "count": 466,
+ "objects": {
+  "Assembly": {
+   "description": "CABINET VISION assembly tree objects, exposed in a managed API as the CMAssembly class (help: JavaScript_Object_Model.htm). The properties are shorthand methods for getting and setting common parameters; methods cover more complex operations. In a UCS:JS the runtime is primed with two Assembly objects: the current assembly (_cab) and the current For Each object (_this). Probed: _cab only exists when a job is open and follows the user's selection; lengths are in inches; setting DX/DY/DZ/X/Y/Z changes the assembly immediately but children stay stale until Update Job.",
+   "properties": [
+    {
+     "name": "NAME",
+     "type": "VAL_TEXT",
+     "description": "Name",
+     "source": "help"
+    },
+    {
+     "name": "DESC",
+     "type": "VAL_TEXT",
+     "description": "Description",
+     "source": "help"
+    },
+    {
+     "name": "COMMENT",
+     "type": "VAL_TEXT",
+     "description": "Comment",
+     "source": "help"
+    },
+    {
+     "name": "CLASS",
+     "type": "VAL_INTEGER",
+     "description": "Object class represented by one of the Object Class constants",
+     "source": "help"
+    },
+    {
+     "name": "TYPE",
+     "type": "VAL_INTEGER",
+     "description": "Object type represented by one of the Object Type constants",
+     "source": "help"
+    },
+    {
+     "name": "X",
+     "type": "VAL_MEASUREMENT",
+     "description": "X position\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "Y",
+     "type": "VAL_MEASUREMENT",
+     "description": "Y position\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "Z",
+     "type": "VAL_MEASUREMENT",
+     "description": "Z position\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "DX",
+     "type": "VAL_MEASUREMENT",
+     "description": "Width\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "DY",
+     "type": "VAL_MEASUREMENT",
+     "description": "Height/length\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "DZ",
+     "type": "VAL_MEASUREMENT",
+     "description": "Depth/thickness\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "AX",
+     "type": "VAL_DEGREES",
+     "description": "X rotation",
+     "source": "help"
+    },
+    {
+     "name": "AY",
+     "type": "VAL_DEGREES",
+     "description": "Y rotation",
+     "source": "help"
+    },
+    {
+     "name": "AZ",
+     "type": "VAL_DEGREES",
+     "description": "Z rotation",
+     "source": "help"
+    },
+    {
+     "name": "QTY",
+     "type": "VAL_INTEGER",
+     "description": "Quantity",
+     "source": "help"
+    },
+    {
+     "name": "VISIBLE",
+     "type": "VAL_BOOL",
+     "description": "Object visible",
+     "source": "help"
+    },
+    {
+     "name": "BAND",
+     "type": "VAL_TEXT",
+     "description": "Part banding definition",
+     "source": "help"
+    },
+    {
+     "name": "REPT",
+     "type": "VAL_INTEGER",
+     "description": "Line bor repeat count",
+     "source": "help"
+    },
+    {
+     "name": "SPCNG",
+     "type": "VAL_MEASUREMENT",
+     "description": "Line bore spacing\nProbed: lengths are in inches.",
+     "source": "help"
+    },
+    {
+     "name": "_EDGWP",
+     "type": "VAL_INTEGER",
+     "description": "Edge work plane",
+     "source": "help"
+    },
+    {
+     "name": "TOOLID",
+     "type": "VAL_INTEGER",
+     "description": "Operation tool ID",
+     "source": "help"
+    },
+    {
+     "name": "IJNT",
+     "type": "VAL_INTEGER",
+     "description": "Intelli-Joint ID",
+     "source": "help"
+    },
+    {
+     "name": "IJLOCAL",
+     "type": "VAL_BOOL",
+     "description": "Intelli-Joint local scope",
+     "source": "help"
+    },
+    {
+     "name": "_CONNID",
+     "type": "VAL_INTEGER",
+     "description": "Connection ID",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "AddCAD",
+     "signature": "AddCAD(int axis, CMCad???? object)",
+     "returns": "",
+     "description": "Adds a CAD object to the dynamic CAD layer. CAD objects added to this layer follow the same scope rules as other UCS generated objects, they are temporary and cannot be modified. The CAD will be regenerated each time the UCS is executed.\nFor top level assemblies the dynamic CAD is more permanent, as with other top level assembly UCS modifications. Extreme care must be taken as adding CAD constantly will duplicate the CAD objects and result in CVJ and memory bloat, causing performance and stability issues. A function RemoveCAD(axis) can be used to remove the dynamic CAD on top level assemblies.\nNote: This function requires a x2D CAD license and will return false if not licensed.\nExample:\nvar line = _cvSystem.CreateObject('cvLine');\n_this.AddCAD(AXIS_XY, line);\nParameters: int axis - The object axis the CAD is applied to; CVCad???? object - CAD Object to be added to the dynamic CAD layer\nProbed: UCS usage AddCAD(AXIS_XY, textBox) with objects from _cvSystem.CreateObject('cvTextBox'); signature (int, object).",
+     "source": "help"
+    },
+    {
+     "name": "CreateChild",
+     "signature": "CreateChild(long type, string name[, string description])",
+     "returns": "CVAsmManaged object.the returnobject is the newly created child, rather than the object that the method was called on.",
+     "description": "Returns a new object as a child of the current _this object.Creates a child of the object it is called on, not always _this.\nexample:\nvar FS = _this.CreateChild(OBJ_PART, 'FS', 'JS Fixed Shelf');\nParameters: long type - Assembly type defined by one of the following constants / OBJ_ASSEMBLY / OBJ_OPENING / OBJ_PART / OBJ_DOOR / OBJ_DRWFRONT / OBJ_MOLDING / OBJ_NGACSRY / OBJ_HARDWARE / OBJ_PULL / OBJ_GUIDE / OBJ_HINGE / OBJ_HINGEPLATE / OBJ_OPERATION / OBJ_HOLE / OBJ_HOLEMASTER / OBJ_DEPDADO / OBJ_DEPDADOMASTER / OBJ_DADO / OBJ_DADOMASTER / OBJ_LINEBORE / OBJ_LBOREMASTER / OBJ_BLINDDADO / OBJ_DOVETAIL / OBJ_IJOINT / OBJ_CONNECTION / OBJ_ROUTE / OBJ_ACAMDWG / OBJ_LINE / OBJ_ARC; string name - Name for the object; string description[optional] - Optional description for the object\nProbed: signature (int,string[,string]) -> CMAssembly; returned null for type 1 on a cabinet; UCS scripts use CreateChild(OBJ_DADO, 'DADOEX1', 'JS Dado') on a part, which works there.",
+     "source": "help"
+    },
+    {
+     "name": "CreateChoiceList",
+     "signature": "CreateChoiceList(string name, string choicelist, WORD type)",
+     "returns": "void",
+     "description": "Creates a choice list for the given parameter\nexample:\n_this.CreateChoiceList('PAR_CHOICE', 'Medium=50|Big=99|Small=1', VAL_INTEGER);\nParameters: string name - Parameter name; string choicelist - Pipe separated list of (description | value) pairs; WORD type - Parameter type represented by the Parameter Type constants\nProbed: CreateChoiceList(name, 'A;B;C', ushort) creates the parameter (the probe used ';' as separator; the help documents '|' separated description=value pairs, which wins). SetChoiceValue(name,'B') read back 0 (semantics unclear).",
+     "source": "help"
+    },
+    {
+     "name": "Evaluate",
+     "signature": "Evaluate(string equation)",
+     "returns": "variant - result of equation (default to null on error)",
+     "description": "Evaluate a CV equation utilizing object parameters\nexample:\nvar volume = _this.Evaluate('DX * DY * DZ');\nParameters: string equation - CV equation formula\nProbed: CV expression engine, e.g. DX*2, Name, CABNO (cabinet number), _CATALOG, DoorStyleID('...'), imp(110).",
+     "source": "help"
+    },
+    {
+     "name": "EvaluateCondition",
+     "signature": "EvaluateCondition(string condition)",
+     "returns": "bool - evaluation true or false",
+     "description": "Evaluate a CV condition utilizing object parameters\nexample:\nvar result = _this.EvaluateCondition('DY > 5');\nParameters: string condition - CV condition formula\nProbed: e.g. DX>1.",
+     "source": "help"
+    },
+    {
+     "name": "FindAssembly",
+     "signature": "FindAssembly(string path)",
+     "returns": "CVAsmManaged - reference to the located object else null",
+     "description": "Locate an assembly utilizing the CV object path\nexample:\nvar result = _this.FindAssembly(':AS@3');\nParameters: string path - CV relative object path\nProbed: returned null for 'Case' (semantics unknown).",
+     "source": "help"
+    },
+    {
+     "name": "FormatText",
+     "signature": "FormatText(string format)",
+     "returns": "string",
+     "description": "Format text utilizing the CV text variable parameter substitution mechanism\nexample:\nvar result = _this.FormatText('WIDTH{DX}');\nParameters: string format - CV text parameter format definition\nProbed: {Name} {DX} placeholders; prints mm.",
+     "source": "help"
+    },
+    {
+     "name": "GetChildren",
+     "signature": "GetChildren()",
+     "returns": "System::Collections::Generic::List - array of CVAsmManaged child objects",
+     "description": "Return a collection of object tree children of the current object.\nNote: as CV exposes a .NET API this will return a .NET List object and not the native JavaScript array.\nexample:\nvar result = _this.GetChildren();\nFor a basic cabinet this will return [Case, Interior, Face]\nProbed: the returned List supports .Count and [i].",
+     "source": "help"
+    },
+    {
+     "name": "GetChildren",
+     "signature": "GetChildren(string filter)",
+     "returns": "System::Collections::Generic::List - array of CVAsmManaged child objects",
+     "description": "Return a collection of object tree children of the current object using a filter. The filter can include wild cards ? and *. There can also be multiple filters separated by the | symbol.\nNote: as CV exposes a .NET API this will return a .NET List object and not the native JavaScript Array.\nexample:\nvar result = _this.GetChildren('face|?c*');\nFor a basic cabinet this will return [Case, Face]\nParameters: string filter - Name filter, optionally separated with a pipe, using full names or wild card characters\nProbed: the returned List supports .Count and [i].",
+     "source": "help"
+    },
+    {
+     "name": "GetDescendants",
+     "signature": "GetDescendants()",
+     "returns": "System::Collections::Generic::List - array of CMAssembly all descendant objects",
+     "description": "Return a deep dive collection of object tree children of the current object.\nNote: as CV exposes a .NET API this will return a .NET List object and not the native JavaScript array.\nexample:\nvar result = _this.GetDescendants();\nFor a basic cabinet this will return all the assembly tree objects below the cabinet\nProbed: the returned List supports .Count and [i].",
+     "source": "help"
+    },
+    {
+     "name": "GetDescendants",
+     "signature": "GetDescendants(string filter)",
+     "returns": "System::Collections::Generic::List - array of CMAssembly all descendant objects",
+     "description": "Return a deep dive collection of object tree children of the current object using a filter. The filter can include wild cards ? and *. There can also be multiple filters separated by the | symbol (see GetChildren(string filter).\nNote: as CV exposes a .NET API this will return a .NET List object and not the native JavaScript Array.\nexample:\nvar result = _this.GetDescendants('AS');\nFor a basic cabinet this will return a list of AS (adjustable shelf) objects\nProbed: the returned List supports .Count and [i].",
+     "source": "help"
+    },
+    {
+     "name": "GetFirstChild",
+     "signature": "GetFirstChild()",
+     "returns": "CVAsmManaged - reference to the first child object else null",
+     "description": "Return the first object tree child of the current object\nexample:\nvar result = _this.GetFirstChild();",
+     "source": "help"
+    },
+    {
+     "name": "GetNextSibling",
+     "signature": "GetNextSibling()",
+     "returns": "CMAssembly- reference to the sibling object else null",
+     "description": "Return the next sibling in the object tree from the given object\nexample:\nvar result= _this.GetNextSibling();",
+     "source": "help"
+    },
+    {
+     "name": "GetParameterValue",
+     "signature": "GetParameterValue(string name[, bool local])",
+     "returns": "variant - value of parameter else null on invalid parameter",
+     "description": "Return the value of the given parameter\nexample:\nvar result = _this.GetParameterValue('DX');\nvar resultlocal = _this.GetParameterValue('DX', true);\nParameters: string name - Parameter name; bool local[optional] - Specify if the parameter search is limited to the current object of not. If false, the search will traverse up the object tree to find the parameter, if true, the search will be limited to the current object. Defaults to false if not specified.\nProbed: returns null when the parameter is missing.",
+     "source": "help"
+    },
+    {
+     "name": "GetParent",
+     "signature": "GetParent()",
+     "returns": "CMAssembly- reference to the parent else null",
+     "description": "Return the parent of the current object\nexample:\nvar result = _this.GetParent();",
+     "source": "help"
+    },
+    {
+     "name": "GetShape",
+     "signature": "GetShape([int axis])",
+     "returns": "CMShape - reference to a shape object",
+     "description": "Return the shape of the current object. For an object without a shape the shape will be a rectangle.\nNote: This function requires a xShaping license and will return null if not licensed.\nexample:\nvar shape = _this.GetShape();\nvar axisshape = _this.GetShape(TMPL_XZ);\nProbed: GetShape().Parse(xml); SetShape(1, s) applies a new outline. The help example uses TMPL_XZ, which is not among the documented axis constants (AXIS_XY=1, AXIS_XZ=2, AXIS_ZY=3).",
+     "source": "help"
+    },
+    {
+     "name": "HasParameter",
+     "signature": "HasParameter(string name)",
+     "returns": "bool - true if it exists else false",
+     "description": "Determine if the given parameter exists on the current object\nexample:\nvar result = _this.HasParameter('DX');\nParameters: string name - Parameter name",
+     "source": "help"
+    },
+    {
+     "name": "IsShaped",
+     "signature": "IsShaped()",
+     "returns": "bool - true if object is shaped else false",
+     "description": "Determine if the object is shaped\nexample:\nvar result = _this.IsShaped();",
+     "source": "help"
+    },
+    {
+     "name": "ModifyParameter",
+     "signature": "ModifyParameter(string name, WORD action, Object value)",
+     "returns": "void",
+     "description": "Modify a parameter style or description.\nexample:\n_this.ModifyParameter('MYPARM', PARMOD_STYLE, PARSTYLE_ATTRIBUTE);\nParameters: string name - Parameter name; WORD action - Modification type defined by one of the following constants / PARMOD_DESC / PARMOD_TYPE / PARMOD_STYLE; Object value - If action is equal to PARMOD_DESC then value represents text for the new description. / If action is equal to PARMOD_TYPE then value represents one of the data type enumeration values. / If action is equal to PARMOD_STYLE then value represents on of the following parameter style constants. / PARSTYLE_DEFAULT / PARSTYLE_ATTRIBUTE / PARSTYLE_NOTE\nProbed: signature (string, ushort, object); signature only.",
+     "source": "help"
+    },
+    {
+     "name": "QueryID",
+     "signature": "QueryID(WORD type, string name)",
+     "returns": "long - ID of the requested resource.Returns 0 if nothing was found.",
+     "description": "Query the database ID for the given resource type and name\nexample:\nvar result = _this.QueryID(key, value)\nParameters: WORD type - ID query type defined by one of the following constants / ID_ASSEMBLYCONSTRUCTION / ID_ASEMBLYESCHEDULE / ID_CLOSETRODSCHEDULE / ID_COLORSCHEDULE / ID_CONNECTION / ID_DOORSCHEDULE / ID_DOORSTYLE / ID_DRAWERCONSTRUCTION / ID_DRAWERSCHEDULE / ID_FINISH / ID_GUIDESCHEDULE / ID_HINGESCHEDULE / ID_IJOINT / ID_MATERIAL / ID_MOLDINGSCHEDULE / ID_PULLSCHEDULE / ID_ROLLOUTCONSTRUCTION / ID_ROLLOUTSCHEDULE / ID_ROOMSCHEDULE / ID_SLIDERAILSCHEDULE / ID_TEXTURE / ID_TOPCONSTRUCTION / ID_TOPSCHEDULE / ID_WIREBASKETSCHEDULE; string name - Name of the requested resource\nProbed: returned 0 for everything tried.",
+     "source": "help"
+    },
+    {
+     "name": "RemoveCAD",
+     "signature": "RemoveCAD(int axis)",
+     "returns": "void",
+     "description": "Removes the dynamic CAD on the given axis. This function is not really useful for CAD on parts, but it provides a way to remove CAD from the top level assemblies where the dynamic CAD is more permanent\nNote: This function requires a x2D CAD license.\nExample:\n_this.RemoveCAD();",
+     "source": "help"
+    },
+    {
+     "name": "RemoveParameter",
+     "signature": "RemoveParameter(string name)",
+     "returns": "void",
+     "description": "Remove the given parameter from the current object.\nexample:\n_this.RemoveParameter('PAR_MY');\nParameters: string name - Parameter name\nProbed: verified.",
+     "source": "help"
+    },
+    {
+     "name": "RemoveShape",
+     "signature": "RemoveShape()",
+     "returns": "void",
+     "description": "Removes the current shape and set the object to the default cube\nNote: This function requires a xShaping license.\nexample:\n_this.RemoveShape();\nProbed: takes no arguments; a zero-argument probe executes it.",
+     "source": "help"
+    },
+    {
+     "name": "ReplacePart",
+     "signature": "ReplacePart(string librarypart)",
+     "returns": "bool - true on success else false",
+     "description": "Replace the current object with a library object\nexample:\n_this.ReplacePart('Custom Cabinets\\\\Special End');\nParameters: string librarypart - Path of the desired library part, catalog+part path\nProbed: untested.",
+     "source": "help"
+    },
+    {
+     "name": "SetChoiceValue",
+     "signature": "SetChoiceValue(string name, variant value)",
+     "returns": "void",
+     "description": "Set the value on a choice parameter. Defaults to the first item in the list if the value doesn't match.\nexample:\n_this.SetChoiceValue('PAR_CHOICE', 99);\nParameters: string name - Parameter name; variant value - Parameter choice value\nProbed: see CreateChoiceList; read-back after SetChoiceValue(name,'B') was 0 (semantics unclear).",
+     "source": "help"
+    },
+    {
+     "name": "SetMaterial",
+     "signature": "SetMaterial(variant value)",
+     "returns": "bool - true on success else false",
+     "description": "Set the material on the current object.\nexample:\n_this.SetMaterial('3/4 Oak Ply');\nParameters: variant value - Desired material defined by name or ID\nProbed: 1 argument; threw 'External component has thrown an exception' with a bogus argument; needs a real material name.",
+     "source": "help"
+    },
+    {
+     "name": "SetParameter",
+     "signature": "SetParameter(string name, variant value[, WORD type])",
+     "returns": "void",
+     "description": "Set a parameter with a value\nexample:\n_this.SetParameter('PAR_MY', 23.5);\nParameters: string sParameter - Parameter name; variant pValue - Parameter value; WORD nType[optional] - Parameter type represented by the Parameter Type constants (defaults to VAL_MEASUREMENT if not specified)\nProbed: UCS scripts use SetParameter(name, value, VAL_MEASUREMENT) (3rd arg = value type). Probed signature form (string, string[, string[, ushort]]); the 2-arg form adds/updates.",
+     "source": "help"
+    },
+    {
+     "name": "SetParameter",
+     "signature": "SetParameter(string name, string equation[, string condition][, WORD type])",
+     "returns": "void",
+     "description": "Set a parameter with an equation\nexample:\n_this.SetParameter('MY-PAR', DX / 2);\nParameters: string name - Parameter name; string equation - ; string condition - Parameter condition (defaults to '1' if not specified); WORD nType - Parameter type represented by the Parameter Type constants (defaults to VAL_MEASUREMENT if not specified)\nProbed: UCS scripts use SetParameter(name, value, VAL_MEASUREMENT) (3rd arg = value type). Probed signature form (string, string[, string[, ushort]]); the 2-arg form adds/updates.",
+     "source": "help"
+    },
+    {
+     "name": "SetParent",
+     "signature": "SetParent(CMAssembly parent)",
+     "returns": "void",
+     "description": "Set a new parent for the current object\nexample:\n_this.SetParent(_cab);\nParameters: CMAssemblyparent - CV object representing the new parent\nProbed: untested.",
+     "source": "help"
+    },
+    {
+     "name": "SetShape",
+     "signature": "SetShape(int axis, CMShapeshape)",
+     "returns": "bool - true on success else false for invalid shape",
+     "description": "Set a shape on the current object. Shape objects added to this layer follow the same scope rules as other UCS generated objects, they are temporary and cannot be modified. The shape will be regenerated each time the UCS is executed.\nFor top level assemblies the shape is more permanent, as with other top level assembly UCS modifications. A function RemoveShape() can be used to remove the shape on top level assemblies.\nNote: This function requires a xShaping license and will return false if not licensed.\nexample:\n_this.SetShape(AXIS_XY, shape);\nParameters: int axis - The object axis the shape is applied to (see CVShapeManaged); CMShape shape - Object representing a shape to apply to the current object\nProbed: SetShape(axis, CMShape) with AXIS_XY=1 XZ=2 ZY=3.",
+     "source": "help"
+    }
+   ]
+  },
+  "Shape": {
+   "description": "CABINET VISION shape, exposed as the managed class CMShape (help: JavaScript_Shape_Object.htm). Obtained with _this.GetShape() or created with _cvSystem.CreateObject('cvShape'). Requires the xShaping multiplier (returns null / false when not licensed). UCS that manipulate the shape of top level objects (cabinet, counter top) should typically be Pre-Build, and modifications to top level objects are permanent (not rebuilt).",
+   "properties": [
+    {
+     "name": "Axis",
+     "type": "Shape axis (AXIS_XY, AXIS_XZ, AXIS_ZY)",
+     "description": "int",
+     "source": "help"
+    },
+    {
+     "name": "Closed",
+     "type": "Shape is closed loop",
+     "description": "bool",
+     "source": "help"
+    },
+    {
+     "name": "Count",
+     "type": "Number of edges",
+     "description": "int",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "AddArc3Pt",
+     "signature": "AddArc3Pt(double x1, double y1, double x2, double y2, double x3, double y3)",
+     "returns": "void",
+     "description": "Add an arc to the current shape specified by a start, arc and end position\nExample:\nshape.AddArc3Pt(0, 10, 14, 12, 18, 10);\nParameters: double x1 - Arc start X position; double y1 - Arc start Y position; double x2 - Point on arc X position; double y2 - Point on arc Y position; double x3 - Arc end X position; double y3 - Arc end Y position\nProbed: AddArc3Pt(x1,y1,x2,y2,x3,y3).",
+     "source": "help"
+    },
+    {
+     "name": "AddArcRad",
+     "signature": "AddArcRad(double x, double y, double radius, double a1, double a2)",
+     "returns": "void",
+     "description": "Add an arc to the current shape specified by the center X.Y position, radius and start and end angle\nExample:\nshape.AddArcRad(6, 9, 1, 90, 180);\nParameters: double x - Arc center X position; double y - Arc center Y position; double radius - Arc radius; double a1 - Arc start angle (degrees); double a2 - Arc end angle (degrees)\nHelp and probed notes disagree: the probed notes list AddArcRad(x1,y1,x2,y2,r) (x1,y1,x2,y2 and radius); the help signature above, with a center, radius and start/end angles, is the one recorded and trusted.",
+     "source": "help"
+    },
+    {
+     "name": "AddLine",
+     "signature": "AddLine(double x1, double y1, double x2, double y2)",
+     "returns": "void",
+     "description": "Add a line to the shape specified by start and end X,Y position\nExample:\nshape.AddLine(5, 9, 5, 6);\nParameters: double x1 - Value representing the line start X position; double y1 - Value representing the line start Y position; double x2 - Value representing the line end X position; double y2 - Value representing the line end Y position\nProbed: AddLine(x1,y1,x2,y2).",
+     "source": "help"
+    },
+    {
+     "name": "Boolean",
+     "signature": "Boolean(string action, cvShape shape)",
+     "returns": "void",
+     "description": "Perform a geometry boolean operation between the current shape and a second shape.\nexample:\nshape.Boolean('sub', notch);\nParameters: string action - Value representing the operation to perform / add - add shape to the current shape / 'sub' - subtract shape from the current shape; cvShape shape - Object representing operand geometry\nProbed: Boolean(op:string, CMShape).",
+     "source": "help"
+    },
+    {
+     "name": "Check",
+     "signature": "Check(bool closed[optional], bool message)",
+     "returns": "int - Error status (0 = no error)\nEmpty - No geometry found\nNot Closed - closed specified but geometry is open\nToo Many - too many geometry loops located\nGeometry - error locating loops (likely crossed geometry)",
+     "description": "Check the shape geometry for validity with optional error message display.\nExample:\nshape.Check(true, true);\nParameters: bool closed - Geometry must form a closed loop; bool message (optional, default = false); - Display a message box indicating the error\nProbed: Check(bool[,bool]).",
+     "source": "help"
+    },
+    {
+     "name": "GetSideType",
+     "signature": "GetSideType(int edge)",
+     "returns": "int - Object side type as documented in the Constants above",
+     "description": "Returns the object (assembly, door, counter top) side type as defined by the Constants above\nExample:\nvar type = shape.GetSideType(2);\nParameters: int edge - Zero based index of the shape edge",
+     "source": "help"
+    },
+    {
+     "name": "Parse",
+     "signature": "Parse(string xml)",
+     "returns": "void",
+     "description": "Parse shape specified as XML data (see ToXML).\nExample:\nshape.Parse(xml);\nParameters: string xml - XML data representing shape geometry\nProbed: shape XML is in mm, omitted coordinate = 0: <template firstid=\"1\" unit=\"mm\"><geometry><entity id=\"1\" type=\"line2d\"><begin><x>0</x><y>0</y></begin><end><x>420.7</x><y>0</y></end></entity>...</geometry><relations></relations></template>; entities may carry <parameters> (!MACSID, _SIDET, _BLDTYPE) and <reflist>; reversed=\"true\" appears on some.",
+     "source": "help"
+    },
+    {
+     "name": "Reset",
+     "signature": "Reset()",
+     "returns": "void",
+     "description": "Reset the shape removing all geometry\nExample:\nshape.Reset();",
+     "source": "help"
+    },
+    {
+     "name": "SetSideType",
+     "signature": "SetSideType(int edge, int type)",
+     "returns": "void",
+     "description": "Set the object side type as defined by the Constants above.\nexample:\nshape.SetSideType(2, TOP_SIDE_Splash);\nParameters: int edge - Zero based index of the shape edge; int type - Object side type as documented in the Constants above",
+     "source": "help"
+    },
+    {
+     "name": "ToXML",
+     "signature": "ToXML()",
+     "returns": "string - Shape data as XML format",
+     "description": "Write the shape to XML data format (the same as is used by CV to transfer geometry to S2M). This is useful for analyzing the core shape data.\nPro Tip: The XML data can be copied to the clipboard and then pasted into a text editor like Notepad for analysis.\nExample:\nvar check = shape.Check(true);\nif ( var != 0 )\n{\n_cvSystem.CopyToClipboard(shape.ToXML());\nalert('Shape Error : ' + check + '\\nThe shape has been copied to the clipboard ' +\n'and can be pasted into Notepad for analysis');\n}\nProbed: see Parse for the XML layout (mm).",
+     "source": "help"
+    }
+   ]
+  },
+  "CadLine": {
+   "description": "2D CAD line object, exposed as the CMCadLine class (help: JavaScript_CAD_Objects/CAD.htm). Create with _cvSystem.CreateObject('cvLine'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "X1",
+     "type": "double",
+     "description": "Start X position",
+     "source": "help"
+    },
+    {
+     "name": "Y1",
+     "type": "double",
+     "description": "Start Y position",
+     "source": "help"
+    },
+    {
+     "name": "X2",
+     "type": "double",
+     "description": "End X position",
+     "source": "help"
+    },
+    {
+     "name": "Y2",
+     "type": "double",
+     "description": "End Y position",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Line color",
+     "source": "help"
+    },
+    {
+     "name": "LineWidth",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line width type (points)",
+     "source": "help"
+    },
+    {
+     "name": "LineType",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line type",
+     "source": "help"
+    },
+    {
+     "name": "DashScale",
+     "type": "double - default = 1",
+     "description": "Line dash scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "GetAngle",
+     "signature": "GetAngle()",
+     "returns": "double - direction angle of the line in degrees",
+     "description": "Returns the direction angle of the line in degrees.\nexample:\nvar dir = line.GetAngle();",
+     "source": "help"
+    },
+    {
+     "name": "GetLength",
+     "signature": "GetLength()",
+     "returns": "double - length of the line",
+     "description": "Returns the length of the line.\nexample:\nvar length = line.GetLength();",
+     "source": "help"
+    },
+    {
+     "name": "Set",
+     "signature": "Set(double x1, double y1, double x2, double y2)",
+     "returns": "",
+     "description": "Set a line by its start point and end point.\nexample:\nline.Set(0, 0, 10, 5);\nParameters: double x1 - Line start X position; double y1 - Line start Y position; double x2 - Line end X position; double y2 - Line end Y position\nNote: The help page repeats the SetByPolar text and example under Set; the parameter list is the help's own.",
+     "source": "help"
+    },
+    {
+     "name": "SetByPolar",
+     "signature": "SetByPolar(double x, double y, double angle, double length)",
+     "returns": "",
+     "description": "Set a line by origin and direction angle and length.\nexample:\nline.SetByPolar(0, 0, 45, 10);\nParameters: double x - Line origin (start) X position; double y - Line origin (start) Y position; double angle - Direction angle of the line in degrees; double length - Length of line",
+     "source": "help"
+    }
+   ]
+  },
+  "CadArc": {
+   "description": "2D CAD arc object, exposed as the CMCadArc class (help: JavaScript_CAD_Objects/CAD_Arc.htm). Create with _cvSystem.CreateObject('cvArc'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Arc color",
+     "source": "help"
+    },
+    {
+     "name": "LineWidth",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line width type (points)",
+     "source": "help"
+    },
+    {
+     "name": "LineType",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line type",
+     "source": "help"
+    },
+    {
+     "name": "DashScale",
+     "type": "double - default = 1",
+     "description": "Line dash scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "SetBy3Pnts",
+     "signature": "SetBy3Pnts(double x1, double y1, double x2, double y2, double x3 double y3)",
+     "returns": "",
+     "description": "Set an arc by three points, start, point along the arc and end point.\nexample:\narc.SetBy3Pnts(2, 2, 5, 5, 8, 2);\nParameters: double x1 - Arc start X position; double y1 - Arc start Y position; double x2 - Arc point X position; double y2 - Arc point Y position; double x3 - Arc end X position; double y3 - Arc end Y position",
+     "source": "help"
+    },
+    {
+     "name": "SetByRadius",
+     "signature": "SetByRadius(double x, double y, double radius, double begang, double endang)",
+     "returns": "",
+     "description": "Set an arc by center position, radius and start and end angles\nexample:\narc.SetByRadius(0, 0, 3.5, 45, 90);\nParameters: double x - Arc center X position; double y - Arc center Y position; double radius - Arc radius; double begangle - Arc begin angle (degrees); double endangle - Arc end angle (degrees)",
+     "source": "help"
+    }
+   ]
+  },
+  "CadCircle": {
+   "description": "2D CAD circle object, exposed as the CMCadCircle class (help: JavaScript_CAD_Objects/CAD_Circle.htm). Create with _cvSystem.CreateObject('cvCircle'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "X",
+     "type": "double",
+     "description": "Center X position",
+     "source": "help"
+    },
+    {
+     "name": "Y",
+     "type": "double",
+     "description": "Center Y position",
+     "source": "help"
+    },
+    {
+     "name": "Radius",
+     "type": "double",
+     "description": "Circle radius",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Circle color",
+     "source": "help"
+    },
+    {
+     "name": "LineWidth",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line width type (points)",
+     "source": "help"
+    },
+    {
+     "name": "LineType",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line type",
+     "source": "help"
+    },
+    {
+     "name": "DashScale",
+     "type": "double - default = 1",
+     "description": "Line dash scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "Set",
+     "signature": "Set(double x, double y, double radius)",
+     "returns": "",
+     "description": "Set a circle by center position and radius\nexample:\ncircle.Set(0, 0, 3.5);\nParameters: double x - Center X position; double y - Center Y position; double radius - Circle radius",
+     "source": "help"
+    }
+   ]
+  },
+  "CadDimension": {
+   "description": "2D CAD dimension object, exposed as the CMCadDimension class (help: JavaScript_CAD_Objects/CAD_Dimension.htm). Create with _cvSystem.CreateObject('cvDimension'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "Style",
+     "type": "string",
+     "description": "Dimension style properties",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Line color",
+     "source": "help"
+    },
+    {
+     "name": "LineShow",
+     "type": "boolean",
+     "description": "Show line",
+     "source": "help"
+    },
+    {
+     "name": "LineWidth",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line width type (points)",
+     "source": "help"
+    },
+    {
+     "name": "LineExtend",
+     "type": "boolean",
+     "description": "Extend line beyond dimension",
+     "source": "help"
+    },
+    {
+     "name": "Tail",
+     "type": "boolean",
+     "description": "Show dimension tail",
+     "source": "help"
+    },
+    {
+     "name": "TailOffset",
+     "type": "double",
+     "description": "Clearance from tail to dimension points",
+     "source": "help"
+    },
+    {
+     "name": "Chain",
+     "type": "boolean",
+     "description": "Display dimension as part of a chain",
+     "source": "help"
+    },
+    {
+     "name": "ArrowSize",
+     "type": "double",
+     "description": "Arrow size",
+     "source": "help"
+    },
+    {
+     "name": "ArrowLeft",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Left arrow type identifier",
+     "source": "help"
+    },
+    {
+     "name": "ArrowRight",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Right arrow type identifier",
+     "source": "help"
+    },
+    {
+     "name": "TickSize",
+     "type": "double",
+     "description": "Tick size",
+     "source": "help"
+    },
+    {
+     "name": "TickLeft",
+     "type": "boolean",
+     "description": "Display tick at left dimension point",
+     "source": "help"
+    },
+    {
+     "name": "TickRight",
+     "type": "boolean",
+     "description": "Display tick at right dimension point",
+     "source": "help"
+    },
+    {
+     "name": "TextShow",
+     "type": "boolean",
+     "description": "Display text",
+     "source": "help"
+    },
+    {
+     "name": "TextVPosition",
+     "type": "See Text Vertical Position",
+     "description": "Text vertical position",
+     "source": "help"
+    },
+    {
+     "name": "TextHPosition",
+     "type": "See Text Horizontal Position",
+     "description": "Text horizontal position",
+     "source": "help"
+    },
+    {
+     "name": "TextFont",
+     "type": "string",
+     "description": "Text font name",
+     "source": "help"
+    },
+    {
+     "name": "TextBold",
+     "type": "boolean",
+     "description": "Display text as bold",
+     "source": "help"
+    },
+    {
+     "name": "TextClearance",
+     "type": "double",
+     "description": "Text clearance from dimension",
+     "source": "help"
+    },
+    {
+     "name": "TextHeight",
+     "type": "double",
+     "description": "Text height",
+     "source": "help"
+    },
+    {
+     "name": "TextFrame",
+     "type": "boolean",
+     "description": "Display frame around text",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "SetAligned",
+     "signature": "SetAligned(double x1, double y1, double x2, double y2, double x3, double y3)",
+     "returns": "",
+     "description": "Set an aligned dimension\nexample:\ndim.SetAligned(5, 10, 10, 15, 7, 12);\nParameters: double x1 - Dimension point 1 X; double y1 - Dimension point 1 Y; double x2 - Dimension point 2 X; double y2 - Dimension point 2 Y; double x3 - Dimension line X; double y3 - Dimension line Y",
+     "source": "help"
+    },
+    {
+     "name": "SetAngular",
+     "signature": "SetAngular(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4)",
+     "returns": "",
+     "description": "Set an angular dimension\nexample:\ndim.SetAngular(5, 10, 10, 15, 7, 12);\nParameters: double x1 - Dimension intersection X; double y1 - Dimension intersection Y; double x2 - Dimension point 1 X; double y2 - Dimension point 1 Y; double x3 - Dimension point 2 X; double y3 - Dimension point 2 Y; double x4 - Dimension line X; double y4 - Dimension line Y",
+     "source": "help"
+    },
+    {
+     "name": "SetDiameter",
+     "signature": "SetDiameter(double x1, double y1, double x2, double y2, double x3, double y3)",
+     "returns": "",
+     "description": "Set a diameter dimension\nexample:\ndim.SetDiameter(5, 10, 10, 15, 7, 12);\nParameters: double x1 - Dimension center X; double y1 - Dimension center Y; double x2 - Dimension arc X; double y2 - Dimension arc Y; double x3 - Dimension line X; double y3 - Dimension line Y",
+     "source": "help"
+    },
+    {
+     "name": "SetInternal",
+     "signature": "SetInternal(double x1, double y1, double x2, double y2, double x3, double y3)",
+     "returns": "",
+     "description": "Set an internal dimension\nexample:\ndim.SetInternal(5, 10, 10, 15, 7, 12);\nParameters: double x1 - Dimension point 1 X; double y1 - Dimension point 1 Y; double x2 - Dimension point 2 X; double y2 - Dimension point 2 Y; double x3 - Dimension line X; double y3 - DImension line Y",
+     "source": "help"
+    },
+    {
+     "name": "SetLinear",
+     "signature": "SetLinear(double x1, double y1, double x2, double y2, double x3, double y3)",
+     "returns": "",
+     "description": "Set a linear dimension\nexample:\ndim.SetLinear(5, 10, 10, 15, 7, 12);\nParameters: double x1 - Dimension point 1 X; double y1 - Dimension point 1 Y; double x2 - Dimension point 2 X; double y2 - Dimension point 2 Y; double x3 - Dimension line X; double y3 - Dimension line Y",
+     "source": "help"
+    },
+    {
+     "name": "SetRadius",
+     "signature": "SetRadius(double x1, double y1, double x2, double y2, double x3, double y3)",
+     "returns": "",
+     "description": "Set a radius dimension\nexample:\ndim.SetRadius(5, 10, 10, 10, 7, 12);\nParameters: double x1 - Dimension center X; double y1 - Dimension center Y; double x2 - Dimension arc X; double y2 - Dimension arc Y; double x3 - Dimension line X; double y3 - Dimension line Y",
+     "source": "help"
+    },
+    {
+     "name": "SetSimple",
+     "signature": "SetSimple(double x1, double y1, double x2, double y2)",
+     "returns": "",
+     "description": "Set a simple dimension\nexample:\ndim.SetSimple(5, 10, 7, 10);\nParameters: double x1 - Dimension point 1 X; double y1 - Dimension point 1 Y; double x2 - Dimension point 2 X; double y2 - Dimension point 2 Y",
+     "source": "help"
+    }
+   ]
+  },
+  "CadLeader": {
+   "description": "2D CAD leader object, exposed as the CMCadLeader class (help: JavaScript_CAD_Objects/CAD_Leader.htm). Create with _cvSystem.CreateObject('cvLeader'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "X",
+     "type": "double",
+     "description": "Origin X position",
+     "source": "help"
+    },
+    {
+     "name": "Y",
+     "type": "double",
+     "description": "Origin Y position",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Line color",
+     "source": "help"
+    },
+    {
+     "name": "LineWidth",
+     "type": "See constants inJavaScript CAD Objects",
+     "description": "Line width type (points)",
+     "source": "help"
+    },
+    {
+     "name": "LineType",
+     "type": "See constants inJavaScript CAD Objects",
+     "description": "Line type",
+     "source": "help"
+    },
+    {
+     "name": "DashScale",
+     "type": "double - default = 1",
+     "description": "Line dash scale",
+     "source": "help"
+    },
+    {
+     "name": "Count",
+     "type": "int",
+     "description": "Number of nodes",
+     "source": "help"
+    },
+    {
+     "name": "ArrowType",
+     "type": "See constants inJavaScript CAD Objects",
+     "description": "Arrow type identifier",
+     "source": "help"
+    },
+    {
+     "name": "ArrowSize",
+     "type": "double",
+     "description": "Arrow size",
+     "source": "help"
+    },
+    {
+     "name": "Text",
+     "type": "string",
+     "description": "Text to display",
+     "source": "help"
+    },
+    {
+     "name": "TextFont",
+     "type": "string",
+     "description": "Text font",
+     "source": "help"
+    },
+    {
+     "name": "TextVAlign",
+     "type": "See constants inJavaScript CAD Objects",
+     "description": "Text vertical alignment",
+     "source": "help"
+    },
+    {
+     "name": "TextHAlign",
+     "type": "See constants inJavaScript CAD Objects",
+     "description": "Text horizontal alignment",
+     "source": "help"
+    },
+    {
+     "name": "TextBold",
+     "type": "boolean",
+     "description": "Display text as bold",
+     "source": "help"
+    },
+    {
+     "name": "TextVertical",
+     "type": "boolean",
+     "description": "Dispaly text verically",
+     "source": "help"
+    },
+    {
+     "name": "TextClearance",
+     "type": "double",
+     "description": "Text clearance from leaderw",
+     "source": "help"
+    },
+    {
+     "name": "TextHeight",
+     "type": "double",
+     "description": "Text height",
+     "source": "help"
+    },
+    {
+     "name": "TextAngle",
+     "type": "double",
+     "description": "Text angle",
+     "source": "help"
+    },
+    {
+     "name": "TextFixedScale",
+     "type": "boolean",
+     "description": "Text has fixed scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "AddNode",
+     "signature": "AddNode(double x, double y)",
+     "returns": "",
+     "description": "Add a node to the leader tail\nexample:\nleader.AddNode(_this.DX/2 + 10, _this.DY / 2 + 10);\nParameters: double x - Node X position; double y - Node Y position",
+     "source": "help"
+    },
+    {
+     "name": "SetOrigin",
+     "signature": "SetOrigin(double x, double y)",
+     "returns": "",
+     "description": "Set the leader origin coordinate.\nexample:\nleader.SetOrigin(_this.DX / 2, _this.DY / 2);\nParameters: double x - Leader origin X position; double y - Leader origin Y position",
+     "source": "help"
+    }
+   ]
+  },
+  "CadRect": {
+   "description": "2D CAD rect object, exposed as the CMCadRect class (help: JavaScript_CAD_Objects/CAD_Rectangle.htm). Create with _cvSystem.CreateObject('cvRect'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "X1",
+     "type": "double",
+     "description": "Corner 1 X position",
+     "source": "help"
+    },
+    {
+     "name": "Y1",
+     "type": "double",
+     "description": "Corner 1 Y position",
+     "source": "help"
+    },
+    {
+     "name": "X2",
+     "type": "double",
+     "description": "Corner 2 X position",
+     "source": "help"
+    },
+    {
+     "name": "Y2",
+     "type": "double",
+     "description": "Corner 2 Y position",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Rectangle color",
+     "source": "help"
+    },
+    {
+     "name": "LineWidth",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line width type (points)",
+     "source": "help"
+    },
+    {
+     "name": "LineType",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Line type",
+     "source": "help"
+    },
+    {
+     "name": "DashScale",
+     "type": "double - default = 1",
+     "description": "Line dash scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "GetHeight",
+     "signature": "GetHeight()",
+     "returns": "double - rectangle height",
+     "description": "Returns the height of the rectangle.\nexample:\nvar height = rect.GetHeight();",
+     "source": "help"
+    },
+    {
+     "name": "GetWidth",
+     "signature": "GetWidth()",
+     "returns": "double - rectangle width",
+     "description": "Returns the width of the rectangle.\nexample:\nrect.SetByCorner(0, 0, _this,DX, _this.DY);",
+     "source": "help"
+    },
+    {
+     "name": "SetByCorner",
+     "signature": "SetByCorner(double x1, double y1, double x2, double y2)",
+     "returns": "",
+     "description": "Set a rectangle by opposing corner coordinates.\nexample:\nrect.SetByCorner(0, 0, _this,DX, _this.DY);\nParameters: double x1 - Rectangle corner 1 X position; double y1 - Rectangle corner 1 Y position; double x2 - Rectangle corner 2 X position; double y2 - Rectangle corner 2 Y position",
+     "source": "help"
+    },
+    {
+     "name": "SetBySize",
+     "signature": "SetBySize(double x, double y, double width, double height)",
+     "returns": "",
+     "description": "Set a rectangle by corner position and width and height.\nexample:\nrect.SetBySize(0, 0, 45, 10);\nParameters: double x - Rectangle corner X position; double y - Rectangle corner Y position; double width - Rectangle width; double height - Rectangle height",
+     "source": "help"
+    }
+   ]
+  },
+  "CadSymbol": {
+   "description": "2D CAD symbol object, exposed as the CMCadSymbol class (help: JavaScript_CAD_Objects/CAD_Symbol.htm). Create with _cvSystem.CreateObject('cvSymbol'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "X",
+     "type": "double",
+     "description": "Insert X position",
+     "source": "help"
+    },
+    {
+     "name": "Y",
+     "type": "double",
+     "description": "Insert Y position",
+     "source": "help"
+    },
+    {
+     "name": "Symbol",
+     "type": "string",
+     "description": "Symbol path",
+     "source": "help"
+    },
+    {
+     "name": "Scale",
+     "type": "double (default 1)",
+     "description": "Symbol scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "Insert",
+     "signature": "Insert(double x, double y, string path[, double scale])",
+     "returns": "",
+     "description": "Insert a symbol by position and path\nexample:\nsymbol.Insert(5, 10, 'Sheet Number');\nParameters: double x - Insert X position; double y - Insert Y position; string path - Symbol path; double scale[optional] - Optional scale for the symbol",
+     "source": "help"
+    }
+   ]
+  },
+  "CadText": {
+   "description": "2D CAD text object, exposed as the CMCadText class (help: JavaScript_CAD_Objects/CAD_Text.htm). Create with _cvSystem.CreateObject('cvText'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license.",
+   "properties": [
+    {
+     "name": "X",
+     "type": "double",
+     "description": "Origin X position",
+     "source": "help"
+    },
+    {
+     "name": "Y",
+     "type": "double",
+     "description": "Origin Y position",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Line color",
+     "source": "help"
+    },
+    {
+     "name": "Text",
+     "type": "string",
+     "description": "Text to display",
+     "source": "help"
+    },
+    {
+     "name": "Font",
+     "type": "string",
+     "description": "Text font",
+     "source": "help"
+    },
+    {
+     "name": "VAlign",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Text vertical alignment",
+     "source": "help"
+    },
+    {
+     "name": "HAlign",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Text horizontal alignment",
+     "source": "help"
+    },
+    {
+     "name": "Bold",
+     "type": "boolean",
+     "description": "Display text as bold",
+     "source": "help"
+    },
+    {
+     "name": "Vertical",
+     "type": "boolean",
+     "description": "Display text vertically",
+     "source": "help"
+    },
+    {
+     "name": "Clearance",
+     "type": "double",
+     "description": "Text clearance",
+     "source": "help"
+    },
+    {
+     "name": "Height",
+     "type": "double",
+     "description": "Text height",
+     "source": "help"
+    },
+    {
+     "name": "Angle",
+     "type": "double",
+     "description": "Text angle",
+     "source": "help"
+    },
+    {
+     "name": "FixedScale",
+     "type": "boolean",
+     "description": "Text has fixed scale",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "SetOrigin",
+     "signature": "SetOrigin(double x, double y)",
+     "returns": "",
+     "description": "Set the text origin coordinate.\nexample:\ntext.SetOrigin(_this.DX / 2, _this.DY / 2);\nParameters: double x - Text origin X position; double y - Text origin Y position",
+     "source": "help"
+    }
+   ]
+  },
+  "CadTextBox": {
+   "description": "2D CAD textbox object, exposed as the CMCadTextBox class (help: JavaScript_CAD_Objects/CAD_TextBox.htm). Create with _cvSystem.CreateObject('cvTextBox'); add with _this.AddCAD(axis, obj). Requires an x2D CAD license. Probed: cvTextBox seen in UCS usage (SetBySize, Text, TextHeight, TextHAlign).",
+   "properties": [
+    {
+     "name": "X1",
+     "type": "double",
+     "description": "Corner 1 X position",
+     "source": "help"
+    },
+    {
+     "name": "Y1",
+     "type": "double",
+     "description": "Corner 1 Y position",
+     "source": "help"
+    },
+    {
+     "name": "X2",
+     "type": "double",
+     "description": "Corner 2 X position",
+     "source": "help"
+    },
+    {
+     "name": "Y2",
+     "type": "double",
+     "description": "Corner 2 Y position",
+     "source": "help"
+    },
+    {
+     "name": "Color",
+     "type": "COLORREF (RGB color)",
+     "description": "Color",
+     "source": "help"
+    },
+    {
+     "name": "Angle",
+     "type": "double",
+     "description": "Text box angle",
+     "source": "help"
+    },
+    {
+     "name": "Frame",
+     "type": "boolean",
+     "description": "Show text box frame",
+     "source": "help"
+    },
+    {
+     "name": "Text",
+     "type": "string",
+     "description": "Text to display",
+     "source": "help"
+    },
+    {
+     "name": "TextFont",
+     "type": "string",
+     "description": "Text font",
+     "source": "help"
+    },
+    {
+     "name": "TextHAlign",
+     "type": "See Constants inJavaScript CAD Objects",
+     "description": "Text horizontal alignment",
+     "source": "help"
+    },
+    {
+     "name": "TextBold",
+     "type": "boolean",
+     "description": "Display text as bold",
+     "source": "help"
+    },
+    {
+     "name": "TextHeight",
+     "type": "double",
+     "description": "Text height",
+     "source": "help"
+    }
+   ],
+   "methods": [
+    {
+     "name": "SetByCorner",
+     "signature": "SetByCorner(double x1, double y1, double x2, double y2)",
+     "returns": "",
+     "description": "Set a text box by opposing corner coordinates.\nexample:\ntxtbox.SetByCorner(0, 0, _this,DX, _this.DY);\nParameters: double x1 - Text box corner 1 X position; double y1 - Text box corner 1 Y position; double x2 - Text box corner 2 X position; double y2 - Text box corner 2 Y position",
+     "source": "help"
+    },
+    {
+     "name": "SetBySize",
+     "signature": "SetBySize(double x, double y, double width, double height)",
+     "returns": "",
+     "description": "Set a text box by corner position and width and height.\nexample:\ntxtbox.SetBySize(0, 0, 45, 10);\nParameters: double x - Text box corner X position; double y - Text box corner y position; double width - Text box width; double height - Text box height",
+     "source": "help"
+    }
+   ]
+  },
+  "_cvSystem": {
+   "description": "General helper functions (CMSystem). Help: JavaScript_Functions.htm. Also reachable as the global alert().",
+   "properties": [],
+   "methods": [
+    {
+     "name": "Alert",
+     "signature": "Alert(string message)",
+     "returns": "void",
+     "description": "Displays a message box with the given message\nexample:\nvar name = John Doe;\n_cvSystem.Alert('Hello ' + name);\nParameters: straing message - Text to display",
+     "source": "help"
+    },
+    {
+     "name": "CopyToClipboard",
+     "signature": "CopyToClipboard(string text)",
+     "returns": "bool - true on success, else false",
+     "description": "Copy text to the clipboard\nexample:\n_cvSystem.CopyToClipboard('Hello World!');\nParameters: string text - Text to copy to the clipboard",
+     "source": "help"
+    },
+    {
+     "name": "CreateObject",
+     "signature": "CreateObject(string class)",
+     "returns": "Object of the requested type else null on failure",
+     "description": "Creates an object of the requested class type. Currently only one object type is supported.\nexample:\nvar tmpl = _cvSystem.CreateObject('cvShape');\nParameters: string class - Object Type / cvShape Note: A cvShape object requires a xShaping license and will return null if not licensed.\nProbed: CAD objects usable here (cvTextBox seen in UCS); CVManaged also defines CMCadLine/Rect/Circle/Arc/Text/TextBox/Leader/Symbol/Dimension. The help states that only one object type (cvShape) is supported.",
+     "source": "help"
+    }
+   ]
+  },
+  "_cvMath": {
+   "description": "CABINET VISION internal math functions (CMMath), currently limited to conditional checks with an Epsilon tolerance because of IEEE floating point (CV internally uses 1.19e-04 for parameter evaluation), plus unit conversion. Help: JavaScript_Functions.htm. Signatures keep the parameter spelling printed in the help (including typos such as vlaue). Epsilon is printed without parentheses in the help signature; its example is _cvMath.Epsilon().",
+   "properties": [],
+   "methods": [
+    {
+     "name": "Degrees",
+     "signature": "Degrees(double value)",
+     "returns": "double - value as degrees",
+     "description": "Convert an angle value to degrees\nexample:\nvar degrees = _cvMath.Degrees(90);\nParameters: double value - Angle to convert to degrees",
+     "source": "help"
+    },
+    {
+     "name": "Epsilon",
+     "signature": "Epsilon()",
+     "returns": "double - 1.19e-04",
+     "description": "Return the internal Epsilon value CV uses for floating point tolerance\nexample:\nvar epsilon = _cvMath.Epsilon();",
+     "source": "help"
+    },
+    {
+     "name": "Imperial",
+     "signature": "Imperial(double value)",
+     "returns": "double - value as imperial",
+     "description": "Convert a value to imperial (value / 25.4)\nexample:\nvar result = _cvMath.Imperial(32);\nParameters: double value - Convert to an imperial value",
+     "source": "help"
+    },
+    {
+     "name": "isEQ",
+     "signature": "isEQ(double value1, double value2)",
+     "returns": "",
+     "description": "Determines if the 2 values are equal within the Epsilon tolerance.\nexample:\nvar isequal = _cvMath.isEQ(5.12, 5.12);\nParameters: bool - Values are equal, true or false",
+     "source": "help"
+    },
+    {
+     "name": "isGT",
+     "signature": "isGT(double value1, double value2)",
+     "returns": "",
+     "description": "Determines if value1 is greater than value2 within an Epsilon tolerance.\nexample:\nvar isgt = _cvMath.isGT(5.12, 5.15);\nParameters: bool - Value 1 > value 2, true or false",
+     "source": "help"
+    },
+    {
+     "name": "isGTE",
+     "signature": "isGTE(double value1, double vlaue2)",
+     "returns": "",
+     "description": "Determines if value1 is greater or equal to value2 within an Epsilon tolerance.\nexample:\nvar isgte = _cvMath.isGTE(5.12, 5.13);\nParameters: bool - Value 1 >= value 2, true or false",
+     "source": "help"
+    },
+    {
+     "name": "isLT",
+     "signature": "isLT(double vlaue1, double value2)",
+     "returns": "",
+     "description": "Determines if value1 is less than value2 within an Epsilon tolerance.\nexample:\nvar islt = _cvMath.isLT(5.12, 5.15);\nParameters: bool - Value 1 < value 2, true or false",
+     "source": "help"
+    },
+    {
+     "name": "isLTE",
+     "signature": "isLTE(double vlaue1, double vlaue2)",
+     "returns": "",
+     "description": "Determines if value1 is less or equal to value2 within an Epsilon tolerance.\nexample:\nvar islte = _cvMath.isLTE(5.12, 5.13);\nParameters: bool - Value 1 <= value 2, true or false",
+     "source": "help"
+    },
+    {
+     "name": "isZero",
+     "signature": "isZero(double value)",
+     "returns": "",
+     "description": "Determines if value is equal to 0 within an Epsilon tolerance.\nexample:\nvar zero = _cvMath.isZero(0.01);\nParameters: bool - Value = 0. true or false",
+     "source": "help"
+    },
+    {
+     "name": "Metric",
+     "signature": "Metric(double value)",
+     "returns": "double - value as metric",
+     "description": "Convert a value to metric (value * 25.4)\nexample:\nvar result = _cvMath.Metric(1);\nParameters: double value - Convert to a metric value",
+     "source": "help"
+    },
+    {
+     "name": "Radians",
+     "signature": "Radians(double value)",
+     "returns": "double - value as radians",
+     "description": "Convert an angle value to radians\nExample:\nvar rad = _cvMath.Radians(3.14);\nParameters: double value - Angle to convert to radians",
+     "source": "help"
+    }
+   ]
+  },
+  "_cvString": {
+   "description": "CABINET VISION internal string functions (CMString). Help: JavaScript_Functions.htm. Signatures keep the parameter spelling printed in the help (including typos such as vlaue).",
+   "properties": [],
+   "methods": [
+    {
+     "name": "FieldString",
+     "signature": "FieldString(string vlaue, int field)",
+     "returns": "string - contens of th 3rd field",
+     "description": "Extract a sub string from a comma delimited list\nExample:\nvar sub = _cvString.FieldString('ab,cd,ef,gh', 3); // returns ef\nParameters: string value - Comma delimted list of values; int field - Field o extract from comma delimited list",
+     "source": "help"
+    },
+    {
+     "name": "isEQ",
+     "signature": "isEQ(string value1, string value2[optional],bool case)",
+     "returns": "bool - true on value1 = value2 else false",
+     "description": "Determine if value1 equals value2 ignoring case with optional case check\nexample:\nvar iseq = _cvString.isEQ('abc', 'ABC'); // returns true\nvar iseq = _cvString.isEQ('abc', 'ABC', true); // returns false\nParameters: string value1 - Left comparator; string value2 - Right comparator; bool case (optional - default = false) - True for case match else false to ignore case",
+     "source": "help"
+    },
+    {
+     "name": "isEQN",
+     "signature": "isEQN(string value1, string value2, int chars[optional], bool case)",
+     "returns": "bool - true on value1 = value2 else false",
+     "description": "Determine if value1 equals value2 limited to the first number of characters with optional case check\nexample:\nvar iseqn = _cvString.isEQN('abc123', 'ABC', 3); // returns true\nvar iseqn = _cvString.isEQN('abc123', 'ABC', 3, true); // returns false\nParameters: string value1 - Left comparator; string value2 - Right comparator; int chars - Number of characters to compare; bool case (optional - default = false) - True for case match else false to ignore case",
+     "source": "help"
+    },
+    {
+     "name": "isEQWC",
+     "signature": "isEQWC(string value1, string value2[optional], bool case)",
+     "returns": "bool - true on value1 = value2 else false",
+     "description": "Determine if value1 equals value2 with wild cards with optional case check\nexample:\nvar iseqwc = _cvString.isEQWC('abcd', 'A*D'); // return true\nvar iseqwc = _cvString.isEQWC('abcd', 'A*D', true); // return false\nParameters: string value1 - Left comparator; string value2 - Right comparator with wild cards (* or ?) / * multiple characters / ? single character; bool case (optional - default = false) - True for case match else false to ignore case",
+     "source": "help"
+    }
+   ]
+  }
+ },
+ "globals": [
+  {
+   "name": "alert",
+   "signature": "alert(string message)",
+   "description": "Routes call to _cvSystem.Alert(string message);\nexample:\nvar name = John Doe;\nalert('Hello ' + name);",
+   "source": "help"
+  },
+  {
+   "name": "Imperial",
+   "signature": "Imperial(double value)",
+   "description": "Routes call to _cvMath.Imperial(double value)\nexample:\nvar result = Imperial(32);",
+   "source": "help"
+  },
+  {
+   "name": "Metric",
+   "signature": "Metric(double value)",
+   "description": "Routes call to _cvMath.Metric(double value);\nexample:\nvar result = Metric(1);",
+   "source": "help"
+  },
+  {
+   "name": "_this",
+   "signature": "_this",
+   "description": "The current For Each object (an Assembly object). The runtime is primed with it before the UCS:JS runs (help: JavaScript_UCS.htm).",
+   "source": "help"
+  },
+  {
+   "name": "_cab",
+   "signature": "_cab",
+   "description": "The current assembly (an Assembly object); in UCS:M the equivalent is the Cab object. Probed: only defined when a job is open and follows the user's selection (help: JavaScript_UCS.htm).",
+   "source": "help"
+  },
+  {
+   "name": "_cvSystem",
+   "signature": "_cvSystem",
+   "description": "General helper object; see objects._cvSystem.",
+   "source": "help"
+  },
+  {
+   "name": "_cvMath",
+   "signature": "_cvMath",
+   "description": "Math helper object; see objects._cvMath.",
+   "source": "help"
+  },
+  {
+   "name": "_cvString",
+   "signature": "_cvString",
+   "description": "String helper object; see objects._cvString.",
+   "source": "help"
+  },
+  {
+   "name": "JsonConvert",
+   "signature": "JsonConvert.SerializeObject(obj) / JsonConvert.DeserializeObject(json)",
+   "description": "Newtonsoft JsonConvert exposed by the V8 host. Probed only; not in the help.",
+   "source": "probed"
+  },
+  {
+   "name": "ExtendedHostFunctions",
+   "signature": "ExtendedHostFunctions.newComObj(progId) / .comType / .type(fullName) / .newObj / .newArr / .lib / .proc / .func / .cast / .asType / .typeOf / .getProperty / .setProperty / .tryCatch / .toInt32 / .toDouble ...",
+   "description": "ClearScript host functions for .NET/COM object creation. Probed only; not in the help. Reflection (GetType().GetMethods() etc.) is prohibited by the engine; ExtendedHostFunctions.type('System.Environment') works.",
+   "source": "probed"
+  },
+  {
+   "name": "EngineInternal",
+   "signature": "EngineInternal",
+   "description": "ClearScript plumbing global listed in the probed notes; no further detail. Probed only; not in the help.",
+   "source": "probed"
+  },
+  {
+   "name": "hostArr",
+   "signature": "hostArr",
+   "description": "ClearScript plumbing global listed in the probed notes; no further detail. Probed only; not in the help.",
+   "source": "probed"
+  },
+  {
+   "name": "logMessage",
+   "signature": "logMessage",
+   "description": "ClearScript plumbing global listed in the probed notes; no further detail. Probed only; not in the help.",
+   "source": "probed"
+  },
+  {
+   "name": "ResultMessage",
+   "signature": "ResultMessage",
+   "description": "ClearScript plumbing global listed in the probed notes; no further detail. Probed only; not in the help.",
+   "source": "probed"
+  },
+  {
+   "name": "MessageType",
+   "signature": "MessageType",
+   "description": "ClearScript plumbing global listed in the probed notes; no further detail. Probed only; not in the help.",
+   "source": "probed"
+  }
+ ],
+ "constants": [
+  {
+   "name": "VAL_MEASUREMENT",
+   "group": "VAL",
+   "value": 1,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 1 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_DEGREES",
+   "group": "VAL",
+   "value": 2,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 2 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_RADIANS",
+   "group": "VAL",
+   "value": 3,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 3 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_INTEGER",
+   "group": "VAL",
+   "value": 4,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 4 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_BOOL",
+   "group": "VAL",
+   "value": 5,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 5 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_DECIMAL",
+   "group": "VAL",
+   "value": 6,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 6 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_PARTID",
+   "group": "VAL",
+   "value": 7,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 7 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_TEXT",
+   "group": "VAL",
+   "value": 8,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 8 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "VAL_CURRENCY",
+   "group": "VAL",
+   "value": 9,
+   "description": "Parameter Type constant (help: JavaScript_Object_Model.htm). Value 9 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_BASE",
+   "group": "ASM",
+   "value": 1,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 1 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_UPPER",
+   "group": "ASM",
+   "value": 2,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 2 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_TALL",
+   "group": "ASM",
+   "value": 3,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 3 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_VANITY",
+   "group": "ASM",
+   "value": 4,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 4 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_APPL",
+   "group": "ASM",
+   "value": 5,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 5 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_ACSRY",
+   "group": "ASM",
+   "value": 6,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 6 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_DECORATIVE",
+   "group": "ASM",
+   "value": 7,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 7 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_TOP",
+   "group": "ASM",
+   "value": 8,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 8 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_MOLDING",
+   "group": "ASM",
+   "value": 9,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 9 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_WALL",
+   "group": "ASM",
+   "value": 10,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 10 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_WALLFACE",
+   "group": "ASM",
+   "value": 11,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 11 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_FLOOR",
+   "group": "ASM",
+   "value": 12,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 12 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_CEILING",
+   "group": "ASM",
+   "value": 13,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 13 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_DOOR",
+   "group": "ASM",
+   "value": 14,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 14 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_NG_ACSRY",
+   "group": "ASM",
+   "value": 15,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 15 matched by name against the value list of the system parameter CLASS; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_SPLASH",
+   "group": "ASM",
+   "value": 16,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 16 matched by name against the value list of the system parameter CLASS; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_USER_LIGHT",
+   "group": "ASM",
+   "value": 17,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 17 matched by name against the value list of the system parameter CLASS; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_FIXTURE",
+   "group": "ASM",
+   "value": 18,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 18 matched by name against the value list of the system parameter CLASS; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_BATH",
+   "group": "ASM",
+   "value": 19,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 19 matched by name against the value list of the system parameter CLASS; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_CLOSET",
+   "group": "ASM",
+   "value": 21,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 21 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_CLOSETBASE",
+   "group": "ASM",
+   "value": 22,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 22 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_CLASS_CLOSETUPPER",
+   "group": "ASM",
+   "value": 23,
+   "description": "Object Class constant (help: JavaScript_Object_Model.htm). Value 23 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_STANDARD",
+   "group": "ASM",
+   "value": 1,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 1 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_BLINDR",
+   "group": "ASM",
+   "value": 2,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 2 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_BLINDL",
+   "group": "ASM",
+   "value": 3,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 3 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CORNER45",
+   "group": "ASM",
+   "value": 4,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 4 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CORNER90",
+   "group": "ASM",
+   "value": 5,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 5 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_FILLER",
+   "group": "ASM",
+   "value": 6,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 6 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_DESK",
+   "group": "ASM",
+   "value": 7,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 7 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_HOOD",
+   "group": "ASM",
+   "value": 8,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 8 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_REFER",
+   "group": "ASM",
+   "value": 9,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 9 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_VALANCE",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_UCVALANCE",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_APPLGARAGE",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_DISHWASHER",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_TRASHCOMP",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_RANGE",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_COOKTOP",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_SINK",
+   "group": "ASM",
+   "value": 17,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 17 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_MICRO",
+   "group": "ASM",
+   "value": 18,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value 18 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_WINDOW",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_EDOOR",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_PICTURE",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_TOEASSEMBLY",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_MISC",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CLOSET",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_PART",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_OPENING",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_TWALL",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CONTAINER",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_ELECTRICAL",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_PLUMBING",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_OVEN",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_WASHDRY",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_TUB",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_SHOWER",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_TOILET",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_BATHSINK",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_SPLASH",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_TOP",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CLOSET_VERT",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CLOSET_HORZ",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_TYPE_CLOSET_DOOR_DWR",
+   "group": "ASM",
+   "value": null,
+   "description": "Object Type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_FINISHED",
+   "group": "ASM",
+   "value": 1,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 1 from the System Parameters page (LEND: '1 or ASM_END_FINISHED').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_UNFINISHED",
+   "group": "ASM",
+   "value": 2,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 2 from the System Parameters page (LEND: '2 or ASM_END_UNFINISHED').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_EXTENDED",
+   "group": "ASM",
+   "value": 3,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 3 from the System Parameters page (LEND: '3 or ASM_END_EXTENDED').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_RETURN",
+   "group": "ASM",
+   "value": 4,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 4 from the System Parameters page (LEND: '4 or ASM_END_RETURN').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_APPL_FE",
+   "group": "ASM",
+   "value": 5,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 5 from the System Parameters page (LEND: '5 or ASM_END_APPL_FE').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_APPL_DOOR",
+   "group": "ASM",
+   "value": 6,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 6 from the System Parameters page (LEND: '6 or ASM_END_APPL_DOOR').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_PANELIZED",
+   "group": "ASM",
+   "value": 7,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 7 from the System Parameters page (LEND: '7 or ASM_END_PANELIZED').",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_CLIPPED",
+   "group": "ASM",
+   "value": 8,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 8 matched by name against the value list of the system parameter LEND; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_RADIUSED",
+   "group": "ASM",
+   "value": 9,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 9 matched by name against the value list of the system parameter LEND; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "ASM_END_ANGLED",
+   "group": "ASM",
+   "value": 10,
+   "description": "Assembly End Type constant (help: JavaScript_Object_Model.htm). Value 10 matched by name against the value list of the system parameter LEND; the help does not pair this constant with the number, so prefer the number in scripts [open].",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_ASSEMBLY",
+   "group": "OBJ",
+   "value": 1,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 1 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_OPENING",
+   "group": "OBJ",
+   "value": 2,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 2 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_PART",
+   "group": "OBJ",
+   "value": 3,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 3 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DOOR",
+   "group": "OBJ",
+   "value": 4,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 4 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DRWFRONT",
+   "group": "OBJ",
+   "value": 5,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 5 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_MOLDING",
+   "group": "OBJ",
+   "value": 6,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 6 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_NGACSRY",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_HARDWARE",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_PULL",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_GUIDE",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_HINGE",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_HINGEPLATE",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_OPERATION",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_HOLE",
+   "group": "OBJ",
+   "value": 14,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 14 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_HOLEMASTER",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DEPDADO",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DEPDADOMASTER",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DADO",
+   "group": "OBJ",
+   "value": 18,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 18 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DADOMASTER",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_LINEBORE",
+   "group": "OBJ",
+   "value": 20,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 20 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_LBOREMASTER",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_BLINDDADO",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_DOVETAIL",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_IJOINT",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_CONNECTION",
+   "group": "OBJ",
+   "value": 25,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 25 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_ROUTE",
+   "group": "OBJ",
+   "value": 26,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 26 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_ACAMDWG",
+   "group": "OBJ",
+   "value": null,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_LINE",
+   "group": "OBJ",
+   "value": 28,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 28 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "OBJ_ARC",
+   "group": "OBJ",
+   "value": 29,
+   "description": "Object creation type (CreateChild type argument) constant (help: JavaScript_Object_Model.htm). Value 29 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "PARMOD_DESC",
+   "group": "PARMOD",
+   "value": 1,
+   "description": "ModifyParameter action constant (help: JavaScript_Object_Model.htm). Value 1 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "PARMOD_TYPE",
+   "group": "PARMOD",
+   "value": 2,
+   "description": "ModifyParameter action constant (help: JavaScript_Object_Model.htm). Value 2 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "PARMOD_STYLE",
+   "group": "PARMOD",
+   "value": 3,
+   "description": "ModifyParameter action constant (help: JavaScript_Object_Model.htm). Value 3 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "PARSTYLE_DEFAULT",
+   "group": "PARSTYLE",
+   "value": 0,
+   "description": "ModifyParameter style value constant (help: JavaScript_Object_Model.htm). Value 0 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "PARSTYLE_ATTRIBUTE",
+   "group": "PARSTYLE",
+   "value": 1,
+   "description": "ModifyParameter style value constant (help: JavaScript_Object_Model.htm). Value 1 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "PARSTYLE_NOTE",
+   "group": "PARSTYLE",
+   "value": 2,
+   "description": "ModifyParameter style value constant (help: JavaScript_Object_Model.htm). Value 2 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ID_ASSEMBLYCONSTRUCTION",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_ASEMBLYESCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_CLOSETRODSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_COLORSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_CONNECTION",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_DOORSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_DOORSTYLE",
+   "group": "ID",
+   "value": 7,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value 7 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ID_DRAWERCONSTRUCTION",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_DRAWERSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_FINISH",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_GUIDESCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_HINGESCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_IJOINT",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_MATERIAL",
+   "group": "ID",
+   "value": 14,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value 14 from the probed notes (the help lists the name only).",
+   "source": "help"
+  },
+  {
+   "name": "ID_MOLDINGSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_PULLSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_ROLLOUTCONSTRUCTION",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_ROLLOUTSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_ROOMSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_SLIDERAILSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_TEXTURE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_TOPCONSTRUCTION",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_TOPSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "ID_WIREBASKETSCHEDULE",
+   "group": "ID",
+   "value": null,
+   "description": "QueryID resource type constant (help: JavaScript_Object_Model.htm). Value not given in the help or the probed notes.",
+   "source": "help"
+  },
+  {
+   "name": "AXIS_XY",
+   "group": "AXIS",
+   "value": 1,
+   "description": "Shape Axis constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "AXIS_XZ",
+   "group": "AXIS",
+   "value": 2,
+   "description": "Shape Axis constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "AXIS_ZY",
+   "group": "AXIS",
+   "value": 3,
+   "description": "Shape Axis constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_Face",
+   "group": "ASM",
+   "value": 1,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_FinEnd",
+   "group": "ASM",
+   "value": 2,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_UnfinEnd",
+   "group": "ASM",
+   "value": 3,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_UnfinBack",
+   "group": "ASM",
+   "value": 4,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_FinBack",
+   "group": "ASM",
+   "value": 5,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_Top",
+   "group": "ASM",
+   "value": 6,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_Bottom",
+   "group": "ASM",
+   "value": 7,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_PanelizedEnd",
+   "group": "ASM",
+   "value": 8,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_None",
+   "group": "ASM",
+   "value": 9,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_Filler",
+   "group": "ASM",
+   "value": 10,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_ExtendedEnd",
+   "group": "ASM",
+   "value": 11,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_ReturnEnd",
+   "group": "ASM",
+   "value": 12,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_AppliedEnd",
+   "group": "ASM",
+   "value": 13,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_AppliedDoor",
+   "group": "ASM",
+   "value": 14,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_AutoEnd",
+   "group": "ASM",
+   "value": 18,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_AutoBack",
+   "group": "ASM",
+   "value": 19,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_FinPartition",
+   "group": "ASM",
+   "value": 20,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_ClippedBack",
+   "group": "ASM",
+   "value": 22,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_NoEnd",
+   "group": "ASM",
+   "value": 23,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_NoBack",
+   "group": "ASM",
+   "value": 24,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "ASM_SIDE_SkinEnd",
+   "group": "ASM",
+   "value": 25,
+   "description": "Assembly Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "DOOR_SIDE_TopRail",
+   "group": "DOOR",
+   "value": 1,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_TopRail, the page's sample code writes DOORSIDE_TopRail. Which one the runtime defines is not verified [open]; the numeric value 1 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOORSIDE_TopRail",
+   "group": "DOOR",
+   "value": 1,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_TopRail, the page's sample code writes DOORSIDE_TopRail. Which one the runtime defines is not verified [open]; the numeric value 1 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOOR_SIDE_BottomRail",
+   "group": "DOOR",
+   "value": 2,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_BottomRail, the page's sample code writes DOORSIDE_BottomRail. Which one the runtime defines is not verified [open]; the numeric value 2 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOORSIDE_BottomRail",
+   "group": "DOOR",
+   "value": 2,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_BottomRail, the page's sample code writes DOORSIDE_BottomRail. Which one the runtime defines is not verified [open]; the numeric value 2 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOOR_SIDE_LeftStile",
+   "group": "DOOR",
+   "value": 4,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_LeftStile, the page's sample code writes DOORSIDE_LeftStile. Which one the runtime defines is not verified [open]; the numeric value 4 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOORSIDE_LeftStile",
+   "group": "DOOR",
+   "value": 4,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_LeftStile, the page's sample code writes DOORSIDE_LeftStile. Which one the runtime defines is not verified [open]; the numeric value 4 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOOR_SIDE_RightStile",
+   "group": "DOOR",
+   "value": 5,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_RightStile, the page's sample code writes DOORSIDE_RightStile. Which one the runtime defines is not verified [open]; the numeric value 5 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "DOORSIDE_RightStile",
+   "group": "DOOR",
+   "value": 5,
+   "description": "Door Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes DOOR_SIDE_RightStile, the page's sample code writes DOORSIDE_RightStile. Which one the runtime defines is not verified [open]; the numeric value 5 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "TOP_SIDE_Unfinished",
+   "group": "TOP",
+   "value": 1,
+   "description": "Top Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "TOP_SIDE_Finished",
+   "group": "TOP",
+   "value": 2,
+   "description": "Top Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "TOP_SIDE_Molding",
+   "group": "TOP",
+   "value": 3,
+   "description": "Top Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes TOP_SIDE_Molding, the page's sample code writes TOPSIDE_Molding. Which one the runtime defines is not verified [open]; the numeric value 3 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "TOPSIDE_Molding",
+   "group": "TOP",
+   "value": 3,
+   "description": "Top Side Type constant (help: JavaScript_Shape_Object.htm).\nNote: Spelling conflict inside the help page: the constants table writes TOP_SIDE_Molding, the page's sample code writes TOPSIDE_Molding. Which one the runtime defines is not verified [open]; the numeric value 3 is the same either way and can be passed directly.",
+   "source": "help"
+  },
+  {
+   "name": "TOP_SIDE_Splash",
+   "group": "TOP",
+   "value": 4,
+   "description": "Top Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "TOP_SIDE_Butt",
+   "group": "TOP",
+   "value": 5,
+   "description": "Top Side Type constant (help: JavaScript_Shape_Object.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DVP_CENTERED",
+   "group": "CAD",
+   "value": 0,
+   "description": "Dimension Text Vertical Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DVP_ABOVE",
+   "group": "CAD",
+   "value": 1,
+   "description": "Dimension Text Vertical Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DVP_OUTSIDE",
+   "group": "CAD",
+   "value": 2,
+   "description": "Dimension Text Vertical Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DVP_BELOW",
+   "group": "CAD",
+   "value": 3,
+   "description": "Dimension Text Vertical Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DHP_CENTERED",
+   "group": "CAD",
+   "value": 0,
+   "description": "Dimension Text Horizontal Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DHP_AT1",
+   "group": "CAD",
+   "value": 1,
+   "description": "Dimension Text Horizontal Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DHP_AT2",
+   "group": "CAD",
+   "value": 2,
+   "description": "Dimension Text Horizontal Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DHP_OVER1",
+   "group": "CAD",
+   "value": 3,
+   "description": "Dimension Text Horizontal Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_DHP_OVER2",
+   "group": "CAD",
+   "value": 4,
+   "description": "Dimension Text Horizontal Position constant (help: CAD_Dimension.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LT_SOLID",
+   "group": "CAD",
+   "value": 0,
+   "description": "Line Type (matches Windows GDI) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LT_DASH",
+   "group": "CAD",
+   "value": 1,
+   "description": "Line Type (matches Windows GDI) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LT_DOT",
+   "group": "CAD",
+   "value": 2,
+   "description": "Line Type (matches Windows GDI) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LT_DASHDOT",
+   "group": "CAD",
+   "value": 3,
+   "description": "Line Type (matches Windows GDI) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LT_DASHDOTDOT",
+   "group": "CAD",
+   "value": 4,
+   "description": "Line Type (matches Windows GDI) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_QUARTER",
+   "group": "CAD",
+   "value": 1,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_HALF",
+   "group": "CAD",
+   "value": 2,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_THREEQUARTER",
+   "group": "CAD",
+   "value": 3,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_ONE",
+   "group": "CAD",
+   "value": 4,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_ONEANDQUARTER",
+   "group": "CAD",
+   "value": 5,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_ONEANDHALF",
+   "group": "CAD",
+   "value": 6,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_ONEANDTHREEQUARTER",
+   "group": "CAD",
+   "value": 7,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_TWO",
+   "group": "CAD",
+   "value": 8,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_TWOANDHALF",
+   "group": "CAD",
+   "value": 9,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_THREE",
+   "group": "CAD",
+   "value": 10,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_THREEANDHALF",
+   "group": "CAD",
+   "value": 11,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_FOUR",
+   "group": "CAD",
+   "value": 12,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_FOURANDHALF",
+   "group": "CAD",
+   "value": 13,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_FIVE",
+   "group": "CAD",
+   "value": 14,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_SIX",
+   "group": "CAD",
+   "value": 15,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_LW_EIGHT",
+   "group": "CAD",
+   "value": 16,
+   "description": "Line Weight (points) constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_TVA_BASE",
+   "group": "CAD",
+   "value": 0,
+   "description": "Vertical Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_TVA_BOTTOM",
+   "group": "CAD",
+   "value": 1,
+   "description": "Vertical Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_TVA_MIDDLE",
+   "group": "CAD",
+   "value": 2,
+   "description": "Vertical Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_TVA_TOP",
+   "group": "CAD",
+   "value": 3,
+   "description": "Vertical Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_THA_LEFT",
+   "group": "CAD",
+   "value": 0,
+   "description": "Horizontal Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_THA_CENTER",
+   "group": "CAD",
+   "value": 1,
+   "description": "Horizontal Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_THA_RIGHT",
+   "group": "CAD",
+   "value": 2,
+   "description": "Horizontal Text Alignment constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_NONE",
+   "group": "CAD",
+   "value": 0,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_CLOSED",
+   "group": "CAD",
+   "value": 1,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_CLOSEDBLNK",
+   "group": "CAD",
+   "value": 2,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_OPEN30",
+   "group": "CAD",
+   "value": 3,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_OPEN90",
+   "group": "CAD",
+   "value": 4,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_DOT",
+   "group": "CAD",
+   "value": 5,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_DOTBLNK",
+   "group": "CAD",
+   "value": 6,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_DOTSML",
+   "group": "CAD",
+   "value": 7,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_DOTSMLBLNK",
+   "group": "CAD",
+   "value": 8,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_ORIGIN",
+   "group": "CAD",
+   "value": 9,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_ORIGIN2",
+   "group": "CAD",
+   "value": 10,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_TICK",
+   "group": "CAD",
+   "value": 11,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_OBLIQUE",
+   "group": "CAD",
+   "value": 12,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AT_BOX",
+   "group": "CAD",
+   "value": 13,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm).",
+   "source": "help"
+  },
+  {
+   "name": "CAD_AbbT_BOXBLNK",
+   "group": "CAD",
+   "value": 14,
+   "description": "Arrow Type constant (help: JavaScript_CAD_Objects.htm). Name printed exactly so in the help (probably a typo for CAD_AT_BOXBLNK).",
+   "source": "help"
+  }
+ ]
+}

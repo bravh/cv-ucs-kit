@@ -1,0 +1,27 @@
+//Title: CAD width dimension and centre line on a cabinet
+//Language: UCS:JS
+//UCS type: Add
+//Applies to: CAB (cabinets, the assembly itself)
+//Pre-Build: no
+//What it does: Draws a blue width dimension 60 mm below the cabinet and a dashed red centre line through it, in the elevation view. Needs the 2D CAD licence.
+//Parameters by menu: none
+//Assumptions: [help] RemoveCAD on the same axis comes first, because CAD on a cabinet is permanent. [open] the dimension style is the default one; set widthDim.Style to the name of a style from your system if you need a particular look.
+
+_this.RemoveCAD(AXIS_XY);                                     // clear before redrawing
+_this.SetParameter('_CADSHOW', '3');                          // show plan and elevation CAD
+
+var widthDim = _cvSystem.CreateObject('cvDimension');
+if (widthDim !== null) {
+    widthDim.Color = 0xff0000;                                // 0xBBGGRR: blue
+    // point 1, point 2, position of the dimension line; inches, cabinet-local
+    widthDim.SetLinear(0, 0, _this.DX, 0, _this.DX / 2, -Imperial(60));
+    _this.AddCAD(AXIS_XY, widthDim);
+}
+
+var centreLine = _cvSystem.CreateObject('cvLine');
+if (centreLine !== null) {
+    centreLine.Set(_this.DX / 2, 0, _this.DX / 2, _this.DY);   // x1, y1, x2, y2
+    centreLine.LineType = CAD_LT_DASH;
+    centreLine.Color = 0x0000ff;                              // red
+    _this.AddCAD(AXIS_XY, centreLine);
+}

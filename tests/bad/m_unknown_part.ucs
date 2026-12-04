@@ -1,0 +1,3 @@
+; expect: m-unknown-part
+For Each DOOR Part
+  X<meas> = 5mm

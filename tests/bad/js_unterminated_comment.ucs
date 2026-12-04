@@ -1,0 +1,4 @@
+// expect: js-unterminated
+_this.DX = 1;
+/* never closed
+_this.DY = 2;

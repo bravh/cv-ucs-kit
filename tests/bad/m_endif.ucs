@@ -1,0 +1,5 @@
+; expect: m-endif
+For Each CAB Assembly
+  If Cab.DX > 5 Then
+    X<meas> = 5mm
+  EndIf

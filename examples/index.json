@@ -1,0 +1,626 @@
+{
+ "source": "written for the kit",
+ "generated": "2026-12-04",
+ "count": 33,
+ "items": [
+  {
+   "file": "m-add-board.ucs",
+   "language": "m",
+   "title": "Add a hanging rail to wall cabinets",
+   "applies_to": "CAB, wall cabinets",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "stretcher",
+    "strip",
+    "cleat",
+    "nailer",
+    "board",
+    "part",
+    "add",
+    "rail",
+    "new",
+    "dim",
+    "wall",
+    "back",
+    "material"
+   ]
+  },
+  {
+   "file": "m-add-dado.ucs",
+   "language": "m",
+   "title": "Add a groove across fixed shelves",
+   "applies_to": "FS parts",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "dado",
+    "groove",
+    "shelf",
+    "cnc",
+    "add",
+    "new",
+    "dim"
+   ]
+  },
+  {
+   "file": "m-add-hardware.ucs",
+   "language": "m",
+   "title": "Add two hanging brackets to wall cabinets",
+   "applies_to": "CAB, wall cabinets",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "hardware",
+    "bracket",
+    "add",
+    "new",
+    "dim",
+    "wall",
+    "material"
+   ]
+  },
+  {
+   "file": "m-add-hole.ucs",
+   "language": "m",
+   "title": "Add a centre hole to fixed shelves",
+   "applies_to": "FS parts",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "hole",
+    "drill",
+    "shelf",
+    "cnc",
+    "add",
+    "new",
+    "dim"
+   ]
+  },
+  {
+   "file": "m-add-linebore.ucs",
+   "language": "m",
+   "title": "Add a shelf-pin line bore to left end panels",
+   "applies_to": "LU parts",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "linebore",
+    "line bore",
+    "shelf pin",
+    "hole",
+    "end",
+    "cnc",
+    "add",
+    "new",
+    "dim",
+    "repeat"
+   ]
+  },
+  {
+   "file": "m-add-route.ucs",
+   "language": "m",
+   "title": "Add a cable slot route to fixed shelves",
+   "applies_to": "FS parts",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "route",
+    "pocket",
+    "slot",
+    "cnc",
+    "shelf",
+    "add",
+    "new",
+    "dim"
+   ]
+  },
+  {
+   "file": "m-attribute-list.ucs",
+   "language": "m",
+   "title": "Cabinet attribute with a choice list",
+   "applies_to": "every cabinet (CAB)",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "ask",
+    "question",
+    "prompt",
+    "per cabinet",
+    "attribute",
+    "list",
+    "choice",
+    "cabinet",
+    "guard",
+    "lst",
+    "drop-down"
+   ]
+  },
+  {
+   "file": "m-attribute-visibility.ucs",
+   "language": "m",
+   "title": "Show an attribute only while a switch is on",
+   "applies_to": "every cabinet (CAB)",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "switch",
+    "toggle",
+    "ask",
+    "question",
+    "prompt",
+    "per cabinet",
+    "attribute",
+    "visibility",
+    "style",
+    "desc",
+    "hide",
+    "show",
+    "cabinet"
+   ]
+  },
+  {
+   "file": "m-cabinet-switch-read.ucs",
+   "language": "m",
+   "title": "Part script reads a cabinet-level switch",
+   "applies_to": "AS, FS parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "switch",
+    "toggle",
+    "ask",
+    "question",
+    "on off",
+    "cabinet",
+    "attribute",
+    "shelf",
+    "comment",
+    "cab",
+    "boolean"
+   ]
+  },
+  {
+   "file": "m-delete-operation.ucs",
+   "language": "m",
+   "title": "Delete side line boring on request",
+   "applies_to": "LFVBORE, LRVBORE operations",
+   "ucs_type": "Delete",
+   "prebuild": false,
+   "tags": [
+    "switch",
+    "toggle",
+    "no",
+    "without",
+    "omit",
+    "delete",
+    "remove",
+    "operation",
+    "linebore",
+    "boring",
+    "qty"
+   ]
+  },
+  {
+   "file": "m-delete-part.ucs",
+   "language": "m",
+   "title": "Delete adjustable shelves from low cabinets",
+   "applies_to": "AS parts",
+   "ucs_type": "Delete",
+   "prebuild": false,
+   "tags": [
+    "no",
+    "without",
+    "omit",
+    "delete",
+    "remove",
+    "part",
+    "shelf",
+    "qty",
+    "condition"
+   ]
+  },
+  {
+   "file": "m-door-board-comment.ucs",
+   "language": "m",
+   "title": "Comment on the board of every door and drawer front",
+   "applies_to": "S_DSLAB parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "door",
+    "drawer",
+    "front",
+    "board",
+    "comment",
+    "s_dslab",
+    "dor",
+    "dwr",
+    "cut list"
+   ]
+  },
+  {
+   "file": "m-door-container-attribute.ucs",
+   "language": "m",
+   "title": "Note attribute on every door container",
+   "applies_to": "DOR parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "door",
+    "container",
+    "attribute",
+    "dor",
+    "note",
+    "text"
+   ]
+  },
+  {
+   "file": "m-hinge-position.ucs",
+   "language": "m",
+   "title": "Lower the upper hinge on tall doors",
+   "applies_to": "HNG objects, tall doors",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "hinge",
+    "hng",
+    "door",
+    "position",
+    "move",
+    "tall",
+    "opening"
+   ]
+  },
+  {
+   "file": "m-material-lookup.ucs",
+   "language": "m",
+   "title": "Change a part material by its name",
+   "applies_to": "UB parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "material",
+    "materialid",
+    "lookup",
+    "back",
+    "schedule",
+    "name"
+   ]
+  },
+  {
+   "file": "m-move-part.ucs",
+   "language": "m",
+   "title": "Raise fixed shelves in tall cabinets",
+   "applies_to": "FS parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "move",
+    "shelf",
+    "position",
+    "raise",
+    "class",
+    "tall"
+   ]
+  },
+  {
+   "file": "m-prebuild-back-type.ucs",
+   "language": "m",
+   "title": "Pre-Build switch for no back panel",
+   "applies_to": "every cabinet (CAB)",
+   "ucs_type": "Modify",
+   "prebuild": true,
+   "tags": [
+    "switch",
+    "toggle",
+    "prebuild",
+    "pre-build",
+    "back",
+    "bktype",
+    "construction",
+    "attribute",
+    "cabinet"
+   ]
+  },
+  {
+   "file": "m-public-series-1-left.ucs",
+   "language": "m",
+   "title": "Public variable series 1 of 2, peg hole in left end panels",
+   "applies_to": "LU parts, wall cabinets",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "public",
+    "variable",
+    "series",
+    "hole",
+    "left",
+    "end",
+    "order"
+   ]
+  },
+  {
+   "file": "m-public-series-2-right.ucs",
+   "language": "m",
+   "title": "Public variable series 2 of 2, peg hole in right end panels",
+   "applies_to": "RU parts, wall cabinets",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "public",
+    "variable",
+    "series",
+    "hole",
+    "right",
+    "end",
+    "order"
+   ]
+  },
+  {
+   "file": "m-pull-position.ucs",
+   "language": "m",
+   "title": "Re-position the pull on side-hinged base doors",
+   "applies_to": "PULL objects, base cabinets",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "pull",
+    "handle",
+    "door",
+    "position",
+    "move",
+    "hinge",
+    "hng",
+    "class",
+    "base"
+   ]
+  },
+  {
+   "file": "m-resize-shelf.ucs",
+   "language": "m",
+   "title": "Make adjustable shelves shallower in base cabinets",
+   "applies_to": "AS parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "shallower",
+    "setback",
+    "wall cabinet",
+    "resize",
+    "shelf",
+    "shorten",
+    "class",
+    "base",
+    "depth",
+    "size"
+   ]
+  },
+  {
+   "file": "m-room-switch-read.ucs",
+   "language": "m",
+   "title": "Shelves follow a room-level switch",
+   "applies_to": "AS parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "room",
+    "job",
+    "level",
+    "switch",
+    "toggle",
+    "on off",
+    "menu",
+    "parameter",
+    "shelf",
+    "setback",
+    "shallower"
+   ]
+  },
+  {
+   "file": "m-while-loop.ucs",
+   "language": "m",
+   "title": "Loop that creates numbered boards",
+   "applies_to": "CAB",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "loop",
+    "while",
+    "substitution",
+    "braces",
+    "counter",
+    "numbered",
+    "board",
+    "attribute",
+    "dim"
+   ]
+  },
+  {
+   "file": "js-attribute-list.ucs",
+   "language": "js",
+   "title": "Cabinet attribute with a choice list",
+   "applies_to": "CAB",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "ask",
+    "question",
+    "prompt",
+    "per cabinet",
+    "attribute",
+    "list",
+    "choice",
+    "cabinet",
+    "createchoicelist",
+    "modifyparameter",
+    "guard"
+   ]
+  },
+  {
+   "file": "js-cad-dimension.ucs",
+   "language": "js",
+   "title": "CAD width dimension and centre line on a cabinet",
+   "applies_to": "CAB",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "cad",
+    "dimension",
+    "line",
+    "removecad",
+    "addcad",
+    "annotation",
+    "cabinet"
+   ]
+  },
+  {
+   "file": "js-cad-text-label.ucs",
+   "language": "js",
+   "title": "CAD text label above a cabinet",
+   "applies_to": "CAB",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "cad",
+    "text",
+    "label",
+    "textbox",
+    "removecad",
+    "addcad",
+    "annotation",
+    "cabinet"
+   ]
+  },
+  {
+   "file": "js-conditional-skip.ucs",
+   "language": "js",
+   "title": "Skip objects with a top-level return",
+   "applies_to": "FS parts, base cabinets",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "skip",
+    "return",
+    "condition",
+    "shelf",
+    "class",
+    "comment",
+    "width"
+   ]
+  },
+  {
+   "file": "js-create-route.ucs",
+   "language": "js",
+   "title": "Create a cable slot route under a part",
+   "applies_to": "FS parts",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "route",
+    "createchild",
+    "pocket",
+    "slot",
+    "cnc",
+    "shelf",
+    "add"
+   ]
+  },
+  {
+   "file": "js-loop-holes.ucs",
+   "language": "js",
+   "title": "Evenly spaced holes computed in a loop",
+   "applies_to": "FS parts",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "hole",
+    "loop",
+    "function",
+    "helper",
+    "spacing",
+    "evenly",
+    "drill",
+    "shelf",
+    "array"
+   ]
+  },
+  {
+   "file": "js-parameters-units.ucs",
+   "language": "js",
+   "title": "Read and write parameters, with mm and inch conversion",
+   "applies_to": "AS parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "parameter",
+    "units",
+    "inch",
+    "mm",
+    "imperial",
+    "metric",
+    "shelf",
+    "resize",
+    "getparametervalue",
+    "setparameter"
+   ]
+  },
+  {
+   "file": "js-parent-and-cabinet.ucs",
+   "language": "js",
+   "title": "Reach the parent and the cabinet from a part",
+   "applies_to": "FS parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "switch",
+    "toggle",
+    "parent",
+    "getparent",
+    "cabinet",
+    "_cab",
+    "class",
+    "shelf",
+    "comment"
+   ]
+  },
+  {
+   "file": "js-shape-arch.ucs",
+   "language": "js",
+   "title": "Arch the top of every door board",
+   "applies_to": "S_DSLAB parts",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "shape",
+    "arch",
+    "door",
+    "setshape",
+    "getshape",
+    "side",
+    "sidetype",
+    "curve",
+    "xshaping"
+   ]
+  },
+  {
+   "file": "js-walk-children.ucs",
+   "language": "js",
+   "title": "Walk the children of a cabinet and count shelves",
+   "applies_to": "CAB",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "children",
+    "getchildren",
+    "walk",
+    "count",
+    "item",
+    "filter",
+    "shelf",
+    "cabinet",
+    "net list"
+   ]
+  }
+ ]
+}

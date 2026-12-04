@@ -1,0 +1,11 @@
+{"source": "fixture", "generated": "2026-12-04", "count": 6, "jobs": 30, "nodes": {
+ "Cab": {"kind": "structure", "classes": {"Cabinet": 40}, "count": 40, "jobs": 30, "parents": {}, "children": {"Face": 40, "Case": 40},
+   "params": {"DX": {"count": 40, "origin": {"system": 40}}, "DY": {"count": 40, "origin": {"system": 40}}, "DZ": {"count": 40, "origin": {"system": 40}}}},
+ "Case": {"kind": "container", "classes": {"Case": 40}, "count": 40, "jobs": 30, "parents": {"Cab": 40}, "children": {}, "params": {}},
+ "Face": {"kind": "container", "classes": {"Face": 40}, "count": 40, "jobs": 30, "parents": {"Cab": 40}, "children": {"DOR_OPEN": 30}, "variants": ["Face2"], "params": {}},
+ "DOR_OPEN": {"kind": "opening", "classes": {"Opening": 30}, "count": 30, "jobs": 25, "parents": {"Face": 30}, "children": {"DOR": 30}, "params": {}},
+ "DOR": {"kind": "door", "classes": {"Door": 30, "Part": 2}, "count": 32, "jobs": 25, "parents": {"DOR_OPEN": 30}, "children": {"PULL": 20, "S_DSLAB": 30},
+   "params": {"_DORTHICK": {"count": 30, "origin": {"system": 28, "ucs": 2}}, "DX": {"count": 32, "origin": {"system": 32}}}},
+ "PULL": {"kind": "hardware", "classes": {"Hardware": 20}, "count": 20, "jobs": 15, "parents": {"DOR": 20}, "children": {}, "params": {}},
+ "S_DSLAB": {"kind": "board", "classes": {"Part": 30}, "count": 30, "jobs": 25, "parents": {"DOR": 30}, "children": {}, "params": {}}
+}}

@@ -1,0 +1,22 @@
+;Title: Add a centre hole to fixed shelves
+;Language: UCS:M
+;UCS type: Add
+;Applies to: FS parts (fixed shelves)
+;Pre-Build: no
+;What it does: Drills an 8 mm hole, 10 mm deep, in the middle of the face of every fixed shelf (for a centre support peg).
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.3: for a shelf DX is the depth and DY the width, so :DX / 2 and :DY / 2 is the centre (X = 0 is the back edge; for FS this assumes the same rotation as AS). [open] no S_OP is set, so no matching hole is made on a neighbouring part. [open] _FACEWP = 1 is the face of the part as CV numbers its faces.
+
+For Each FS Part
+  Dim CentreHole As New Hole
+  CentreHole.Visible = True
+  CentreHole._FACEWP = 1 ;work plane: 1 = Face
+  CentreHole.DX = 8mm ;DX and DY together are the diameter
+  CentreHole.DY = 8mm
+  CentreHole.DZ = 10mm ;depth
+  CentreHole.X = :DX / 2 ;: is the shelf this script runs on
+  CentreHole.Y = :DY / 2
+  CentreHole.Z = 0
+  CentreHole.AX = 0
+  CentreHole.AY = 0
+  CentreHole.AZ = 0

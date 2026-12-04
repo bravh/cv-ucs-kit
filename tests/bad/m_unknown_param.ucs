@@ -1,0 +1,3 @@
+; expect: m-unknown-param
+For Each CAB Assembly
+  X<meas> = _PRODVERS

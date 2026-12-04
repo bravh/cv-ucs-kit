@@ -1,0 +1,3 @@
+// expect: js-ucs-m-syntax
+if (_this.DX > 1) Then
+  _this.DY = 1;

@@ -1,0 +1,3 @@
+; expect: m-foreign-syntax
+def setup(x):
+    return x

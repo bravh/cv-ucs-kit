@@ -1,0 +1,2 @@
+// expect: js-unknown-constant
+_this.SetParameter('A', 1, VAL_MEASURMENT);

@@ -1,0 +1,4 @@
+; expect: m-string
+For Each CAB Assembly
+  NAME<text> = 'abc
+  X<meas> = 5mm

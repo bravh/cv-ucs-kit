@@ -1,0 +1,17 @@
+;Title: Lower the upper hinge on tall doors
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: HNG objects (hinges on a door), only on side-hinged doors higher than 1500 mm
+;Pre-Build: no
+;What it does: On a door higher than 1500 mm, moves every hinge that sits in the upper half of the door 20 mm down, away from the top edge.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 6: HNG sits under the door (Cab.Face.DOR_OPEN.DOR.HNG), so : is the door and :: is the opening whose HNG parameter is the hinging (1 left, 2 right). Catalog 5.3: a door has DX = width, DY = height. [shop] on a left or right hinged door the hinges are spread along Y of the door's frame. [open] the hinge plate S_HNGPLT on the opening and the hinge bores have their own positions and are not moved by this script; add S_HNGPLT to the For Each line only after checking where the plate goes.
+
+For Each HNG Hinge
+  If (::HNG == 1) | (::HNG == 2) Then ;side-hinged door only
+    If :DY > 1500mm Then ;:DY is the door height
+      If Y > :DY / 2 Then ;this hinge is in the upper half
+        Y -= 20mm
+      End If
+    End If
+  End If

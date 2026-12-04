@@ -1,0 +1,2 @@
+// expect: js-unknown-member
+var w = _this.GetParamValue('DX');

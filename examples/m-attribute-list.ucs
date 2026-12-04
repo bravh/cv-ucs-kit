@@ -1,0 +1,15 @@
+;Title: Cabinet attribute with a choice list
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: every cabinet (For Each CAB Assembly)
+;Pre-Build: no
+;What it does: Gives every cabinet a "Fit" question with a drop-down (Standard, Tight, Loose). The script creates the question only when it is missing, so the choice the user made is kept on every rebuild.
+;Parameters by menu: none
+;Assumptions: none
+
+For Each CAB Assembly
+  If U_Fit == null Then ;create only when missing, so the user's choice survives
+    U_Fit<int> = '<lst> Standard=1|Tight=2|Loose=3' ;the first entry is the default
+    U_Fit<style> = 1 ;1 = Attribute: the user is asked for it
+    U_Fit<desc> = 'Fit' ;the text of the question
+  End If

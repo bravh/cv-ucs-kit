@@ -1,0 +1,3 @@
+// expect: js-unbalanced
+_this.DY = 1;
+}

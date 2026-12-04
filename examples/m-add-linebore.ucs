@@ -1,0 +1,24 @@
+;Title: Add a shelf-pin line bore to left end panels
+;Language: UCS:M
+;UCS type: Add
+;Applies to: LU parts (unfinished left ends)
+;Pre-Build: no
+;What it does: Adds one column of 5 mm holes, 12 mm deep, 32 mm apart, along every left end panel, starting 100 mm from the edge where the panel's own Y is 0 and keeping 100 mm free at the other end.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.3: for an end panel DX is the depth and DY the height, so the row runs up the panel along Y and the 37 mm is measured along the depth. [open] _FACEWP = 1 is the inside face. [open] no S_OP is set, so nothing is made on a neighbouring part.
+
+For Each LU Part
+  Dim ShelfPins As New Linebore
+  ShelfPins.Visible = True
+  ShelfPins._FACEWP = 1 ;work plane: 1 = Face
+  ShelfPins.DX = 5mm ;hole diameter
+  ShelfPins.DY = 5mm
+  ShelfPins.DZ = 12mm ;hole depth
+  ShelfPins.X = 37mm
+  ShelfPins.Y = 100mm
+  ShelfPins.Z = 0
+  ShelfPins.AX = 0
+  ShelfPins.AY = 0
+  ShelfPins.AZ = 0
+  ShelfPins.SPCNG = 32mm ;spacing between holes
+  ShelfPins.REPT = TRUNC((:DY - 200mm) / 32mm) + 1 ;number of holes that fit

@@ -1,0 +1,30 @@
+//Title: Arch the top of every door board
+//Language: UCS:JS
+//UCS type: Modify
+//Applies to: S_DSLAB parts (door and drawer front boards; the script keeps doors only)
+//Pre-Build: no
+//What it does: Gives the board of every door an arched top that falls 40 mm at the corners, and labels the four edges as door rails and stiles. Needs the xShaping licence; without it nothing happens.
+//Parameters by menu: none
+//Assumptions: Kit parts catalog 5.3: a door slab has DX = width and DY = height. [shop] the parent of an S_DSLAB is named DOR for a door. Edge numbers follow the order of the Add calls and start at 0.
+
+var parent = _this.GetParent();
+if (parent != null && parent.NAME === 'DOR') {                // doors only, not drawer fronts
+    var current = _this.GetShape(AXIS_XY);                    // null when the xShaping licence is missing
+    if (current != null) {
+        var w = _this.DX;                                     // inches
+        var h = _this.DY;
+        var drop = Imperial(40);                              // 40 mm to inches
+        var arch = _cvSystem.CreateObject('cvShape');
+        arch.AddLine(0, 0, w, 0);                             // edge 0: bottom
+        arch.AddLine(w, 0, w, h - drop);                      // edge 1: right
+        arch.AddArc3Pt(w, h - drop, w / 2, h, 0, h - drop);   // edge 2: arched top (start, a point on the arc, end)
+        arch.AddLine(0, h - drop, 0, 0);                      // edge 3: left, back to the start
+        if (arch.Check(true, false) === 0) {                  // 0 = a valid closed outline
+            arch.SetSideType(0, DOOR_SIDE_BottomRail);        // side types after all edges exist
+            arch.SetSideType(1, DOOR_SIDE_RightStile);
+            arch.SetSideType(2, DOOR_SIDE_TopRail);
+            arch.SetSideType(3, DOOR_SIDE_LeftStile);
+            _this.SetShape(AXIS_XY, arch);                    // replaces any earlier shape
+        }
+    }
+}

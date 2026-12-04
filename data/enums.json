@@ -1,0 +1,645 @@
+{
+ "source": "CVData reference tables (refUCSAssemblyClass, refUCSAssemblyType, refUCSEndType, refOperationType, refUCSType, refUCSObjectType, refUCSLinkToType, refUCSVariableType, refParameterType) of Cabinet Vision 2026",
+ "generated": "2026-12-04",
+ "count": 154,
+ "assembly_class": [
+  {
+   "id": 1,
+   "name": "Base Assembly"
+  },
+  {
+   "id": 2,
+   "name": "Upper Assembly"
+  },
+  {
+   "id": 3,
+   "name": "Tall Assembly"
+  },
+  {
+   "id": 4,
+   "name": "Vanity Assembly"
+  },
+  {
+   "id": 5,
+   "name": "Appliance"
+  },
+  {
+   "id": 6,
+   "name": "Accessory"
+  },
+  {
+   "id": 7,
+   "name": "Decorative Item"
+  },
+  {
+   "id": 8,
+   "name": "Counter Top"
+  },
+  {
+   "id": 9,
+   "name": "Molding"
+  },
+  {
+   "id": 10,
+   "name": "Wall"
+  },
+  {
+   "id": 11,
+   "name": "Wall Face"
+  },
+  {
+   "id": 12,
+   "name": "Floor"
+  },
+  {
+   "id": 13,
+   "name": "Ceiling"
+  },
+  {
+   "id": 14,
+   "name": "Door"
+  },
+  {
+   "id": 15,
+   "name": "Non-Graphic Accessory"
+  },
+  {
+   "id": 16,
+   "name": "Splash"
+  },
+  {
+   "id": 17,
+   "name": "User Light"
+  },
+  {
+   "id": 18,
+   "name": "Fixture"
+  },
+  {
+   "id": 19,
+   "name": "Bath"
+  },
+  {
+   "id": 20,
+   "name": "Planit Assembly"
+  },
+  {
+   "id": 21,
+   "name": "Closet Assembly"
+  },
+  {
+   "id": 22,
+   "name": "Closet Base Assembly"
+  },
+  {
+   "id": 23,
+   "name": "Closet Upper Assembly"
+  }
+ ],
+ "assembly_type": [
+  {
+   "id": 1,
+   "name": "Standard Assembly"
+  },
+  {
+   "id": 2,
+   "name": "Blind Right Assembly"
+  },
+  {
+   "id": 3,
+   "name": "Blind Left Assembly"
+  },
+  {
+   "id": 4,
+   "name": "45 Corner Assembly"
+  },
+  {
+   "id": 5,
+   "name": "90 Corner Assembly"
+  },
+  {
+   "id": 6,
+   "name": "Filler"
+  },
+  {
+   "id": 7,
+   "name": "Desk"
+  },
+  {
+   "id": 8,
+   "name": "Hood"
+  },
+  {
+   "id": 9,
+   "name": "Refridgerator"
+  },
+  {
+   "id": 10,
+   "name": "Valance"
+  },
+  {
+   "id": 11,
+   "name": "Under Cabinet Valance"
+  },
+  {
+   "id": 12,
+   "name": "Appliance Garage"
+  },
+  {
+   "id": 13,
+   "name": "Dishwasher"
+  },
+  {
+   "id": 14,
+   "name": "Trash Compactor"
+  },
+  {
+   "id": 15,
+   "name": "Range"
+  },
+  {
+   "id": 16,
+   "name": "Cooktop"
+  },
+  {
+   "id": 17,
+   "name": "Sink Cabinet"
+  },
+  {
+   "id": 18,
+   "name": "Microwave"
+  },
+  {
+   "id": 19,
+   "name": "Window"
+  },
+  {
+   "id": 20,
+   "name": "Entry Door"
+  },
+  {
+   "id": 21,
+   "name": "Picture"
+  },
+  {
+   "id": 22,
+   "name": "Toe Assembly"
+  },
+  {
+   "id": 23,
+   "name": "Miscellaneous"
+  },
+  {
+   "id": 24,
+   "name": "Closet"
+  },
+  {
+   "id": 25,
+   "name": "Part"
+  },
+  {
+   "id": 26,
+   "name": "Opening"
+  },
+  {
+   "id": 27,
+   "name": "T-Wall"
+  },
+  {
+   "id": 28,
+   "name": "Container"
+  },
+  {
+   "id": 29,
+   "name": "Electrical"
+  },
+  {
+   "id": 30,
+   "name": "Plumbing"
+  },
+  {
+   "id": 31,
+   "name": "Oven"
+  },
+  {
+   "id": 32,
+   "name": "Washer/Dryer"
+  },
+  {
+   "id": 33,
+   "name": "Bath Tub"
+  },
+  {
+   "id": 34,
+   "name": "Shower"
+  },
+  {
+   "id": 35,
+   "name": "Toilet"
+  },
+  {
+   "id": 36,
+   "name": "Bathroom Sink"
+  },
+  {
+   "id": 37,
+   "name": "Splash"
+  },
+  {
+   "id": 38,
+   "name": "Counter Top"
+  },
+  {
+   "id": 39,
+   "name": "Vertical Divider"
+  },
+  {
+   "id": 40,
+   "name": "Horizontal Divider"
+  },
+  {
+   "id": 41,
+   "name": "Closet Door\\Drawer"
+  }
+ ],
+ "end_type": [
+  {
+   "id": 1,
+   "name": "Any"
+  },
+  {
+   "id": 2,
+   "name": "Finished"
+  },
+  {
+   "id": 3,
+   "name": "Unfinished"
+  },
+  {
+   "id": 4,
+   "name": "Extended"
+  },
+  {
+   "id": 5,
+   "name": "Return"
+  },
+  {
+   "id": 6,
+   "name": "Applied Finished End"
+  },
+  {
+   "id": 7,
+   "name": "Applied Door"
+  },
+  {
+   "id": 8,
+   "name": "Panelized End"
+  },
+  {
+   "id": 9,
+   "name": "Clipped ="
+  },
+  {
+   "id": 10,
+   "name": "Angled ="
+  },
+  {
+   "id": 11,
+   "name": "Radius ="
+  },
+  {
+   "id": 12,
+   "name": "Clipped >"
+  },
+  {
+   "id": 13,
+   "name": "Angled >"
+  },
+  {
+   "id": 14,
+   "name": "Radius >"
+  },
+  {
+   "id": 15,
+   "name": "Clipped <"
+  },
+  {
+   "id": 16,
+   "name": "Angled <"
+  },
+  {
+   "id": 17,
+   "name": "Radius <"
+  },
+  {
+   "id": 18,
+   "name": "Clipped Not ="
+  },
+  {
+   "id": 19,
+   "name": "Angled Not ="
+  },
+  {
+   "id": 20,
+   "name": "Radius Not ="
+  }
+ ],
+ "operation_type": [
+  {
+   "id": 1,
+   "name": "Hole"
+  },
+  {
+   "id": 2,
+   "name": "Dado"
+  },
+  {
+   "id": 3,
+   "name": "Line Bore"
+  },
+  {
+   "id": 4,
+   "name": "Hole Master"
+  },
+  {
+   "id": 5,
+   "name": "Dado Master"
+  },
+  {
+   "id": 6,
+   "name": "Line Bore Master"
+  },
+  {
+   "id": 7,
+   "name": "Route"
+  },
+  {
+   "id": 8,
+   "name": "Line"
+  },
+  {
+   "id": 9,
+   "name": "Arc"
+  },
+  {
+   "id": 10,
+   "name": "Clamex"
+  },
+  {
+   "id": 11,
+   "name": "Clamex Master"
+  },
+  {
+   "id": 12,
+   "name": "FastenLink"
+  },
+  {
+   "id": 13,
+   "name": "FastenLink Master"
+  },
+  {
+   "id": 14,
+   "name": "Intelli-Joint"
+  },
+  {
+   "id": 15,
+   "name": "AlphaCAM"
+  },
+  {
+   "id": 16,
+   "name": "Dovetail Master"
+  },
+  {
+   "id": 17,
+   "name": "Dovetail Slave"
+  },
+  {
+   "id": 18,
+   "name": "Reverse Dado"
+  },
+  {
+   "id": 19,
+   "name": "Reverse Dado Master"
+  },
+  {
+   "id": 20,
+   "name": "Blind Reverse Dado Master"
+  }
+ ],
+ "ucs_type": [
+  {
+   "id": 1,
+   "name": "Add"
+  },
+  {
+   "id": 2,
+   "name": "Modify"
+  },
+  {
+   "id": 3,
+   "name": "Delete"
+  },
+  {
+   "id": 4,
+   "name": "Divider"
+  }
+ ],
+ "ucs_object_type": [
+  {
+   "id": 1,
+   "name": "Part ID"
+  },
+  {
+   "id": 2,
+   "name": "Intelli-Joint ID"
+  },
+  {
+   "id": 3,
+   "name": "DoveTail Tool ID"
+  },
+  {
+   "id": 4,
+   "name": "Door"
+  },
+  {
+   "id": 5,
+   "name": "Drawer Front"
+  },
+  {
+   "id": 6,
+   "name": "Dado"
+  },
+  {
+   "id": 7,
+   "name": "Horizontal Bore"
+  },
+  {
+   "id": 8,
+   "name": "Vertical Bore"
+  }
+ ],
+ "ucs_link_to_type": [
+  {
+   "id": 1,
+   "name": "Cabinet"
+  },
+  {
+   "id": 2,
+   "name": "Door"
+  },
+  {
+   "id": 3,
+   "name": "Drawer Front"
+  },
+  {
+   "id": 4,
+   "name": "Drawer Box"
+  },
+  {
+   "id": 5,
+   "name": "Roll Out"
+  },
+  {
+   "id": 6,
+   "name": "Counter Top"
+  },
+  {
+   "id": 7,
+   "name": "Case Opening"
+  },
+  {
+   "id": 8,
+   "name": "Face Opening"
+  },
+  {
+   "id": 9,
+   "name": "Door Opening"
+  },
+  {
+   "id": 10,
+   "name": "Drawer Opening"
+  },
+  {
+   "id": 11,
+   "name": "Part"
+  },
+  {
+   "id": 12,
+   "name": "Dado"
+  },
+  {
+   "id": 13,
+   "name": "Horizontal Bore"
+  },
+  {
+   "id": 14,
+   "name": "Vertical Bore"
+  }
+ ],
+ "variable_type": [
+  {
+   "id": 1,
+   "name": "Measurement"
+  },
+  {
+   "id": 2,
+   "name": "Degrees"
+  },
+  {
+   "id": 3,
+   "name": "Integer"
+  },
+  {
+   "id": 4,
+   "name": "Boolean"
+  },
+  {
+   "id": 5,
+   "name": "Decimal"
+  },
+  {
+   "id": 6,
+   "name": "Text"
+  },
+  {
+   "id": 7,
+   "name": "Currency"
+  },
+  {
+   "id": 8,
+   "name": "Style"
+  },
+  {
+   "id": 9,
+   "name": "Description"
+  },
+  {
+   "id": 10,
+   "name": "Type"
+  },
+  {
+   "id": 11,
+   "name": "List"
+  }
+ ],
+ "parameter_type": [
+  {
+   "id": 1,
+   "name": "Measurement"
+  },
+  {
+   "id": 2,
+   "name": "Degrees"
+  },
+  {
+   "id": 3,
+   "name": "Radians"
+  },
+  {
+   "id": 4,
+   "name": "Integer"
+  },
+  {
+   "id": 5,
+   "name": "Boolean"
+  },
+  {
+   "id": 6,
+   "name": "Decimal"
+  },
+  {
+   "id": 7,
+   "name": "PartID"
+  },
+  {
+   "id": 8,
+   "name": "Text"
+  },
+  {
+   "id": 9,
+   "name": "Currency"
+  },
+  {
+   "id": 10,
+   "name": "Unsigned"
+  },
+  {
+   "id": 11,
+   "name": "GUID"
+  },
+  {
+   "id": 12,
+   "name": "ShapeID"
+  },
+  {
+   "id": 13,
+   "name": "Percent"
+  }
+ ],
+ "notes": {
+  "_all": "These are the pick lists of the User Created Standards wizard, with their database IDs. They name what exists; the number a script reads from a parameter is given by 'ucs.py param <NAME>' and is not always the same number.",
+  "assembly_class": "Same numbers as the system parameter CLASS (Cab.Class) and the ASM_CLASS_* constants.",
+  "end_type": "NOT the values of LEND / REND. In a script LEND and REND return 1 Finished, 2 Unfinished, 3 Extended, 4 Return, 5 Applied Finished End, 6 Applied Door, 7 Panelized, 8 Clipped, 9 Radius, 10 Angled, 11 No End, 12 Filler, 13 Skinned (see 'ucs.py param LEND'). This table is the wizard's end-type filter, which starts with 1 = Any.",
+  "ucs_type": "Type column of the UCS list: Add, Modify, Delete, and Divider rows that only label the list."
+ }
+}

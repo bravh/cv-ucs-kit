@@ -1,0 +1,5 @@
+// expect: js-net-list
+var kids = _this.GetChildren();
+for (var i = 0; i < kids.length; i++) {
+  kids.Item(i).DX = 1;
+}

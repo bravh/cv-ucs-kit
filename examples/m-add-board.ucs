@@ -1,0 +1,26 @@
+;Title: Add a hanging rail to wall cabinets
+;Language: UCS:M
+;UCS type: Add
+;Applies to: every cabinet (For Each CAB Assembly), only wall cabinets
+;Pre-Build: no
+;What it does: Adds an 18 mm thick, 80 mm high board across the top of the back of every wall cabinet. REPLACE 'MATERIAL NAME HERE' with the exact name of a material in your own database before you use it.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.1: the cabinet origin is its bottom, back, left corner, X is right, Y is up, Z is forward, so Z = 0 is the back; the rail is unrotated, so it faces front and back. [shop] MaterialID('name') returns the ID of the named material. [open] the rail is set 18 mm in front of the back, assuming a back panel up to 18 mm thick.
+
+For Each CAB Assembly
+  If Cab.CLASS == ASM_CLASS_UPPER Then
+    Dim HangRail As New Part
+    HangRail.Visible = True ;shows on screen and on the cut list
+    HangRail.NAME = 'Hanging Rail' ;the part description
+    HangRail.MatID = MaterialID('MATERIAL NAME HERE')
+    HangRail.DX = :DX - 36mm ;: is the cabinet; a bare DX would be the new rail
+    HangRail.DY = 80mm
+    HangRail.DZ = 18mm
+    HangRail.X = 18mm
+    HangRail.Y = :DY - 98mm ;18 mm below the top edge
+    HangRail.Z = 18mm ;Z grows forward from the back, so this is just in front of the back panel
+    HangRail.AX = 0
+    HangRail.AY = 0
+    HangRail.AZ = 0
+    HangRail.QTY = 1
+  End If

@@ -1,0 +1,16 @@
+---
+description: Writing, fixing or explaining Cabinet Vision User Created Standards (UCS) in the classic macro language or JavaScript, and creating Cabinet Vision parameters
+globs: "**/*.ucs"
+alwaysApply: false
+---
+
+Read `SKILL.md` at the repository root first and follow its workflow.
+
+- Look up every part code, parameter, function and object-model member with
+  `python tools/ucs.py` (`--help` lists the commands) before writing it. Names the tool does not
+  find do not exist.
+- The classic UCS language is not BASIC: `;` starts a comment, `'` starts a string, blocks end
+  with `End If` (two words), no `ElseIf`, no `Dim x As Integer`.
+- Lint every script: `python tools/ucs.py lint <file>`.
+- Answer in the five-part format from `SKILL.md`: Script, Install steps, Parameters to create by
+  menu, What to test in Cabinet Vision, Assumptions.

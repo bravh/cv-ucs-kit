@@ -1,0 +1,4 @@
+; expect: m-unknown-class
+For Each CAB Assembly
+  Dim BOARD As New Prt
+  BOARD.X<meas> = 5mm

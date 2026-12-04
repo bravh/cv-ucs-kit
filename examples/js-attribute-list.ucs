@@ -1,0 +1,21 @@
+//Title: Cabinet attribute with a choice list
+//Language: UCS:JS
+//UCS type: Modify
+//Applies to: CAB (cabinets, the assembly itself)
+//Pre-Build: no
+//What it does: Gives every cabinet a "Fit" question with a drop-down (Standard, Tight, Loose) and turns the answer into a gap in the parameter U_FitGap. The question is created only when missing, so the user's choice survives every rebuild.
+//Parameters by menu: none
+//Assumptions: [open] CreateChoiceList on a parameter that already holds the first value keeps that value.
+
+if (!_this.HasParameter('U_Fit')) {                           // create once, never overwrite the user's choice
+    _this.SetParameter('U_Fit', 1, VAL_INTEGER);              // default = first entry of the list
+    _this.CreateChoiceList('U_Fit', 'Standard=1|Tight=2|Loose=3', VAL_INTEGER);   // description=value pairs
+    _this.ModifyParameter('U_Fit', PARMOD_DESC, 'Fit');       // the text of the question
+    _this.ModifyParameter('U_Fit', PARMOD_STYLE, PARSTYLE_ATTRIBUTE);   // asked from the sidebar
+}
+
+var fit = _this.GetParameterValue('U_Fit');
+var gapMM = 2;                                                // Standard
+if (fit == 2) { gapMM = 1; }                                  // Tight
+if (fit == 3) { gapMM = 4; }                                  // Loose
+_this.SetParameter('U_FitGap', Imperial(gapMM), VAL_MEASUREMENT);   // stored in inches

@@ -1,0 +1,16 @@
+;Title: Comment on the board of every door and drawer front
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: S_DSLAB parts (the board of a door or drawer front, not the DOR or DWR container)
+;Pre-Build: no
+;What it does: Writes Door or Drawer front in the comment of the board that is cut, so it prints on the cut list. The DOR and DWR containers hold the board, hinges and pull but are not cut themselves, so the comment must go on the board.
+;Parameters by menu: none
+;Assumptions: [shop] the parent of an S_DSLAB is named DOR for a door and DWR for a drawer front.
+
+For Each S_DSLAB Part
+  If :NAME == 'DOR' Then ;: is the parent of the board
+    COMMENT = 'Door'
+  End If
+  If :NAME == 'DWR' Then
+    COMMENT = 'Drawer front'
+  End If

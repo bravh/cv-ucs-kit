@@ -1,0 +1,3 @@
+// expect: js-ucs-m-syntax
+Width<meas> = 5;
+_this.DX = 1;

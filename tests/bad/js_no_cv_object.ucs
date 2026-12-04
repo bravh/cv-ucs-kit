@@ -1,0 +1,2 @@
+// expect: js-no-cv-object
+var a = 1 + 2;

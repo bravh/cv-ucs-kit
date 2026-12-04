@@ -1,0 +1,2 @@
+// expect: js-wrong-case
+_this.dx = 5;

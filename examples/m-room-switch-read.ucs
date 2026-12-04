@@ -1,0 +1,13 @@
+;Title: Shelves follow a room-level switch
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: AS parts (adjustable shelves), in every cabinet
+;Pre-Build: no
+;What it does: Makes every adjustable shelf 10 mm shallower (front to back) when the switch "Shelf setback" is On. The user sets the switch once for the whole room; 0 or missing does nothing.
+;Parameters by menu: U_ShelfSetback, Integer, Room, Attribute, <lst>Off=0|On=1 (Prompt: Shelf setback)
+;Assumptions: Create the one row in Utilities > Parameters (Prompt Shelf setback, Parameter U_ShelfSetback, Type Integer, Class Room, Style Attribute, Value <lst>Off=0|On=1); existing jobs need Update Job. [open] whether a cabinet or part script reads a Room or Job parameter by its bare name is not settled in the kit. The script is written so that 0 or missing does nothing, so a wrong guess fails safe. Prove the read on a test cabinet with a one-off script that stores 'Switch reads {U_ShelfSetback}' in a Note attribute (<style> = 2); if the Notes tab shows 0 while the room value is 1, recreate the row with Class Cabinets instead. Kit parts catalog 5.3: for AS shelves DX is the front-to-back depth.
+
+For Each AS Part
+  If U_ShelfSetback == 1 Then ;missing or 0: nothing happens
+    DX -= 10mm ;DX is the depth of a shelf
+  End If

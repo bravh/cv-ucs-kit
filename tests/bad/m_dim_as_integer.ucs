@@ -1,0 +1,4 @@
+; expect: m-foreign-syntax
+For Each CAB Assembly
+  Dim Count As Integer
+  X<meas> = 5mm

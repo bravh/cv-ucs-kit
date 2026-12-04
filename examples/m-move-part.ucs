@@ -1,0 +1,13 @@
+;Title: Raise fixed shelves in tall cabinets
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: FS parts (fixed shelves), only in tall cabinets
+;Pre-Build: no
+;What it does: Moves every fixed shelf of a tall cabinet 10 mm up from where the construction method put it.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.1: X, Y, Z are in the parent's frame (the shelf's parent is Interior or an opening) and Y is up, so += raises the shelf; use -= to lower it.
+
+For Each FS Part
+  If Cab.CLASS == ASM_CLASS_TALL Then
+    Y += 10mm ;Y is up in the parent's frame
+  End If

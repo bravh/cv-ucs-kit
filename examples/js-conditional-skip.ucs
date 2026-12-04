@@ -1,0 +1,13 @@
+//Title: Skip objects with a top-level return
+//Language: UCS:JS
+//UCS type: Modify
+//Applies to: FS parts (fixed shelves), only wide ones in base cabinets
+//Pre-Build: no
+//What it does: Writes WIDE SPAN, CHECK SUPPORT in the comment of every fixed shelf wider than 800 mm in a base cabinet. Every other shelf is skipped at the top of the script.
+//Parameters by menu: none
+//Assumptions: Kit parts catalog 5.3: for a shelf DY is the width across the opening (DX is the depth). [shop] a top-level return ends the script for the current object only.
+
+if (_cab.CLASS != ASM_CLASS_BASE) return;                     // not a base cabinet: skip
+if (Metric(_this.DY) <= 800) return;                          // 800 mm or narrower: skip
+
+_this.COMMENT = 'WIDE SPAN, CHECK SUPPORT';                   // only wide shelves in base cabinets get here

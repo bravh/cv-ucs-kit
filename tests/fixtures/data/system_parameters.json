@@ -1,0 +1,5 @@
+{"source": "fixture", "generated": "2026-12-04", "count": 3, "items": [
+ {"name": "_BD", "aliases": ["_BDEPTH"], "description": "Sets the default depth of a base cabinet. Used when new base cabinets are added to the room.", "type": "Measurement", "valid_range": "1 to 48", "applies_to": "Room", "values": "", "visibility": "Room Parameters", "section": "B", "kind": "system"},
+ {"name": "_BD_BIESSEDOOR", "aliases": [], "description": "Biesse door processing flag.", "type": "Boolean", "valid_range": "", "applies_to": "Cabinet", "values": "True, False", "visibility": "", "section": "B", "kind": "system"},
+ {"name": "_BEADPRF", "aliases": ["_BDPRF"], "description": "Bead profile name used for face frame beads.", "type": "Text", "valid_range": "", "applies_to": "Cabinet", "values": "", "visibility": "", "section": "B", "kind": "system"}
+]}

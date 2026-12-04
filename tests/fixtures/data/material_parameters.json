@@ -1,0 +1,3 @@
+{"source": "fixture", "generated": "2026-12-04", "count": 1, "items": [
+ {"name": "_MATTHICK", "aliases": [], "description": "Thickness of the material.", "type": "Measurement", "valid_range": "", "applies_to": "Material", "values": "", "visibility": "", "section": "Material", "kind": "material"}
+]}

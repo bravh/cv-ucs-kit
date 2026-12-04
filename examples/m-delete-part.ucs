@@ -1,0 +1,13 @@
+;Title: Delete adjustable shelves from low cabinets
+;Language: UCS:M
+;UCS type: Delete
+;Applies to: AS parts (adjustable shelves), only in cabinets lower than 500 mm
+;Pre-Build: no
+;What it does: Removes every adjustable shelf from a cabinet that is lower than 500 mm, so no shelf is built, listed or machined.
+;Parameters by menu: none
+;Assumptions: [help] QTY = 0 deletes the object. Do not tick Pre-Build for a script that deletes parts.
+
+For Each AS Part
+  If Cab.DY < 500mm Then ;Cab.DY is the cabinet height
+    QTY = 0 ;quantity zero deletes the part
+  End If

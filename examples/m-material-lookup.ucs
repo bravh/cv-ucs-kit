@@ -1,0 +1,13 @@
+;Title: Change a part material by its name
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: UB parts (unfinished back), only in wall cabinets
+;Pre-Build: no
+;What it does: Looks the material up by name in the materials database and puts it on the back panel of wall cabinets. REPLACE 'MATERIAL NAME HERE' with the exact name of a material in your own database before you use it.
+;Parameters by menu: none
+;Assumptions: [shop] MaterialID('name') returns the database ID of the material with that name. [open] what it returns for a name that does not exist.
+
+For Each UB Part
+  If Cab.CLASS == ASM_CLASS_UPPER Then
+    MatID = MaterialID('MATERIAL NAME HERE') ;the name must match the database exactly
+  End If

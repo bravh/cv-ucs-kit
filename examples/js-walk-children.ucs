@@ -1,0 +1,18 @@
+//Title: Walk the children of a cabinet and count shelves
+//Language: UCS:JS
+//UCS type: Modify
+//Applies to: CAB (cabinets, the assembly itself)
+//Pre-Build: no
+//What it does: Counts the adjustable and fixed shelves inside every cabinet and stores the number in the parameter U_ShelfCount, so a schedule or another script can use it.
+//Parameters by menu: none
+//Assumptions: [help] the cabinet has a child named Interior that holds the shelves. GetChildren returns a .NET list: use .Count and .Item(i), not .length.
+
+var shelfCount = 0;
+var kids = _this.GetChildren();                               // all direct children: Case, Interior, Face ...
+for (var i = 0; i < kids.Count; i++) {
+    var child = kids.Item(i);
+    if (child.NAME !== 'Interior') { continue; }              // filter by name
+    var shelves = child.GetChildren('AS|FS');                 // or let CV filter: | separates alternatives
+    shelfCount += shelves.Count;
+}
+_this.SetParameter('U_ShelfCount', shelfCount, VAL_INTEGER);

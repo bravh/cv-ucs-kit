@@ -1,0 +1,36 @@
+//Title: Evenly spaced holes computed in a loop
+//Language: UCS:JS
+//UCS type: Add
+//Applies to: FS parts (fixed shelves)
+//Pre-Build: no
+//What it does: Drills 8 mm peg holes along the width (side to side) of every fixed shelf. The helper function works out how many holes fit so that the spacing never exceeds 128 mm, and spreads them evenly between 50 mm margins. The number of holes changes with the shelf width.
+//Parameters by menu: none
+//Assumptions: Kit parts catalog 5.3: for a shelf DY is the width across the opening, so the holes are spaced along DY and sit 40 mm from the back edge along DX. Kit parts catalog 5.3: X = 0 is the back edge and X = DX the front edge, Y runs left to right (for FS this assumes the same rotation as AS). [open] CreateChild(OBJ_HOLE, ...) from a part script has no shop example; the script tests for null. [open] _FACEWP = 1 is the face of the part.
+
+function spacedPositions(length, margin, maxStep) {          // helper: evenly spaced centres along a length
+    var usable = length - 2 * margin;
+    if (usable <= 0) { return []; }
+    var gaps = Math.ceil(usable / maxStep);                  // fewest equal gaps that keep the spacing small enough
+    var step = usable / gaps;
+    var list = [];
+    for (var k = 0; k <= gaps; k++) { list.push(margin + k * step); }
+    return list;
+}
+
+var xs = spacedPositions(_this.DY,Imperial(50), Imperial(128));   // everything in inches
+for (var i = 0; i < xs.length; i++) {
+    var hole = _this.CreateChild(OBJ_HOLE, 'PegHole' + (i + 1), 'Peg hole');   // fixed name plus counter
+    if (hole != null) {
+        hole.VISIBLE = true;
+        hole.DX = Imperial(8);                                // DX and DY together are the diameter
+        hole.DY = Imperial(8);
+        hole.DZ = Imperial(10);                               // depth
+        hole.X = Imperial(40);                                // 40 mm from the back edge
+        hole.Y = xs[i];                                       // along the width
+        hole.Z = 0;
+        hole.AX = 0;
+        hole.AY = 0;
+        hole.AZ = 0;
+        hole.SetParameter('_FACEWP', 1, VAL_INTEGER);
+    }
+}

@@ -1,0 +1,33 @@
+;Title: Loop that creates numbered boards
+;Language: UCS:M
+;UCS type: Add
+;Applies to: every cabinet (For Each CAB Assembly)
+;Pre-Build: no
+;What it does: Asks "Number of slats" on every cabinet (default 3) and adds that many slats across the cabinet just in front of the back, one every 100 mm going up, named Slat 1, Slat 2 and so on. REPLACE 'MATERIAL NAME HERE' with the exact name of a material in your own database.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.1: the cabinet origin is its bottom, back, left corner, X is right, Y is up, Z is forward. The slats are unrotated, so they face front and back. [open] they are set 18 mm in front of the back, assuming a back panel up to 18 mm thick. [shop] {name} is replaced by the current value of the variable, in names, strings and numbers.
+
+For Each CAB Assembly
+  If U_Slats == null Then ;create the question once, so the user's number survives
+    U_Slats<int> = 3
+    U_Slats<style> = 1
+    U_Slats<desc> = 'Number of slats'
+  End If
+  U_I<int> = 1 ;the loop counter is a parameter of the cabinet
+  While U_I <= U_Slats Do
+    Dim Slat{U_I} As New Part ;{U_I} gives Slat1, Slat2 ...
+    Slat{U_I}.Visible = True
+    Slat{U_I}.NAME = 'Slat {U_I}'
+    Slat{U_I}.MatID = MaterialID('MATERIAL NAME HERE')
+    Slat{U_I}.DX = :DX - 36mm
+    Slat{U_I}.DY = 60mm
+    Slat{U_I}.DZ = 18mm
+    Slat{U_I}.X = 18mm
+    Slat{U_I}.Y := 100mm * {U_I} ;:= and {} fix the number now
+    Slat{U_I}.Z = 18mm ;Z grows forward from the back
+    Slat{U_I}.AX = 0
+    Slat{U_I}.AY = 0
+    Slat{U_I}.AZ = 0
+    U_I<int> += 1 ;always change the counter, or the loop never ends
+  End While
+  Delete U_I ;tidy up the counter

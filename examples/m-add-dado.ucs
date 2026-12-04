@@ -1,0 +1,22 @@
+;Title: Add a groove across fixed shelves
+;Language: UCS:M
+;UCS type: Add
+;Applies to: FS parts (fixed shelves)
+;Pre-Build: no
+;What it does: Cuts a 6 mm wide, 5 mm deep groove across the full width of every fixed shelf (from side to side), 30 mm from the back edge.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.3: for a shelf DX is the front-to-back depth and DY the width across the opening, so the groove runs along Y. Kit parts catalog 5.3: X = 0 is the back edge and X = DX the front edge, Y runs left to right (for FS this assumes the same rotation as AS). [open] the dado is the DX x DY rectangle with no rotation. [open] _FACEWP = 1 is the face of the part as CV numbers its faces. [open] no S_OP is set, so nothing is projected onto a neighbouring part.
+
+For Each FS Part
+  Dim Groove As New Dado
+  Groove.Visible = True
+  Groove._FACEWP = 1 ;work plane: 1 = Face
+  Groove.X = 30mm
+  Groove.Y = -8mm ;starts before the edge, so the groove runs through
+  Groove.Z = 0
+  Groove.DX = 6mm ;width of the groove, along the depth of the shelf
+  Groove.DY = :DY + 16mm ;length: the shelf width plus 8 mm at each end
+  Groove.DZ = 5mm ;depth
+  Groove.AX = 0
+  Groove.AY = 0
+  Groove.AZ = 0

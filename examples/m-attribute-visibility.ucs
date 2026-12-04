@@ -1,0 +1,25 @@
+;Title: Show an attribute only while a switch is on
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: every cabinet (For Each CAB Assembly)
+;Pre-Build: no
+;What it does: Asks "Pipe cut-out?" on every cabinet. The cut-out width is asked only while the answer is yes; when the answer is no the width becomes a plain value and the question disappears.
+;Parameters by menu: none
+;Assumptions: [open] an attribute whose style is switched back to 0 (Value) keeps its number but is no longer prompted.
+
+For Each CAB Assembly
+  If U_Cutout == null Then
+    U_Cutout<bool> = False
+    U_Cutout<style> = 1
+    U_Cutout<desc> = 'Pipe cut-out?'
+  End If
+  If U_CutoutW == null Then
+    U_CutoutW<meas> = 100mm
+    U_CutoutW<desc> = 'Cut-out width'
+  End If
+  ;the style is set on every run, so it follows the switch
+  If U_Cutout == 1 Then
+    U_CutoutW<style> = 1 ;switch on: Attribute, the user is asked
+  Else
+    U_CutoutW<style> = 0 ;switch off: plain Value, not asked
+  End If

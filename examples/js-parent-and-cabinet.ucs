@@ -1,0 +1,20 @@
+//Title: Reach the parent and the cabinet from a part
+//Language: UCS:JS
+//UCS type: Modify
+//Applies to: FS parts (fixed shelves)
+//Pre-Build: no
+//What it does: Writes a comment on every fixed shelf that says which container it sits in, whether the cabinet is a base cabinet, and whether the cabinet switch "Heavy load" is on.
+//Parameters by menu: U_HeavyLoad, Boolean, Cabinets, Attribute, False
+//Assumptions: [probed] _cab follows the current selection and is not a stable handle; here it is only read inside this run. A missing U_HeavyLoad reads as null and counts as off.
+
+var parent = _this.GetParent();                               // direct parent, null at the top of the tree
+var parentName = 'none';
+if (parent != null) { parentName = parent.NAME; }
+
+var note = 'In ' + parentName;
+if (_cab.CLASS == ASM_CLASS_BASE) { note += ', base cabinet'; }   // _cab = the cabinet
+
+var heavy = _cab.GetParameterValue('U_HeavyLoad');            // a boolean may arrive as true, 1, '1' or 'true'
+if (heavy == true || heavy == 1 || heavy === '1' || heavy === 'true') { note += ', heavy load'; }
+
+_this.COMMENT = note;

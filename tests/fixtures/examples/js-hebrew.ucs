@@ -1,0 +1,4 @@
+// Title: Hebrew sample
+// Language: UCS:JS
+// UCS type: Modify
+_this.SetParameter("X", 1, VAL_MEASUREMENT);

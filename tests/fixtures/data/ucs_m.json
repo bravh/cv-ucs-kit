@@ -1,0 +1,6 @@
+{"source": "fixture", "generated": "2026-12-04", "count": 0,
+ "value_types": [{"tag": "meas", "name": "Measurement", "description": "A length value."}, {"tag": "bool", "name": "Boolean", "description": "True or False."}],
+ "operators": [{"symbol": ":=", "name": "Assign", "kind": "assignment", "example": "X<meas> := 5"}],
+ "functions": [{"name": "Round", "signature": "Round(value, places)", "description": "Rounds a number.", "example": "Round(1.234, 2)"}],
+ "statements": [{"name": "If", "syntax": "If cond Then ... End If", "description": "Conditional block."}],
+ "for_each_classes": ["Assembly", "Part"], "dim_classes": ["Route", "Hole", "Part"], "keywords": ["If", "Then", "End", "While", "Do"]}

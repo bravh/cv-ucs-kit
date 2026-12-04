@@ -1,0 +1,5 @@
+; expect: m-foreign-syntax
+For Each CAB Assembly
+  If Cab.DX > 5
+    X<meas> = 5mm
+  End If

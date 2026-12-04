@@ -1,0 +1,3 @@
+; expect: m-foreign-syntax
+For Each CAB Assembly
+  Mat$ = 'x'

@@ -1,0 +1,3 @@
+; expect: m-meas-no-unit
+For Each CAB Assembly
+  Gap<meas> = 12.5

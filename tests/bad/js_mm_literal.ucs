@@ -1,0 +1,2 @@
+// expect: js-mm-literal
+_this.DX = 600;

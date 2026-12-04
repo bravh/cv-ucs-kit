@@ -1,0 +1,5 @@
+; expect: m-attr-no-guard
+For Each CAB Assembly
+  U_Strip<bool> = 0
+  U_Strip<style> = 1
+  U_Strip<desc> = 'Add strip'

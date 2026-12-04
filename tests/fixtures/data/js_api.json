@@ -1,0 +1,7 @@
+{"source": "fixture", "generated": "2026-12-04", "count": 1,
+ "objects": {"Assembly": {"description": "A cabinet assembly.",
+   "properties": [{"name": "Name", "type": "string", "description": "Assembly name.", "source": "help"}],
+   "methods": [{"name": "GetParameterValue", "signature": "GetParameterValue(string name)", "returns": "object", "description": "Reads a parameter value.", "source": "help"},
+               {"name": "SetParameter", "signature": "SetParameter(string name, object value, int type)", "returns": "void", "description": "Sets a parameter.", "source": "help"}]}},
+ "globals": [{"name": "Imperial", "signature": "Imperial(double inches)", "description": "Converts inches to internal units.", "source": "help"}],
+ "constants": [{"name": "VAL_MEASUREMENT", "group": "VAL", "value": "1", "description": "Measurement value type.", "source": "help"}]}

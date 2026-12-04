@@ -1,0 +1,13 @@
+;Title: Make adjustable shelves shallower in base cabinets
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: AS parts (adjustable shelves), only in base cabinets
+;Pre-Build: no
+;What it does: Makes every adjustable shelf of a base cabinet 5 mm shallower (shorter front to back; the back edge stays, the front edge moves back). Shelves in wall and tall cabinets are not touched. For wall cabinets compare with ASM_CLASS_UPPER (2); 'wall cabinet' in everyday speech is the Upper class.
+;Parameters by menu: none
+;Assumptions: Kit parts catalog 5.3: for AS and FS shelves DX is the front-to-back depth, DY the width across the opening, DZ the thickness. Parts are rebuilt from scratch on every build, so the -= is applied once per build.
+
+For Each AS Part
+  If Cab.CLASS == ASM_CLASS_BASE Then ;the cabinet class decides, not the shelf
+    DX -= 5mm ;DX is the depth of a shelf; shorter by 5 mm
+  End If

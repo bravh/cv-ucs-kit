@@ -1,0 +1,13 @@
+;Title: Part script reads a cabinet-level switch
+;Language: UCS:M
+;UCS type: Modify
+;Applies to: AS, FS parts (adjustable and fixed shelves)
+;Pre-Build: no
+;What it does: Writes HEAVY LOAD in the comment of every shelf when the cabinet switch "Heavy load" is on, so the note prints on the cut list. The switch itself is a cabinet attribute made once by menu.
+;Parameters by menu: U_HeavyLoad, Boolean, Cabinets, Attribute, False
+;Assumptions: [open] on a cabinet that has no U_HeavyLoad the test is simply false and nothing happens.
+
+For Each AS|FS Part
+  If Cab.U_HeavyLoad == 1 Then ;Cab. reaches the cabinet from inside a part
+    COMMENT = 'HEAVY LOAD' ;the comment of this shelf
+  End If

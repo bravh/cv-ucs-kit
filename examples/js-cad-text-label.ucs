@@ -1,0 +1,22 @@
+//Title: CAD text label above a cabinet
+//Language: UCS:JS
+//UCS type: Add
+//Applies to: CAB (cabinets, the assembly itself)
+//Pre-Build: no
+//What it does: Draws the cabinet name and its width in mm in a red text box above the cabinet in the elevation view. Needs the 2D CAD licence.
+//Parameters by menu: none
+//Assumptions: [help] a cabinet is top-level and is not rebuilt, so CAD added on every run piles up; RemoveCAD on the same axis comes first. Without the 2D CAD licence AddCAD does nothing.
+
+_this.RemoveCAD(AXIS_XY);                                     // clear before redrawing
+_this.SetParameter('_CADSHOW', '3');                          // show plan and elevation CAD
+
+var widthMM = Math.round(Metric(_this.DX));                   // inches in, mm out
+var label = _cvSystem.CreateObject('cvTextBox');
+if (label !== null) {
+    label.SetBySize(0, _this.DY + Imperial(20), _this.DX, Imperial(40));   // x, y, width, height in inches
+    label.Text = _this.NAME + '  ' + widthMM + ' mm';
+    label.TextHeight = Imperial(30);                          // 30 mm tall letters
+    label.TextHAlign = CAD_THA_CENTER;
+    label.Color = 0x0000ff;                                   // colour is 0xBBGGRR, so this is red
+    _this.AddCAD(AXIS_XY, label);
+}

@@ -1,0 +1,5 @@
+' Title: Attribute with a list
+' Language: UCS:M
+' UCS type: Add
+' For Each: Assembly
+X<text> = '<lst> A=1|B=2'

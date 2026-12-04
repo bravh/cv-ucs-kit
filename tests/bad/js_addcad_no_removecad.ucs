@@ -1,0 +1,3 @@
+// expect: js-addcad-no-removecad
+var t = _cvSystem.CreateObject('cvTextBox');
+_this.AddCAD(AXIS_XY, t);

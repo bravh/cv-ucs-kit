@@ -1,0 +1,5 @@
+; expect: m-no-foreach
+X<meas> = 5mm
+Y<meas> = 6mm
+Z<meas> = 7mm
+W<meas> = 8mm

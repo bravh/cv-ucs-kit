@@ -1,0 +1,4 @@
+; expect: m-foreign-syntax
+Sub Main()
+  X<meas> = 5mm
+End Sub

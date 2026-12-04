@@ -1,0 +1,32 @@
+;Title: Add two hanging brackets to wall cabinets
+;Language: UCS:M
+;UCS type: Add
+;Applies to: every cabinet (For Each CAB Assembly), only wall cabinets
+;Pre-Build: no
+;What it does: Adds a left and a right hanging bracket near the top of the back of every wall cabinet. REPLACE 'HARDWARE NAME HERE' with the exact name of a hardware material in your own database (the material carries the 3D model).
+;Parameters by menu: none
+;Assumptions: [shop] Hardware can be created from an ordinary cabinet script. Kit parts catalog 5.1: the cabinet origin is its bottom, back, left corner and Z grows forward, so Z = 0 is the back face. [open] the bracket's own orientation depends on its 3D model; check the first cabinet.
+
+For Each CAB Assembly
+  If Cab.CLASS == ASM_CLASS_UPPER Then
+    Dim LeftBracket As New Hardware
+    LeftBracket.Visible = True
+    LeftBracket.NAME = 'Hanging Bracket'
+    LeftBracket.MatID = MaterialID('HARDWARE NAME HERE') ;the material gives the model
+    LeftBracket.X = 100mm
+    LeftBracket.Y = :DY - 40mm
+    LeftBracket.Z = 0 ;Z = 0 is the back of the cabinet
+    LeftBracket.AX = 0
+    LeftBracket.AY = 0
+    LeftBracket.AZ = 0
+    Dim RightBracket As New Hardware ;a new Dim starts a new object
+    RightBracket.Visible = True
+    RightBracket.NAME = 'Hanging Bracket'
+    RightBracket.MatID = MaterialID('HARDWARE NAME HERE')
+    RightBracket.X = :DX - 100mm
+    RightBracket.Y = :DY - 40mm
+    RightBracket.Z = 0
+    RightBracket.AX = 0
+    RightBracket.AY = 0
+    RightBracket.AZ = 0
+  End If

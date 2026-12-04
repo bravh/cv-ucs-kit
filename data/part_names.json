@@ -1,0 +1,782 @@
+{
+ "source": "Tips_Tricks_FAQs/Parametric_Editing/Internal_Part_Names.htm",
+ "generated": "2026-12-04",
+ "count": 155,
+ "items": [
+  {
+   "code": "S_CLOSETPANEL",
+   "display": "Closet Panel",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_CLOSETSHELF",
+   "display": "Closet Shelf",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_VBSHELF",
+   "display": "VB Shelf",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_CLOSETCOUNTER",
+   "display": "Closet Counter",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_HEELSTP",
+   "display": "Heel Stop",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_SLFLIP",
+   "display": "Shelf Lip",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_SSLF",
+   "display": "Shoe Shelf",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_VDIV",
+   "display": "Vertical Divider",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "S_HDIV",
+   "display": "Horizontal Divider",
+   "group": "Assembly > Closet"
+  },
+  {
+   "code": "LU",
+   "display": "Unfinished Left End",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "RU",
+   "display": "Unfinished Right End",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "BO",
+   "display": "Bottom",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "DE",
+   "display": "Deck",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "UB",
+   "display": "Unfinished Back",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "AS",
+   "display": "Adjustable Shelf",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "SH",
+   "display": "Shelf",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "FS",
+   "display": "Fixed Shelf",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "TO",
+   "display": "Top",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "TS",
+   "display": "Top Stretcher",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "WF",
+   "display": "Web Frame",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "GU",
+   "display": "Gusset",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "DS",
+   "display": "Drawer Stretcher",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "NA",
+   "display": "Nailer",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "SN",
+   "display": "Shelf Nailer",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "PT",
+   "display": "Partition",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_CBS",
+   "display": "Clipped Back Support",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_ASG",
+   "display": "Adjustable Glass Shelf",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_LSE",
+   "display": "Left Sub End",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_RSE",
+   "display": "Right Sub End",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_SHBN",
+   "display": "Shelf Bull Nose",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_DIV",
+   "display": "Divider",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_VDIVA",
+   "display": "Vertical Divider",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "S_HDIVA",
+   "display": "Horizontal Divider",
+   "group": "Assembly > Case > Interior"
+  },
+  {
+   "code": "LF",
+   "display": "Finished Left End",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "RF",
+   "display": "Finished Right End",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "FB",
+   "display": "Finished Back",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "SLF",
+   "display": "Skin - Left Finished",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "SRF",
+   "display": "Skin - Right Finished",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "PANEL",
+   "display": "Panel",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "FILLER",
+   "display": "Filler",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "LAMV",
+   "display": "Vertical Laminate",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "LAMH",
+   "display": "Horizontal Laminate",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "S_SNKSKRT",
+   "display": "Sink Skirt",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "S_FRSKRT",
+   "display": "Front Skirt",
+   "group": "Assembly > Case > Exposed"
+  },
+  {
+   "code": "S_SHRAIL",
+   "display": "Shadowline Rail",
+   "group": "Assembly > Face"
+  },
+  {
+   "code": "S_SHEDGE",
+   "display": "Shadowline Edge",
+   "group": "Assembly > Face"
+  },
+  {
+   "code": "S_SHHRDW",
+   "display": "Mid Shadowline Channel",
+   "group": "Assembly > Face"
+  },
+  {
+   "code": "S_SHHRDWE",
+   "display": "Outer Shadowline Channel",
+   "group": "Assembly > Face"
+  },
+  {
+   "code": "S_SHHRDWRB",
+   "display": "Shadowline Bracket",
+   "group": "Assembly > Face"
+  },
+  {
+   "code": "RS",
+   "display": "Right Stile",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "LS",
+   "display": "Left Stile",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "TR",
+   "display": "Top Rail",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "BR",
+   "display": "Bottom Rail",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "MS",
+   "display": "Mid Stile",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "MR",
+   "display": "Mid Rail",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "BOARD",
+   "display": "Board",
+   "group": "Assembly > Face > Frame"
+  },
+  {
+   "code": "FT",
+   "display": "Front Toe",
+   "group": "Assembly > Toe > Structural"
+  },
+  {
+   "code": "BT",
+   "display": "Back Toe",
+   "group": "Assembly > Toe > Structural"
+  },
+  {
+   "code": "ST",
+   "display": "Side Toe",
+   "group": "Assembly > Toe > Structural"
+  },
+  {
+   "code": "SL",
+   "display": "Sleepers",
+   "group": "Assembly > Toe > Structural"
+  },
+  {
+   "code": "SFT",
+   "display": "Skin - Front Toe",
+   "group": "Assembly > Toe > Finished"
+  },
+  {
+   "code": "SST",
+   "display": "Skin - Side Toe",
+   "group": "Assembly > Toe > Finished"
+  },
+  {
+   "code": "SBT",
+   "display": "Skin - Back Toe",
+   "group": "Assembly > Toe > Finished"
+  },
+  {
+   "code": "BNDEX",
+   "display": "Exterior Banding",
+   "group": "Assembly > Banding"
+  },
+  {
+   "code": "BNBIN",
+   "display": "Interior Banding",
+   "group": "Assembly > Banding"
+  },
+  {
+   "code": "RT",
+   "display": "Rough Top",
+   "group": "Counter Top > Structural Top"
+  },
+  {
+   "code": "S_BU",
+   "display": "Build Up",
+   "group": "Counter Top > Structural Top"
+  },
+  {
+   "code": "S_BUJE",
+   "display": "Joint Edge Build Up",
+   "group": "Counter Top > Structural Top"
+  },
+  {
+   "code": "S_RSP",
+   "display": "Rough Splash",
+   "group": "Counter Top > Structural Top"
+  },
+  {
+   "code": "CT",
+   "display": "Counter Top Surface",
+   "group": "Counter Top > Finished Top"
+  },
+  {
+   "code": "SP",
+   "display": "Splash",
+   "group": "Counter Top > Finished Top"
+  },
+  {
+   "code": "BN",
+   "display": "Bull Nose",
+   "group": "Counter Top > Finished Top"
+  },
+  {
+   "code": "S_TOPIN",
+   "display": "Inlay",
+   "group": "Counter Top > Finished Top"
+  },
+  {
+   "code": "S_ENDCAP",
+   "display": "End Cap",
+   "group": "Counter Top > Finished Top"
+  },
+  {
+   "code": "BS",
+   "display": "Drawer Box Side",
+   "group": "Drawer Box"
+  },
+  {
+   "code": "BF",
+   "display": "Drawer Box Sub Front",
+   "group": "Drawer Box"
+  },
+  {
+   "code": "BBK",
+   "display": "Drawer Box Back",
+   "group": "Drawer Box"
+  },
+  {
+   "code": "BBT",
+   "display": "Drawer Box Bottom",
+   "group": "Drawer Box"
+  },
+  {
+   "code": "S_BPT",
+   "display": "Drawer Box Partition",
+   "group": "Drawer Box"
+  },
+  {
+   "code": "S_BDI",
+   "display": "Drawer Box Divider",
+   "group": "Drawer Box"
+  },
+  {
+   "code": "ROF",
+   "display": "Roll Out Front",
+   "group": "Roll Out"
+  },
+  {
+   "code": "ROBK",
+   "display": "Roll Out Back",
+   "group": "Roll Out"
+  },
+  {
+   "code": "ROS",
+   "display": "Roll Out Side",
+   "group": "Roll Out"
+  },
+  {
+   "code": "ROBT",
+   "display": "Roll Out Bottom",
+   "group": "Roll Out"
+  },
+  {
+   "code": "ROLAM",
+   "display": "Roll Out Laminate",
+   "group": "Roll Out"
+  },
+  {
+   "code": "S_ROPT",
+   "display": "Roll Out Partition",
+   "group": "Roll Out"
+  },
+  {
+   "code": "S_RODI",
+   "display": "Roll Out Divider",
+   "group": "Roll Out"
+  },
+  {
+   "code": "RED",
+   "display": "Red",
+   "group": "Colors"
+  },
+  {
+   "code": "BLUE",
+   "display": "Blue",
+   "group": "Colors"
+  },
+  {
+   "code": "YELLOW",
+   "display": "Yellow",
+   "group": "Colors"
+  },
+  {
+   "code": "BLACK",
+   "display": "Black",
+   "group": "Colors"
+  },
+  {
+   "code": "GREEN",
+   "display": "Green",
+   "group": "Colors"
+  },
+  {
+   "code": "GRAY",
+   "display": "Gray",
+   "group": "Colors"
+  },
+  {
+   "code": "WHITE",
+   "display": "White",
+   "group": "Colors"
+  },
+  {
+   "code": "WALL",
+   "display": "Wall",
+   "group": "Room"
+  },
+  {
+   "code": "FLOOR",
+   "display": "Floor",
+   "group": "Room"
+  },
+  {
+   "code": "CEIL",
+   "display": "Ceiling",
+   "group": "Room"
+  },
+  {
+   "code": "WOOD",
+   "display": "Wood",
+   "group": "Room"
+  },
+  {
+   "code": "CHROME",
+   "display": "Chrome",
+   "group": "Room"
+  },
+  {
+   "code": "GLASS",
+   "display": "Glass",
+   "group": "Room"
+  },
+  {
+   "code": "BRASS",
+   "display": "Brass",
+   "group": "Room"
+  },
+  {
+   "code": "PLANT",
+   "display": "Plant",
+   "group": "Room"
+  },
+  {
+   "code": "CLOTH",
+   "display": "Cloth",
+   "group": "Room"
+  },
+  {
+   "code": "PORC",
+   "display": "Porcelain",
+   "group": "Room"
+  },
+  {
+   "code": "LOCK",
+   "display": "Lock",
+   "group": "Room"
+  },
+  {
+   "code": "S_APANEL",
+   "display": "Appliance Panel",
+   "group": "Room"
+  },
+  {
+   "code": "S_COMPUTER",
+   "display": "Computer",
+   "group": "Room"
+  },
+  {
+   "code": "S_APPLIANCE",
+   "display": "Appliance",
+   "group": "Room"
+  },
+  {
+   "code": "S_STAINLESS",
+   "display": "Stainless Steel",
+   "group": "Room"
+  },
+  {
+   "code": "S_MIR",
+   "display": "Mirror",
+   "group": "Room"
+  },
+  {
+   "code": "DRS",
+   "display": "Door Right Stile",
+   "group": "Door > Frame"
+  },
+  {
+   "code": "DLS",
+   "display": "Door Left Stile",
+   "group": "Door > Frame"
+  },
+  {
+   "code": "DTR",
+   "display": "Door Top Rail",
+   "group": "Door > Frame"
+  },
+  {
+   "code": "DBR",
+   "display": "Door Bottom Rail",
+   "group": "Door > Frame"
+  },
+  {
+   "code": "DMS",
+   "display": "Door Mid Stile",
+   "group": "Door > Frame"
+  },
+  {
+   "code": "DMR",
+   "display": "Door Mid Rail",
+   "group": "Door > Frame"
+  },
+  {
+   "code": "DRP",
+   "display": "Door Raised Panel",
+   "group": "Door > Panel"
+  },
+  {
+   "code": "DFP",
+   "display": "Door Flat Panel",
+   "group": "Door > Panel"
+  },
+  {
+   "code": "DGP",
+   "display": "Door Glass Panel",
+   "group": "Door > Panel"
+  },
+  {
+   "code": "DVS",
+   "display": "Door Vertical Slats",
+   "group": "Door > Panel"
+  },
+  {
+   "code": "DHS",
+   "display": "Door Horizontal Slats",
+   "group": "Door > Panel"
+  },
+  {
+   "code": "S_DSLAB",
+   "display": "Door Slab",
+   "group": "Door > Panel"
+  },
+  {
+   "code": "DBAND",
+   "display": "Door Edge Banding",
+   "group": "Door > Banding"
+  },
+  {
+   "code": "S_APPLIE",
+   "display": "Applied Inside Edge Molding",
+   "group": "Door > Molding"
+  },
+  {
+   "code": "S_APPLOE",
+   "display": "Applied Outside Edge Molding",
+   "group": "Door > Molding"
+  },
+  {
+   "code": "PULL",
+   "display": "Door Pull",
+   "group": "Pull"
+  },
+  {
+   "code": "PULLD",
+   "display": "Drawer Pull",
+   "group": "Pull"
+  },
+  {
+   "code": "S_FPRAIL",
+   "display": "Finger Pull",
+   "group": "Pull"
+  },
+  {
+   "code": "HNG",
+   "display": "Hinge",
+   "group": "Hinge"
+  },
+  {
+   "code": "HNG45",
+   "display": "45 Corner Hinge",
+   "group": "Hinge"
+  },
+  {
+   "code": "HNG90",
+   "display": "90 Corner Hinge",
+   "group": "Hinge"
+  },
+  {
+   "code": "S_HNGDD",
+   "display": "Double Door Hinge",
+   "group": "Hinge"
+  },
+  {
+   "code": "S_HNGPLT",
+   "display": "Hinge Plate",
+   "group": "Hinge"
+  },
+  {
+   "code": "S_HNGPLT45",
+   "display": "Hinge Plate 45",
+   "group": "Hinge"
+  },
+  {
+   "code": "S_HNGPLT90",
+   "display": "Hinge Plate 90",
+   "group": "Hinge"
+  },
+  {
+   "code": "S_HNGPLTDD",
+   "display": "Hinge Plate Double Door",
+   "group": "Hinge"
+  },
+  {
+   "code": "DG",
+   "display": "Drawer Guide",
+   "group": "Drawer Guide"
+  },
+  {
+   "code": "ROG",
+   "display": "Roll Out Guide",
+   "group": "Drawer Guide"
+  },
+  {
+   "code": "ROSG",
+   "display": "Roll Out Shelf Guide",
+   "group": "Drawer Guide"
+  },
+  {
+   "code": "CROWN",
+   "display": "Crown",
+   "group": "Molding"
+  },
+  {
+   "code": "S_LIGHTRL",
+   "display": "Light Rail",
+   "group": "Molding"
+  },
+  {
+   "code": "S_SCRIBE",
+   "display": "Scribe",
+   "group": "Molding"
+  },
+  {
+   "code": "S_BABOARD",
+   "display": "Base Board",
+   "group": "Molding"
+  },
+  {
+   "code": "S_CHRAIL",
+   "display": "Chair Rail",
+   "group": "Molding"
+  },
+  {
+   "code": "S_CASING",
+   "display": "Casing",
+   "group": "Molding"
+  },
+  {
+   "code": "S_APPLM",
+   "display": "Applied",
+   "group": "Molding"
+  },
+  {
+   "code": "S_BEAD",
+   "display": "Bead",
+   "group": "Molding"
+  },
+  {
+   "code": "S_CEILING",
+   "display": "Ceiling",
+   "group": "Molding"
+  },
+  {
+   "code": "S_WB",
+   "display": "Wire Basket",
+   "group": "Wire Baskets"
+  },
+  {
+   "code": "S_CLOSETPOLE",
+   "display": "Closet Pole",
+   "group": "Closet Rod"
+  },
+  {
+   "code": "S_CLOSETROD",
+   "display": "Closet Rod",
+   "group": "Closet Rod"
+  },
+  {
+   "code": "S_SLDR",
+   "display": "Sliding Door Rail",
+   "group": "Sliding Door Rail"
+  },
+  {
+   "code": "S_SLDRRLRT",
+   "display": "Sliding Door Roller (top)",
+   "group": "Sliding Door Rail"
+  },
+  {
+   "code": "S_SLDRB",
+   "display": "Sliding Door Rail (bottom)",
+   "group": "Sliding Door Rail"
+  },
+  {
+   "code": "S_SLDRRLRB",
+   "display": "Sliding Door Roller (bottom)",
+   "group": "Sliding Door Rail"
+  }
+ ]
+}

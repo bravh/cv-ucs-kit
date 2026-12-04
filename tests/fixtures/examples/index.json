@@ -1,0 +1,32 @@
+{
+ "source": "fixture",
+ "generated": "2026-12-04",
+ "count": 2,
+ "items": [
+  {
+   "file": "m-attribute-list.ucs",
+   "language": "m",
+   "title": "Attribute with a list",
+   "applies_to": "Assembly",
+   "ucs_type": "Add",
+   "prebuild": false,
+   "tags": [
+    "attribute",
+    "list"
+   ]
+  },
+  {
+   "file": "js-hebrew.ucs",
+   "language": "js",
+   "title": "דוגמה: ידית לדלת",
+   "applies_to": "Door",
+   "ucs_type": "Modify",
+   "prebuild": false,
+   "tags": [
+    "door",
+    "pull",
+    "hebrew"
+   ]
+  }
+ ]
+}

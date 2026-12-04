@@ -1,0 +1,6 @@
+{"source": "fixture", "generated": "2026-12-04", "count": 4, "items": [
+ {"code": "LU", "display": "Unfinished Left End", "group": "Assembly > Case > Interior"},
+ {"code": "DOR", "display": "Door", "group": "Assembly > Face > Door"},
+ {"code": "PULL", "display": "Pull", "group": "Hardware"},
+ {"code": "S_DSLAB", "display": "Door Slab", "group": "Assembly > Face > Door"}
+]}

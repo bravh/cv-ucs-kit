@@ -1,0 +1,781 @@
+{
+ "source": "Tips_Tricks_FAQs/UCS/Functions_and_Operators.htm; Public_Variables.htm; A_Breakdown_on_UCSs.htm; Samples/*.htm; JavaScript_User_Created_Standards/JavaScript_UCS.htm; CVData refUCSVariableType; seen-in-scripts items are marked in their description",
+ "generated": "2026-12-04",
+ "count": 233,
+ "value_types": [
+  {
+   "tag": "crncy",
+   "name": "Currency",
+   "description": "Currency <crncy>: a system of money in general use in a particular country."
+  },
+  {
+   "tag": "meas",
+   "name": "Measurement",
+   "description": "Measurement <meas>: the size, length, or amount of something, as established by measuring. This is the default type used when no type is defined. When Measurement is the type the value is converted between Imperial and Metric based on the current active unit of measurement."
+  },
+  {
+   "tag": "deg",
+   "name": "Degrees",
+   "description": "Degrees <deg>: a unit of measurement of angles, one three-hundred-and-sixtieth of the circumference of a circle."
+  },
+  {
+   "tag": "int",
+   "name": "Integer",
+   "description": "Integer <int>: a number that is not a fraction; a whole number."
+  },
+  {
+   "tag": "bool",
+   "name": "Boolean",
+   "description": "Boolean <bool>: represents two possible values, true (1) or false (0)."
+  },
+  {
+   "tag": "dec",
+   "name": "Decimal",
+   "description": "Decimal <dec>: defines exact numeric values."
+  },
+  {
+   "tag": "text",
+   "name": "Text",
+   "description": "Text <text>: strings of text. Strings can be built from the results of existing parameters or AutoText values with {} substitution, e.g. NAME = w{DX}h{DY}d{DZ}; PARTMAT = {material}; COMMENT = {name} ({job.name})."
+  },
+  {
+   "tag": "style",
+   "name": "Style",
+   "description": "Style <style>: three possible settings. 0 = Value (acts as previous Parameter definitions, only displayed in the Object Tree and hard set by the UCS). 1 = Attribute (acts as a trigger that can be user prompted from the sidebar for the Object or via Job/Room Parameters tabs; use <desc> to set the prompt description). 2 = Note (a user defined Note displayed on the Notes pages for the Object and available as CAD text look-ups; the text entered is a default value editable from the prompt; use <desc> to set the prompt description)."
+  },
+  {
+   "tag": "desc",
+   "name": "Description",
+   "description": "Description <desc>: displays a user prompt for Attribute and Note parameters."
+  },
+  {
+   "tag": "lst",
+   "name": "List",
+   "description": "List: variable type 'List' (CVData refUCSVariableType ID 11); the Functions and Operators page only says 'You can also define a list of values for a user to select from. See the Parameters topic'. Seen in working scripts (not in this help page) written as a text value that starts with the marker, e.g. X<int> = '<lst> A=1|B=2'. In scripts the marker appears inside a string, not as a tag after an identifier."
+  },
+  {
+   "tag": "type",
+   "name": "Type",
+   "description": "Type: variable type 'Type' (CVData refUCSVariableType ID 10). Not described on the Functions and Operators page and no use seen in the working scripts."
+  },
+  {
+   "tag": "val",
+   "name": "Value",
+   "description": "Seen in working scripts; not in the help. Written after a parameter name to read its value, e.g. 'SH_HI<val>' or '_PFACE{_Side}<val> == 1'."
+  }
+ ],
+ "operators": [
+  {
+   "symbol": "-",
+   "name": "Unary Minus",
+   "kind": "arithmetic",
+   "example": "-X"
+  },
+  {
+   "symbol": "-",
+   "name": "Binary Minus",
+   "kind": "arithmetic",
+   "example": "X - Y = Z"
+  },
+  {
+   "symbol": "+",
+   "name": "Unary Plus",
+   "kind": "arithmetic",
+   "example": "+X"
+  },
+  {
+   "symbol": "+",
+   "name": "Binary Plus",
+   "kind": "arithmetic",
+   "example": "X + Y = Z"
+  },
+  {
+   "symbol": "*",
+   "name": "Multiplication",
+   "kind": "arithmetic",
+   "example": "X = X * 2Y"
+  },
+  {
+   "symbol": "/",
+   "name": "Division",
+   "kind": "arithmetic",
+   "example": "X = DX/2"
+  },
+  {
+   "symbol": "%",
+   "name": "Modulus",
+   "kind": "arithmetic",
+   "example": "X = Y % Z"
+  },
+  {
+   "symbol": "^",
+   "name": "Exponential (raises Y to the power of Z)",
+   "kind": "arithmetic",
+   "example": "X = Y ^ Z"
+  },
+  {
+   "symbol": "!",
+   "name": "Logical NOT (unary)",
+   "kind": "logical",
+   "example": "!a"
+  },
+  {
+   "symbol": "<",
+   "name": "Less Than",
+   "kind": "comparison",
+   "example": "X < Y"
+  },
+  {
+   "symbol": ">",
+   "name": "Greater Than",
+   "kind": "comparison",
+   "example": "Y > X"
+  },
+  {
+   "symbol": "<=",
+   "name": "Less Than or Equal To",
+   "kind": "comparison",
+   "example": "X <= Y"
+  },
+  {
+   "symbol": ">=",
+   "name": "Greater Than or Equal To",
+   "kind": "comparison",
+   "example": "Y >= X"
+  },
+  {
+   "symbol": "==",
+   "name": "Equivalence (must be used in Object Tree IF statements)",
+   "kind": "comparison",
+   "example": "X == 1"
+  },
+  {
+   "symbol": "!=",
+   "name": "Inequality",
+   "kind": "comparison",
+   "example": "X != Y"
+  },
+  {
+   "symbol": "&",
+   "name": "Logical And",
+   "kind": "logical",
+   "example": "X & Y"
+  },
+  {
+   "symbol": "|",
+   "name": "Logical OR",
+   "kind": "logical",
+   "example": "X | Y"
+  },
+  {
+   "symbol": "and",
+   "name": "Logical And (word form; seen in A_Breakdown_on_UCSs.htm samples)",
+   "kind": "logical",
+   "example": "Cab.REnd = ASM_END_CLIPPED and RClip > 0"
+  },
+  {
+   "symbol": "or",
+   "name": "Logical OR (word form; seen in A_Breakdown_on_UCSs.htm samples)",
+   "kind": "logical",
+   "example": "If Cab.Type == ASM_TYPE_STANDARD or Cab.Type = ASM_TYPE_CORNER45 Then"
+  },
+  {
+   "symbol": "=",
+   "name": "Equals (assignment; the A_Breakdown samples also use a single = as the comparison inside If)",
+   "kind": "assignment",
+   "example": "X = 2 + 2"
+  },
+  {
+   "symbol": ":=",
+   "name": "Compute Now: evaluates the expression in the current state of the program and assigns the computed value, replacing the prior value",
+   "kind": "assignment",
+   "example": "X := 2 + 2"
+  },
+  {
+   "symbol": "+=",
+   "name": "Adjust Add",
+   "kind": "assignment",
+   "example": "DX += 2"
+  },
+  {
+   "symbol": "-=",
+   "name": "Adjust Subtract",
+   "kind": "assignment",
+   "example": "DX -= 2"
+  },
+  {
+   "symbol": "*=",
+   "name": "Adjust Multiply",
+   "kind": "assignment",
+   "example": "DX *= 2"
+  },
+  {
+   "symbol": "/=",
+   "name": "Adjust Divide",
+   "kind": "assignment",
+   "example": "DX /= 2"
+  },
+  {
+   "symbol": "Adjust Add",
+   "name": "Adjust Add keyword form (A_Breakdown_on_UCSs.htm: 'This will add X to the current value')",
+   "kind": "assignment",
+   "example": "BOARD.DX Adjust Add 2"
+  },
+  {
+   "symbol": "Adjust Mult",
+   "name": "Adjust Multiply keyword form (A_Breakdown_on_UCSs.htm: 'This will multiply the current value by X'; example constructed from that description)",
+   "kind": "assignment",
+   "example": "DX Adjust Mult 2"
+  }
+ ],
+ "functions": [
+  {
+   "name": "ABS",
+   "signature": "ABS(X)",
+   "description": "Returns the absolute value of a number, which is a number without its sign. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = ABS(X)"
+  },
+  {
+   "name": "ACOS",
+   "signature": "ACOS(X)",
+   "description": "Returns the arccosine of a number, in degrees. The arccosine is the angle whose cosine is Number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = ACOS(X)"
+  },
+  {
+   "name": "ASIN",
+   "signature": "ASIN(X)",
+   "description": "Returns the arcsine of a number in degrees. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = ASIN(X)"
+  },
+  {
+   "name": "ATAN",
+   "signature": "ATAN(X)",
+   "description": "Returns the arctangent of a number in degrees. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = ATAN(X)"
+  },
+  {
+   "name": "COS",
+   "signature": "COS(X)",
+   "description": "Returns the cosine of an angle. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = COS(X)"
+  },
+  {
+   "name": "COSH",
+   "signature": "COSH(X)",
+   "description": "Returns the hyperbolic cosine of a number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = COSH(X)"
+  },
+  {
+   "name": "EXP",
+   "signature": "EXP(X)",
+   "description": "Returns e raised to the power of a given number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = EXP(X)"
+  },
+  {
+   "name": "Imp",
+   "signature": "Imp(X)",
+   "description": "Conversion for MM to Imperial (A_Breakdown_on_UCSs.htm: divides X by 25.4, converts a metric value to imperial). To use any of these functions for Metric, wrap the value: ABS(Imp(100)).",
+   "example": "ABS(Imp(100))"
+  },
+  {
+   "name": "in",
+   "signature": "Xin",
+   "description": "Unit suffix, not a call: establishes that the value you are typing is an Imperial measurement.",
+   "example": "12in"
+  },
+  {
+   "name": "LOG",
+   "signature": "LOG(X)",
+   "description": "Returns the logarithm of a number to the base e. e is a constant whose value is approximately 2.718282. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = LOG(X)"
+  },
+  {
+   "name": "LOG10",
+   "signature": "LOG10(X)",
+   "description": "Returns the base-10 logarithm of a number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = LOG10(X)"
+  },
+  {
+   "name": "mm",
+   "signature": "Xmm",
+   "description": "Unit suffix, not a call: establishes that the value you are typing is a Metric measurement.",
+   "example": "300mm"
+  },
+  {
+   "name": "ROUND",
+   "signature": "ROUND(X)",
+   "description": "Rounds a number to the nearest whole number using standard rounding rules. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = ROUND(X)"
+  },
+  {
+   "name": "RPREC",
+   "signature": "RPREC(X)",
+   "description": "Returns rounded value of argument rounded as per the unit precision system setting. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = RPREC(X)"
+  },
+  {
+   "name": "SIN",
+   "signature": "SIN(X)",
+   "description": "Returns the sine of an angle. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = SIN(X)"
+  },
+  {
+   "name": "SINH",
+   "signature": "SINH(X)",
+   "description": "Returns the hyperbolic sine of a number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = SINH(X)"
+  },
+  {
+   "name": "SQR",
+   "signature": "SQR(X)",
+   "description": "Returns a square of a number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = SQR(X)"
+  },
+  {
+   "name": "SQRT",
+   "signature": "SQRT(X)",
+   "description": "Returns a square root of a number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = SQRT(X)"
+  },
+  {
+   "name": "TAN",
+   "signature": "TAN(X)",
+   "description": "Returns the tangent of an angle. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = TAN(X)"
+  },
+  {
+   "name": "TANH",
+   "signature": "TANH(X)",
+   "description": "Returns the hyperbolic tangent of a number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = TANH(X)"
+  },
+  {
+   "name": "TRUNC",
+   "signature": "TRUNC(X)",
+   "description": "Truncates a number to an integer by removing the decimal, or fractional, part of the number. (Example constructed from the signature; the help page gives none.)",
+   "example": "Y = TRUNC(X)"
+  },
+  {
+   "name": "AsmConstID",
+   "signature": "AsmConstID('<construction name>')",
+   "description": "Returns the ID of the named assembly construction method. Used in the UCS:M example of JavaScript_UCS.htm; no function description in the help. Its UCS:JS equivalent is _this.QueryID(ID_ASSEMBLYCONSTRUCTION, 'Frameless').",
+   "example": "If Cab.ConstID = AsmConstID('Frameless') Then"
+  },
+  {
+   "name": "MaterialID",
+   "signature": "MaterialID('<material name>')",
+   "description": "Seen in working scripts; not in the help. Returns the ID of the named material, used to assign a material, e.g. NewObject.MATID = MaterialID('<material name>').",
+   "example": "NewObject.MATID = MaterialID('<material name>')"
+  },
+  {
+   "name": "PullScheduleID",
+   "signature": "PullScheduleID('<pull schedule name>')",
+   "description": "Seen in working scripts; not in the help. Returns the ID of the named pull schedule, used to compare with a part's schedule ID, e.g. Cab.Face.DOR_OPEN.DOR.PULL._M:SchedID = PullScheduleID('<name>').",
+   "example": "If PULL._M:SchedID = PullScheduleID('<pull schedule name>') Then"
+  },
+  {
+   "name": "DoorStyleID",
+   "signature": "DoorStyleID('<door style name>')",
+   "description": "Seen in working scripts (inside _this.Evaluate(...) in UCS:JS) and in the probed notes of the CV expression engine; not in the help. Returns the ID of the named door style.",
+   "example": "DoorStyleID('<door style name>')"
+  }
+ ],
+ "statements": [
+  {
+   "name": "Comment",
+   "syntax": "; <text>",
+   "description": "Any text following a ; is ignored. The 1st line of every UCS must be a comment (A_Breakdown_on_UCSs.htm). A comment may follow code on the same line."
+  },
+  {
+   "name": "For Each",
+   "syntax": "For Each <Object(s)> <ObjectType>",
+   "description": "States the Objects (by internal name) and the Object Type that the UCS acts upon. Multiple object names can be listed with a | symbol to separate (For Each AS|FS Part). Wild card characters (*, ?) may be used in the object names (? = one character, * = any number of characters). Any parameters specified in the formula that are not preceded with a . or : refer to the For Each Object(s). The For Each statement is the condition that decides whether the UCS:M applies; in UCS:JS it is a property of the UCS instead."
+  },
+  {
+   "name": "If...Then...End If",
+   "syntax": "If <condition> Then\n  <User Defined Action>\nEnd If",
+   "description": "If the condition evaluates False the program flow drops to the corresponding End If statement. Use == for equality in Object Tree IF statements."
+  },
+  {
+   "name": "If...Then...Else...End If",
+   "syntax": "If <condition> Then\n  <User Defined Action>\nElse\n  <User Defined Action>\nEnd If",
+   "description": "Two-branch conditional."
+  },
+  {
+   "name": "If...Then...Exit...End If",
+   "syntax": "If <condition> Then\n  Exit\nEnd If",
+   "description": "Exit leaves the enclosing loop (shown inside While...End While in the help example)."
+  },
+  {
+   "name": "While...Do...End While",
+   "syntax": "While <condition> Do\n  <User Defined Action>\nEnd While",
+   "description": "Loop while the condition holds. Variables can be processed in-line within {} braces, e.g. While CAB.INTERIOR.{_NAME}@{_COUNT}.DX > 0 Do."
+  },
+  {
+   "name": "Inline variable substitution",
+   "syntax": "{VariableName}",
+   "description": "Variables within {} braces are processed in-line in object paths, names and text, e.g. CAB.INTERIOR.{_NAME}@{_COUNT}.ID, and text values such as NAME = w{DX}h{DY}d{DZ}."
+  },
+  {
+   "name": "Dim",
+   "syntax": "Dim <Name> as New <ObjectType>",
+   "description": "Creates a new Object. The first portion names the new Object, the second states its type (see dim_classes). You can create multiple objects as long as the objects have unique names. Set parameters of the new object with ObjectName.Parameter (BOARD.DX = 3). The parameter Visible determines if a Part appears visually as well as on the cut list (DE.Visible = True). Hardware must be used with Connectors."
+  },
+  {
+   "name": "Owner",
+   "syntax": "NewObject.Owner = Owner",
+   "description": "An operation must be attached to a Part (not another operation) to be valid. This statement detaches a new operation from the operation it is linked to and attaches it to the parent Part (A_Breakdown_on_UCSs.htm, sample 6)."
+  },
+  {
+   "name": "Public",
+   "syntax": "Public VariableName[ ] [:]= DefaultValue [;Variable Description]",
+   "description": "Declares a public variable. Each public variable must be declared on a single line. Public variables are exposed in the public variables property list when the UCS is selected; the values can be modified there or in the code. Once modified from the property list the modified flag in the database is set and the variable always gets its value from the property list (workaround: rename the variable in the Code editor). Examples: Public BSpacing = imp(32) ;Bore spacing; Public Oversized := DX > 40 ;When is the cabinet oversized?"
+  },
+  {
+   "name": "Delete",
+   "syntax": "Delete <ParameterName>",
+   "description": "Removes the parameter from the Object. Example: Delete DX."
+  },
+  {
+   "name": "Delete object",
+   "syntax": "QTY = 0",
+   "description": "Setting QTY = 0 deletes the object (A_Breakdown_on_UCSs.htm, special parameter settings)."
+  },
+  {
+   "name": "Typed assignment",
+   "syntax": "<Name><valuetype> = <value>",
+   "description": "Defines the value type of a parameter via the tag after its name (see value_types), e.g. U_DWStrip<bool> = 0; U_DWStrip<style> = 1; U_DWStrip<desc> = 'Add Dishwasher Strip'. Measurement <meas> is the default when no type is defined. If the parameter does not exist it is added; if it exists its value is replaced."
+  },
+  {
+   "name": "Null check",
+   "syntax": "If <Name> == null Then",
+   "description": "Checks for null values or a parameter's existence, e.g. If DX== null Then ... End If; If U_DWStrip == null then ;Checks to see if the U_DWStrip already exists on the Cabinet."
+  },
+  {
+   "name": "this",
+   "syntax": "this.<Path>",
+   "description": "The this object is a substitute for what is in the For Each statement: For Each DWR_OPEN|DOR_OPEN Part / If this.DOR.S_DSLAB.DX > 5 Then."
+  },
+  {
+   "name": "Path navigation",
+   "syntax": ": (parent)   . (child)   @ (indexed sibling)   _M: (material info)",
+   "description": "A colon (:) moves up the tree one level; a period (.) drops down a level; no operator is required to reference a sibling; @ references an object that has siblings of the same name (Cab.INTERIOR.AS@3.DX). _M: gives material information of a Part: _M:DZ (thickness), _M:MatID (material ID), _M:SchID (material schedule ID). Parents of operations: :Name, ::DX."
+  },
+  {
+   "name": "Wildcards",
+   "syntax": "? (one character)   * (any number of characters)",
+   "description": "Usable in For Each object names: B??D matches B24D and B18D but not B9D; B*D matches B24D, B18D and B9D; multiple wild cards allowed (W*3?D*BB). N*BORE would not match NoooBoooBORE."
+  }
+ ],
+ "for_each_classes": [
+  "ACAMDwg",
+  "Arc",
+  "Assembly",
+  "BlindDado",
+  "Connection",
+  "Dado",
+  "DadoEx",
+  "DadoExMaster",
+  "DadoMaster",
+  "Door",
+  "DoveTail",
+  "DrwFront",
+  "Guide",
+  "Hardware",
+  "Hinge",
+  "HingePlate",
+  "Hole",
+  "HoleMaster",
+  "IJoint",
+  "LBoreMaster",
+  "Line",
+  "Linebore",
+  "MDado",
+  "MDadoEx",
+  "MHole",
+  "MLineBore",
+  "Molding",
+  "NGAcsry",
+  "Opening",
+  "Operation",
+  "Part",
+  "Pull",
+  "Route"
+ ],
+ "dim_classes": [
+  "ACAMDwg",
+  "Arc",
+  "Connection",
+  "Dado",
+  "DadoEx",
+  "Door",
+  "DoveTail",
+  "DrwFront",
+  "Guide",
+  "Hardware",
+  "Hinge",
+  "HingePlate",
+  "Hole",
+  "IJoint",
+  "Line",
+  "Linebore",
+  "MBlindDado",
+  "MDado",
+  "MDadoEx",
+  "MHole",
+  "MLinebore",
+  "Molding",
+  "NGAcsry",
+  "Part",
+  "Pull",
+  "Route"
+ ],
+ "keywords": [
+  "For",
+  "Each",
+  "If",
+  "Then",
+  "Else",
+  "End",
+  "End If",
+  "While",
+  "Do",
+  "End While",
+  "Dim",
+  "as",
+  "New",
+  "Public",
+  "Delete",
+  "Exit",
+  "null",
+  "True",
+  "False",
+  "this",
+  "Cab",
+  "Owner",
+  "and",
+  "or",
+  "Adjust",
+  "Add",
+  "Mult",
+  "ASM_CLASS_ACSRY",
+  "ASM_TYPE_MISC",
+  "ASM_TYPE_PART",
+  "ASM_CLASS_APPL",
+  "ASM_TYPE_COOKTOP",
+  "ASM_TYPE_DISHWASHER",
+  "ASM_TYPE_HOOD",
+  "ASM_TYPE_MICRO",
+  "ASM_TYPE_OVEN",
+  "ASM_TYPE_RANGE",
+  "ASM_TYPE_REFER",
+  "ASM_TYPE_SINK",
+  "ASM_TYPE_TRASHCOMP",
+  "ASM_TYPE_WASH_DRY",
+  "ASM_CLASS_BASE",
+  "ASM_TYPE_BLINDL",
+  "ASM_TYPE_BLINDR",
+  "ASM_TYPE_CORNER45",
+  "ASM_TYPE_CORNER90",
+  "ASM_TYPE_DESK",
+  "ASM_TYPE_FILLER",
+  "ASM_TYPE_STANDARD",
+  "ASM_TYPE_TOEASSEMBLY",
+  "ASM_CLASS_BATH",
+  "ASM_TYPE_BATH_SINK",
+  "ASM_TYPE_SHOWER",
+  "ASM_TYPE_TOILET",
+  "ASM_TYPE_TUB",
+  "ASM_CLASS_CEILING",
+  "ASM_CLASS_CLOSET",
+  "ASM_TYPE_CLOSET_DOOR_DWR",
+  "ASM_TYPE_CLOSET_HORZ",
+  "ASM_TYPE_CLOSET_VERT",
+  "ASM_CLASS_CLOSETBASE",
+  "ASM_CLASS_CLOSETUPPER",
+  "ASM_CLASS_DECORATIVE",
+  "ASM_TYPE_EDOOR",
+  "ASM_TYPE_OPENING",
+  "ASM_TYPE_PICTURE",
+  "ASM_TYPE_TWALL",
+  "ASM_TYPE_WINDOW",
+  "ASM_CLASS_DOOR",
+  "ASM_CLASS_FIXTURE",
+  "ASM_TYPE_ELECTRICAL",
+  "ASM_TYPE_PLUMBING",
+  "ASM_CLASS_FLOOR",
+  "ASM_CLASS_MOLDING",
+  "ASM_CLASS_NG_ACSRY",
+  "ASM_CLASS_SPLASH",
+  "ASM_CLASS_TALL",
+  "ASM_CLASS_TOP",
+  "ASM_TYPE_SPLASH",
+  "ASM_TYPE_TOP",
+  "ASM_CLASS_UPPER",
+  "ASM_TYPE_APPPLGARAGE",
+  "ASM_CLASS_USER_LIGHT",
+  "ASM_CLASS_VANITY",
+  "ASM_CLASS_WALL",
+  "ASM_CLASS_WALLFAC",
+  "ASM_END_FINISHED",
+  "ASM_END_UNFINISHED",
+  "ASM_END_EXTENDED",
+  "ASM_END_RETURN",
+  "ASM_END_APPL_FE",
+  "ASM_END_APPL_DOOR",
+  "ASM_END_PANELIZED"
+ ],
+ "operation_names": [
+  {
+   "name": "LFVBORE",
+   "group": "Line boring > Line Bore",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "LRVBORE",
+   "group": "Line boring > Line Bore",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "GFVBORE",
+   "group": "Line boring > Guide Bore",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "GMVBORE",
+   "group": "Line boring > Guide Bore",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "GRVBORE",
+   "group": "Line boring > Guide Bore",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "HPBORE",
+   "group": "Line boring > Hinge Bore",
+   "description": "Hinge Plate Bore",
+   "source": "help"
+  },
+  {
+   "name": "HCBORE",
+   "group": "Line boring > Hinge Bore",
+   "description": "Hinge Cup Bore",
+   "source": "help"
+  },
+  {
+   "name": "HCABORE",
+   "group": "Line boring > Hinge Bore",
+   "description": "Hinge Cup Anchor Bore",
+   "source": "help"
+  },
+  {
+   "name": "LEFHBORE",
+   "group": "Construction boring",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "LEMHBORE",
+   "group": "Construction boring",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "LERHBORE",
+   "group": "Construction boring",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "REFHBORE",
+   "group": "Construction boring",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "REMHBORE",
+   "group": "Construction boring",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "RERHBORE",
+   "group": "Construction boring",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "STEDADO",
+   "group": "Dados > Stretchers",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "SHDADO",
+   "group": "Dados > Stretchers; Dados > Shelf",
+   "description": "Drawer Stretcher (also listed under Shelf)",
+   "source": "help"
+  },
+  {
+   "name": "TODADO",
+   "group": "Dados > Top",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "BODADO",
+   "group": "Dados > Bottom",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "NATDADO",
+   "group": "Dados > Nailers",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "NABDADO",
+   "group": "Dados > Nailers",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "NAEDADO",
+   "group": "Dados > Nailers",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "UBDADO",
+   "group": "Dados > Back",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "FBDADO",
+   "group": "Dados > Back",
+   "description": "",
+   "source": "help"
+  },
+  {
+   "name": "DADO",
+   "group": "Dados > Toe; Unfinished Ends; Finished Ends",
+   "description": "one name for toe, unfinished-end and finished-end dados",
+   "source": "help"
+  },
+  {
+   "name": "PTDADO",
+   "group": "Dados > Partition",
+   "description": "",
+   "source": "help"
+  }
+ ],
+ "operation_names_source": "A_Breakdown_on_UCSs.htm, sections 'Operation Names'; used as: For Each <NAME> Operation"
+}

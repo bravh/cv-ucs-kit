@@ -1,0 +1,4 @@
+// expect: js-unknown-shape-member
+var s = _cvSystem.CreateObject('cvShape');
+s.AddLines(0, 0, 1, 1);
+_this.SetShape(AXIS_XY, s);

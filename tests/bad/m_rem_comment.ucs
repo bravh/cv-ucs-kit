@@ -1,0 +1,4 @@
+; expect: m-foreign-comment
+For Each CAB Assembly
+  REM set the width
+  X<meas> = 5mm

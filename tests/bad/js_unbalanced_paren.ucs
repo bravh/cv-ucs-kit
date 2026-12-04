@@ -1,0 +1,4 @@
+// expect: js-unbalanced
+if (_this.DX > 1 {
+  _this.DY = 1;
+}

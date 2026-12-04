@@ -1,0 +1,4 @@
+; expect: m-unbalanced
+For Each CAB Assembly
+  X<meas> = 5mm
+  End If
