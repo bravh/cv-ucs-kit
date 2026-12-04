@@ -1,2 +1,3 @@
 """cvucs: lookup tool and linters for Cabinet Vision UCS scripting."""
-__version__ = "1.0.0"
+__version__ = "1.2.0-beta.1"
+STAGE = "beta"       # the whole kit: facts and tools are still being proven on real systems

@@ -12,5 +12,7 @@ Read `SKILL.md` at the repository root first and follow its workflow.
 - The classic UCS language is not BASIC: `;` starts a comment, `'` starts a string, blocks end
   with `End If` (two words), no `ElseIf`, no `Dim x As Integer`.
 - Lint every script: `python tools/ucs.py lint <file>`.
+- The kit is a beta: say so once to the user; when Cabinet Vision behaves differently from what
+  the kit says, believe the program and tell the user what differed.
 - Answer in the five-part format from `SKILL.md`: Script, Install steps, Parameters to create by
   menu, What to test in Cabinet Vision, Assumptions.

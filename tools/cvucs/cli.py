@@ -325,10 +325,14 @@ def build_parser():
     fmt = argparse.RawDescriptionHelpFormatter
     top = argparse.ArgumentParser(
         prog="ucs.py", formatter_class=fmt,
-        description="Cabinet Vision UCS kit: look up parameters, parts, the object "
+        description="Cabinet Vision UCS kit (beta): look up parameters, parts, the object "
                     "tree, the script API and examples, and lint scripts.",
         epilog="Example: python tools/ucs.py param _BD\n"
-               "Exit codes: 0 found / lint clean, 1 lint errors, 2 not found or usage error.")
+               "Exit codes: 0 found / lint clean, 1 lint errors, 2 not found or usage error.\n"
+               "Beta: a clean lint and a found name are not proof that a script works. "
+               "Cabinet Vision is the only real test.")
+    from . import __version__
+    top.add_argument("--version", action="version", version="cv-ucs-kit " + __version__)
     sub = top.add_subparsers(dest="cmd", metavar="command")
     jp = argparse.ArgumentParser(add_help=False)
     jp.add_argument("--json", action="store_true", help="machine-readable JSON on stdout")

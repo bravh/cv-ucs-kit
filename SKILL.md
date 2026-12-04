@@ -1,6 +1,6 @@
 ---
 name: cv-ucs-kit
-description: Use when writing, fixing, reviewing or explaining a Cabinet Vision User Created Standard (UCS), in the classic UCS macro language (For Each ... Part, If ... Then / End If, typed attributes such as U_X<meas> = 100mm) or in JavaScript UCS (_this, _cab, _cvSystem), and whenever someone wants Cabinet Vision to add, resize, move or delete parts, hardware, machining (routes, holes, dados, line bores), attributes, notes or parameters automatically, or asks how to create parameters at Job, Room or Cabinet level. Self-contained - reference guides, system parameters, part names, the job object tree, a lookup tool and linters are all inside the skill.
+description: Use when writing, fixing, reviewing or explaining a Cabinet Vision User Created Standard (UCS), in the classic UCS macro language (For Each ... Part, If ... Then / End If, typed attributes such as U_X<meas> = 100mm) or in JavaScript UCS (_this, _cab, _cvSystem), and whenever someone wants Cabinet Vision to add, resize, move or delete parts, hardware, machining (routes, holes, dados, line bores), attributes, notes or parameters automatically, or asks how to create parameters at Job, Room or Cabinet level, or wants the scripts already installed in their Cabinet Vision reviewed, improved or safely changed. Self-contained - reference guides, system parameters, part names, the job object tree, a lookup tool and linters are all inside the skill.
 ---
 
 # Cabinet Vision UCS kit
@@ -14,6 +14,13 @@ the first time, plus exact click-by-click steps to install it.
 Everything you need is in this folder. Do not rely on memory of BASIC, VBA or any other product,
 and do not look anything up outside the kit: the names in this field are easy to invent and
 invented names fail silently.
+
+**The kit is a beta.** Tell the user so once, in a short line, when you first answer. Every
+statement in the guides is tagged with its evidence: `[help]` the official help; `[analysis]`
+and `[cv-verified]` from studying real job files; `[measured]` counted in real jobs; `[probed]`
+seen on one live system; `[shop]` seen only in one working shop's scripts; `[open]` not known.
+`[shop]` and `[open]` items go under Assumptions. When Cabinet Vision behaves differently from
+what the kit says, believe the program, tell the user what differed, and carry on from there.
 
 `KIT` below means the folder that contains this file (in Claude Code: `${CLAUDE_SKILL_DIR}`).
 The tool needs only Python 3 (standard library). If `python` is not found, use `python3` or `py`.
@@ -110,9 +117,8 @@ python "KIT/tools/ucs.py" lint <file> [--lang m|js] [--strict]   check a script;
 Add `--json` to any command for machine-readable output. Exit code 2 means "not found": read the
 "Nearest" suggestions, and if none fits, the name does not exist - do not use it.
 
-Typical session for "add a pull to every drawer front wider than 600 mm":
-`path Cab PULLD` (where pulls sit), `tree DWR` (what a drawer front carries), `param DX`,
-`api Hardware`, `examples pull`, write, `lint`.
+Typical session for "add a pull to every drawer front wider than 600 mm": `path Cab PULLD`,
+`tree DWR` (what a drawer front carries), `param DX`, `api Hardware`, `examples pull`, write, `lint`.
 
 ## The guides (read the one the task needs, not all of them)
 
@@ -128,11 +134,31 @@ Typical session for "add a pull to every drawer front wider than 600 mm":
 | `reference/08-menus.md` | Creating parameters by menu at Job / Room / Cabinet level, installing, ordering, Pre-Build, debugging; has the install-steps template |
 | `reference/09-patterns.md` | Before writing: the proven shape for the kind of request |
 | `reference/10-pitfalls.md` | Before answering: the mistakes that produce wrong parts |
+| `reference/11-live-system.md` | Before the first `live.py` command (next section): all of it |
 
-Each guide tags every statement with its evidence: `[help]` the official help; `[analysis]`
-and `[cv-verified]` from studying real job files; `[measured]` counted in real jobs; `[probed]`;
-`[shop]` seen only in one working shop's scripts; `[open]` not known. Carry the uncertainty into
-your answer: `[shop]` and `[open]` items go under Assumptions.
+
+## The live tool (optional)
+
+Use it only on the user's own Windows machine, next to their Cabinet Vision database, after the
+user agreed. It reads the installed scripts, the catalogs and the real job tree, and changes a
+script safely: it copies it, switches the original off and edits only the copy. Nothing is deleted.
+
+```
+python "KIT/tools/live.py" connect               find the database, record what every original looks like
+python "KIT/tools/live.py" scripts --all         copy the installed scripts to a working folder
+python "KIT/tools/live.py" review                linter and whole-system checks, worst first
+python "KIT/tools/live.py" system                catalogs, materials, and the parameter names the kit does not know
+python "KIT/tools/live.py" fork <id>             copy a script and switch the original off (try --dry-run first)
+python "KIT/tools/live.py" write <copy id> --file F   new code into the copy; lint errors refuse it
+python "KIT/tools/live.py" restore <id>          copy off, original back as it was
+python "KIT/tools/live.py" status                proof that no original changed
+python "KIT/tools/live.py" probe on | grab | dump | probe off   the real job tree, read by a short-lived script
+```
+
+Rules. Ask before the first change and say exactly what will change. After every change the user
+must save the list in the User Created Standards screen (open a script, close it): Cabinet Vision
+keeps scripts in memory, and `status` shows whether it has loaded them. Never leave the probe on:
+`probe off` as soon as you have the dump. Anywhere else (a chat, another computer) skip this tool.
 
 ## Answer format
 
@@ -161,7 +187,7 @@ codes and menu names exactly as the program shows them):
 - Never output classic UCS that fails `lint` with an error. Never present JavaScript that calls
   a member `api` does not list.
 - Never claim a script was tested in Cabinet Vision. You cannot run it. Say what the user should
-  check.
+  check. With the live tool you can install it and read back values; the user still judges it.
 - Units: classic UCS literals carry `mm` or `in`; JavaScript API values are inches (`Imperial()`
   converts). A bare number on a measurement is a mistake unless it is `0`.
 - One `For Each` per classic script. If the request needs two targets with different logic,

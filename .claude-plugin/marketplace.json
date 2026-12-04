@@ -5,7 +5,7 @@
     {
       "name": "cv-ucs-kit",
       "source": "./",
-      "description": "Write correct Cabinet Vision User Created Standards (UCS) in the classic macro language and in JavaScript."
+      "description": "Beta. Write correct Cabinet Vision User Created Standards (UCS) in the classic macro language and in JavaScript."
     }
   ]
 }

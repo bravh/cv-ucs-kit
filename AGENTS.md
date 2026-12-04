@@ -6,13 +6,21 @@ in the classic UCS macro language and in JavaScript.
 When a task involves a Cabinet Vision UCS, a Cabinet Vision parameter, or making Cabinet Vision
 add, change or delete parts, hardware or machining automatically:
 
-1. Read `SKILL.md` in this folder first and follow its workflow. It is short.
+1. Read `SKILL.md` in this folder first and follow its workflow. It is short. The kit is a beta:
+   say so once to the user, treat `[open]` and `[shop]` facts as assumptions to test, and when
+   Cabinet Vision behaves differently from the kit, believe the program and tell the user.
 2. Use the lookup tool for every name before you write it:
    `python tools/ucs.py --help` (Python 3, standard library only, works offline).
 3. Read only the guide under `reference/` that the task needs; `SKILL.md` says which.
 4. Lint every script: `python tools/ucs.py lint <file>`.
 5. Answer in the five-part format given in `SKILL.md`: Script, Install steps, Parameters to
    create by menu, What to test in Cabinet Vision, Assumptions.
+
+Optional, and only on the user's own Windows machine next to their Cabinet Vision database:
+`python tools/live.py --help` reads the installed scripts, the catalogs and the real job tree,
+and changes a script by copying it and switching the original off. Read
+`reference/11-live-system.md` in full first, ask the user before the first change, and never
+leave the probe on.
 
 The classic UCS language is not BASIC. Do not write it from memory: comments start with `;`,
 `'` starts a string, blocks end with `End If` (two words). Names you cannot find with the tool

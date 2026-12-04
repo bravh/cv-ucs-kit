@@ -8,5 +8,8 @@ automatic changes to cabinets, parts, hardware or machining in Cabinet Vision:
 3. Lint every script with `python tools/ucs.py lint <file>`.
 4. Answer in the five-part format from `SKILL.md`.
 
+The kit is a beta. Say so once to the user, and when Cabinet Vision behaves differently from
+what the kit says, believe the program and tell the user what differed.
+
 The classic UCS language is not BASIC: `;` starts a comment, `'` starts a string, blocks end with
 `End If`. Do not write it from memory. Full agent instructions: `AGENTS.md`.

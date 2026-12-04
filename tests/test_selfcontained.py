@@ -15,17 +15,49 @@ FORBIDDEN = re.compile(
     r"|[A-Za-z]:\\\\?Users|OneDrive|localhost", re.I)
 
 
+# The optional live tool (tools/live.py, tools/cvlive) talks to a SQL Server on the user's own
+# machine through sqlcmd. It may start that program, but it may not use the network, name a
+# machine path or a real instance, and the offline lookup tool must never depend on it.
+LIVE_FORBIDDEN = re.compile(
+    r"\b(pyodbc|pymssql|urllib|requests|http\.client|socket|ftplib|smtplib)\b"
+    r"|[A-Za-z]:\\\\?Users|OneDrive|localhost\\\\?CV\d\d", re.I)
+
+
+def _is_live(path):
+    rel = path.relative_to(KIT / "tools").as_posix()
+    return rel == "live.py" or rel.startswith("cvlive/")
+
+
 class SelfContained(unittest.TestCase):
     def test_tools_use_nothing_outside_the_kit(self):
         bad = []
         for f in (KIT / "tools").rglob("*.py"):
+            if _is_live(f):
+                continue                    # the optional live tool has its own rule below
             for no, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
                 if FORBIDDEN.search(line):
                     bad.append("%s:%d %s" % (f.relative_to(KIT).as_posix(), no, line.strip()[:80]))
         self.assertEqual(bad, [], "\n".join(bad))
 
+    def test_live_tool_stays_on_this_machine(self):
+        bad = []
+        for f in list((KIT / "tools").rglob("*.py")) + list((KIT / "tools").rglob("*.js")):
+            if not _is_live(f):
+                continue
+            for no, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                if LIVE_FORBIDDEN.search(line):
+                    bad.append("%s:%d %s" % (f.relative_to(KIT).as_posix(), no, line.strip()[:80]))
+        self.assertEqual(bad, [], "\n".join(bad))
+
+    def test_lookup_tool_never_needs_the_live_tool(self):
+        bad = []
+        for f in (KIT / "tools").rglob("*.py"):
+            if not _is_live(f) and re.search(r"\bcvlive\b", f.read_text(encoding="utf-8")):
+                bad.append(f.relative_to(KIT).as_posix())
+        self.assertEqual(bad, [])
+
     def test_tools_import_only_the_standard_library(self):
-        std = set(sys.stdlib_module_names) | {"cvucs", "__future__"}
+        std = set(sys.stdlib_module_names) | {"cvucs", "cvlive", "__future__"}
         rx = re.compile(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", re.M)
         bad = []
         for f in (KIT / "tools").rglob("*.py"):

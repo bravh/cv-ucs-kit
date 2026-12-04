@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export the UCS-related enumeration tables of CVData to data/enums.json.
 
-    python authoring/export_enums.py --sql "localhost\\CV26" --out data/enums.json
-    python authoring/export_enums.py --sql "localhost\\CV26" --sqlcmd "C:\\...\\SQLCMD.EXE" --out data/enums.json
+    python authoring/export_enums.py --sql "localhost\\NAME" --out data/enums.json
+    python authoring/export_enums.py --sql "localhost\\NAME" --sqlcmd "C:\\...\\SQLCMD.EXE" --out data/enums.json
 
 Read-only: runs one SELECT ID, Name per table through sqlcmd (standard library only).
 sqlcmd is found on PATH unless --sqlcmd is given.
@@ -68,7 +68,7 @@ def query_table(sqlcmd, server, database, table):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--sql", required=True, help=r'SQL Server instance, e.g. "localhost\CV26"')
+    ap.add_argument("--sql", required=True, help=r'SQL Server instance, e.g. "localhost\NAME"')
     ap.add_argument("--out", required=True, help="output JSON path, e.g. data/enums.json")
     ap.add_argument("--sqlcmd", help="path to sqlcmd (default: found on PATH)")
     ap.add_argument("--database", default="CVData")

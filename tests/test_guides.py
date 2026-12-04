@@ -20,7 +20,8 @@ from cvucs.known import Known  # noqa: E402
 
 GUIDES = ["01-mental-model.md", "02-object-tree.md", "03-parts-catalog.md",
           "04-ucs-m-language.md", "05-ucs-js-api.md", "06-shapes-cad-ops.md",
-          "07-equations.md", "08-menus.md", "09-patterns.md", "10-pitfalls.md"]
+          "07-equations.md", "08-menus.md", "09-patterns.md", "10-pitfalls.md",
+          "11-live-system.md"]
 
 RE_FENCE = re.compile(r"^(`{3,})\s*([A-Za-z-]*)\s*$")
 RE_FOR_EACH = re.compile(r"^\s*for\s+each\s+\S.*\s\w+\s*(;.*)?$", re.I | re.M)

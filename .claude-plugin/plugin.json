@@ -1,7 +1,7 @@
 {
   "name": "cv-ucs-kit",
-  "version": "1.0.0",
-  "description": "Write correct Cabinet Vision User Created Standards (UCS) in the classic macro language and in JavaScript: offline reference, object-tree data from real jobs, lookup tool and linters.",
+  "version": "1.2.0-beta.1",
+  "description": "Beta. Write correct Cabinet Vision User Created Standards (UCS) in the classic macro language and in JavaScript: offline reference, object-tree data from real jobs, lookup tool and linters.",
   "author": { "name": "cv-ucs-kit contributors" },
   "license": "MIT",
   "keywords": ["cabinet-vision", "ucs", "woodworking", "cnc", "cabinetry"]

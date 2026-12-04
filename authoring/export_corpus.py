@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export the owner's real UCS scripts to a local, git-ignored corpus (regression material).
 
-    python authoring/export_corpus.py --sql "localhost\\CV26" --packages "<PKGS dir>" --out authoring/corpus
+    python authoring/export_corpus.py --sql "localhost\\NAME" --packages "<PKGS dir>" --out authoring/corpus
 
 Sources
   * SQL Server table dbo.UCS (READ-ONLY, SELECT only) through sqlcmd. nvarchar(max) is moved
@@ -499,7 +499,7 @@ def build_stats(db_index, outdir, pkg_index):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sql", help=r"SQL Server instance, e.g. localhost\CV26 (database CVData, read-only)")
+    ap.add_argument("--sql", help=r"SQL Server instance, e.g. localhost\NAME (database CVData, read-only)")
     ap.add_argument("--packages", help="folder with *.pkg files")
     ap.add_argument("--out", required=True, help="output folder (git-ignored corpus)")
     ap.add_argument("--sqlcmd", help="path to sqlcmd (default: PATH)")
